@@ -216,22 +216,3 @@ public interface IInventoryStorage : IStorage
     /// </summary>
     Item? EquippedAmmunitionItem { get; }
 }
-
-/// <summary>
-/// The interface for a player shop storage. A shop can be opened by a player, and other players can buy the items of this shop.
-/// </summary>
-public interface IShopStorage : IStorage
-{
-    /// <summary>
-    /// Gets or sets a value indicating whether the store is opened for other players.
-    /// </summary>
-    /// <value>
-    ///   <c>true</c> if the store is opened for other players; otherwise, <c>false</c>.
-    /// </value>
-    bool StoreOpen { get; set; }
-
-    /// <summary>
-    /// Gets the store lock.
-    /// </summary>
-    AsyncLock StoreLock { get; }
-}

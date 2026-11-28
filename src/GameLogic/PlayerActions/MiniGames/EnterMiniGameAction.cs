@@ -8,7 +8,6 @@ using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.GuildWar;
 using MUnique.OpenMU.GameLogic.MiniGames;
-using MUnique.OpenMU.GameLogic.PlayerActions.PlayerStore;
 using MUnique.OpenMU.GameLogic.PlugIns.PeriodicTasks;
 using MUnique.OpenMU.GameLogic.Views.Inventory;
 
@@ -119,12 +118,6 @@ public class EnterMiniGameAction
             }
 
             await player.MagicEffectList.ClearEffectsAfterDeathAsync().ConfigureAwait(false);
-
-            if (player.ShopStorage?.StoreOpen ?? false)
-            {
-                var storeCloseAction = new CloseStoreAction();
-                await storeCloseAction.CloseStoreAsync(player).ConfigureAwait(false);
-            }
 
             await player.RemoveSummonAsync().ConfigureAwait(false);
             await player.MagicEffectList.ClearEffectsAfterDeathAsync().ConfigureAwait(false);

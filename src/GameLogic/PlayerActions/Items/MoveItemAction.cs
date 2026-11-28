@@ -186,13 +186,6 @@ public class MoveItemAction
                     EquippableSlotsCount,
                     (byte)(EquippableSlotsCount + player.InventorySize));
                 break;
-            case Storages.PersonalStore when player.ShopStorage is not null:
-                result = new StorageInfo(
-                    player.ShopStorage,
-                    StoreRows,
-                    FirstStoreItemSlotIndex,
-                    (byte)(FirstStoreItemSlotIndex + StoreSize));
-                break;
             case Storages.Vault when player.Vault is not null:
                 var warehouseSize = player.Account!.IsVaultExtended ? WarehouseSize * 2 : WarehouseSize;
                 var warehouseRows = (byte)(WarehouseRows * 2);

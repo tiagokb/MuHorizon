@@ -6,7 +6,6 @@ namespace MUnique.OpenMU.GameServer.RemoteView.Inventory;
 
 using MUnique.OpenMU.GameLogic;
 using MUnique.OpenMU.GameLogic.Views.Inventory;
-using MUnique.OpenMU.GameLogic.Views.PlayerShop;
 using MUnique.OpenMU.Network.Packets;
 using MUnique.OpenMU.Network.Packets.ServerToClient;
 
@@ -84,26 +83,6 @@ public static class EnumExtensions
             ItemPickFailReason.ItemStacked => ItemPickUpRequestFailed.ItemPickUpFailReason.ItemStacked,
             ItemPickFailReason.MaximumInventoryMoneyReached => ItemPickUpRequestFailed.ItemPickUpFailReason.__MaximumInventoryMoneyReached,
             _ => throw new NotImplementedException($"Unhandled case {reason}"),
-        };
-    }
-
-    /// <summary>
-    /// Converts the enum value into the enum type used in the packets.
-    /// </summary>
-    /// <param name="result">The enum value.</param>
-    /// <returns>The converted value.</returns>
-    public static PlayerShopSetItemPriceResponse.ItemPriceSetResult Convert(this ItemPriceResult result)
-    {
-        return result switch
-        {
-            ItemPriceResult.Failed => PlayerShopSetItemPriceResponse.ItemPriceSetResult.Failed,
-            ItemPriceResult.Success => PlayerShopSetItemPriceResponse.ItemPriceSetResult.Success,
-            ItemPriceResult.ItemSlotOutOfRange => PlayerShopSetItemPriceResponse.ItemPriceSetResult.ItemSlotOutOfRange,
-            ItemPriceResult.ItemNotFound => PlayerShopSetItemPriceResponse.ItemPriceSetResult.ItemNotFound,
-            ItemPriceResult.PriceNegative => PlayerShopSetItemPriceResponse.ItemPriceSetResult.PriceNegative,
-            ItemPriceResult.ItemIsBlocked => PlayerShopSetItemPriceResponse.ItemPriceSetResult.ItemIsBlocked,
-            ItemPriceResult.CharacterLevelTooLow => PlayerShopSetItemPriceResponse.ItemPriceSetResult.CharacterLevelTooLow,
-            _ => throw new NotImplementedException($"Unhandled case {result}."),
         };
     }
 }

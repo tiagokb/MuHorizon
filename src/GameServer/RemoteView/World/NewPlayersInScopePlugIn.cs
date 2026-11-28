@@ -9,7 +9,6 @@ using MUnique.OpenMU.GameLogic;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.Views;
 using MUnique.OpenMU.GameLogic.Views.Guild;
-using MUnique.OpenMU.GameLogic.Views.PlayerShop;
 using MUnique.OpenMU.GameLogic.Views.World;
 using MUnique.OpenMU.GameServer.RemoteView.Character;
 using MUnique.OpenMU.Network;
@@ -45,12 +44,7 @@ public class NewPlayersInScopePlugIn : INewPlayersInScopePlugIn
             return;
         }
 
-        var (shopPlayers, guildPlayers) = await this.SendCharactersAsync(newPlayers, isSpawned).ConfigureAwait(false);
-
-        if (shopPlayers != null)
-        {
-            await this.Player.InvokeViewPlugInAsync<IShowShopsOfPlayersPlugIn>(p => p.ShowShopsOfPlayersAsync(shopPlayers)).ConfigureAwait(false);
-        }
+        var guildPlayers = await this.SendCharactersAsync(newPlayers, isSpawned).ConfigureAwait(false);
 
         if (guildPlayers != null)
         {
@@ -135,15 +129,14 @@ public class NewPlayersInScopePlugIn : INewPlayersInScopePlugIn
         await connection.SendAsync(Write).ConfigureAwait(false);
     }
 
-    private async ValueTask<(IList<Player>? ShopPlayers, IList<Player>? GuildPlayers)> SendCharactersAsync(IEnumerable<Player> newPlayers, bool isSpawned)
+    private async ValueTask<IList<Player>?> SendCharactersAsync(IEnumerable<Player> newPlayers, bool isSpawned)
     {
-        IList<Player>? shopPlayers = null;
         IList<Player>? guildPlayers = null;
 
         var connection = this.Player.Connection;
         if (connection is null)
         {
-            return (shopPlayers, guildPlayers);
+            return guildPlayers;
         }
 
         var newPlayerList = newPlayers.ToList();
@@ -158,18 +151,13 @@ public class NewPlayersInScopePlugIn : INewPlayersInScopePlugIn
                 await this.SendTransformedCharacterAsync(newPlayer, isSpawned).ConfigureAwait(false);
             }
 
-            if (newPlayer.ShopStorage?.StoreOpen ?? false)
-            {
-                (shopPlayers ??= new List<Player>()).Add(newPlayer);
-            }
-
             if (newPlayer.GuildStatus != null)
             {
                 (guildPlayers ??= new List<Player>()).Add(newPlayer);
             }
         }
 
-        return (shopPlayers, guildPlayers);
+        return guildPlayers;
     }
 
     private async ValueTask SendTransformedCharacterAsync(Player newPlayer, bool isSpawned)

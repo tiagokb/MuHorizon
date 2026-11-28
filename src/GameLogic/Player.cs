@@ -607,11 +607,6 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
     /// </summary>
     public bool IsVaultLocked { get; set; }
 
-    /// <summary>
-    /// Gets the shop storage.
-    /// </summary>
-    public IShopStorage? ShopStorage { get; private set; }
-
     /// <inheritdoc/>
     public BackupItemStorage? BackupInventory { get; set; }
 
@@ -700,11 +695,6 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
     public WeakReference<IAttackable?> LastAttackedTarget { get; } = new(null);
 
     /// <summary>
-    /// Gets or sets the last requested player store.
-    /// </summary>
-    public WeakReference<Player>? LastRequestedPlayerStore { get; set; }
-
-    /// <summary>
     /// Gets or sets the cancellation token source for the targeted skills with channeling.
     /// </summary>
     public SkillCancellationTokenSource? SkillCancelTokenSource { get; set; }
@@ -718,11 +708,6 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
     /// Gets or sets the cooldown timestamp until no further potion can be consumed.
     /// </summary>
     public DateTime PotionCooldownUntil { get; set; } = DateTime.UtcNow;
-
-    /// <summary>
-    /// Gets a value indicating whether opening the player store after entering the game is supported by this instance.
-    /// </summary>
-    protected virtual bool IsPlayerStoreOpeningAfterEnterSupported => true;
 
     /// <summary>
     /// Sets the selected character.
@@ -3011,7 +2996,6 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
         this.LogInvalidInventoryItems();
 
         this.Inventory = new InventoryStorage(this, this.GameContext);
-        this.ShopStorage = new ShopStorage(selectedCharacter);
         this.TemporaryStorage = new Storage(InventoryConstants.TemporaryStorageSize, new TemporaryItemStorage());
         this.Vault = null; // vault storage is getting set when vault npc is opened.
         this.SkillList = new SkillList(this);
@@ -3051,12 +3035,7 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
             await this.MagicEffectList.AddEffectAsync(new MagicEffect(
             TimeSpan.FromMilliseconds((double)int.MaxValue),
             GMEffect)).ConfigureAwait(false);
-        }
-
-        // Restore previously opened Store.
-        var openStoreAction = new PlayerActions.PlayerStore.OpenStoreAction();
-        await openStoreAction.RestoreAfterEnterWorldAsync(this, this.IsPlayerStoreOpeningAfterEnterSupported).ConfigureAwait(false);
-    }
+        }    }
 
     private void LogInvalidVaultItems()
     {

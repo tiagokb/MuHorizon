@@ -53,10 +53,6 @@ public class PetInfoRequestAction
                 player.OpenedNpc is MerchantNpc merchant
                     ? merchant.MerchantStorage
                     : null,
-            PetStorageLocation.PersonalShop =>
-                player.LastRequestedPlayerStore?.TryGetTarget(out var targetPlayer) ?? false
-                    ? targetPlayer.ShopStorage
-                    : null,
             PetStorageLocation.TradeOwn => player.TemporaryStorage,
             PetStorageLocation.TradeOther => player.TradingPartner?.TemporaryStorage,
             PetStorageLocation.Vault => player.Vault,
