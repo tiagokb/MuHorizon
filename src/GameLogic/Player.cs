@@ -26,7 +26,6 @@ using MUnique.OpenMU.GameLogic.Views;
 using MUnique.OpenMU.GameLogic.Views.Character;
 using MUnique.OpenMU.GameLogic.Views.Guild;
 using MUnique.OpenMU.GameLogic.Views.Inventory;
-using MUnique.OpenMU.GameLogic.Views.MuHelper;
 using MUnique.OpenMU.GameLogic.Views.Pet;
 using MUnique.OpenMU.GameLogic.Views.Quest;
 using MUnique.OpenMU.GameLogic.Views.World;
@@ -82,8 +81,6 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
 
     private readonly ObserverToWorldViewAdapter _observerToWorldViewAdapter;
 
-    private readonly Lazy<MuHelper.MuHelper> _muHelperLazy;
-
     private CancellationTokenSource? _respawnAfterDeathCts;
 
     private Character? _selectedCharacter;
@@ -124,7 +121,6 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
         this.PlayerState.StateChanged += async args => await (this.GameContext.PlugInManager.GetPlugInPoint<IPlayerStateChangedPlugIn>()?.PlayerStateChangedAsync(this, args.PreviousState, args.CurrentStateState) ?? ValueTask.CompletedTask).ConfigureAwait(false);
         this.PlayerState.StateChanges += async args => await (this.GameContext.PlugInManager.GetPlugInPoint<IPlayerStateChangingPlugIn>()?.PlayerStateChangingAsync(this, args) ?? ValueTask.CompletedTask).ConfigureAwait(false);
         this._observerToWorldViewAdapter = new ObserverToWorldViewAdapter(this, this.InfoRange);
-        this._muHelperLazy = new Lazy<MuHelper.MuHelper>(() => new MuHelper.MuHelper(this));
         this.Culture = CultureInfo.CurrentCulture;
     }
 
@@ -700,11 +696,6 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
     public SkillCancellationTokenSource? SkillCancelTokenSource { get; set; }
 
     /// <summary>
-    /// Gets the mu helper.
-    /// </summary>
-    public MuHelper.MuHelper MuHelper => this._muHelperLazy.Value;
-
-    /// <summary>
     /// Gets or sets the cooldown timestamp until no further potion can be consumed.
     /// </summary>
     public DateTime PotionCooldownUntil { get; set; } = DateTime.UtcNow;
@@ -722,11 +713,6 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
 
         if (character is null)
         {
-            if (this._muHelperLazy.IsValueCreated)
-            {
-                await this._muHelperLazy.Value.StopAsync().ConfigureAwait(false);
-            }
-
             this.RemovePetCommandManager();
             this.LastAttackedTarget.SetTarget(null);
             this._comboStateLazy = null;
@@ -2317,8 +2303,6 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
     /// <inheritdoc />
     protected override async ValueTask DisposeAsyncCore()
     {
-        await this._muHelperLazy.DisposeIfCreatedAsync().ConfigureAwait(false);
-
         this._petCommandManager?.Dispose();
         this._petCommandManager = null;
         this.LastAttackedTarget.SetTarget(null);
@@ -3023,11 +3007,6 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
 
         await this.InvokeViewPlugInAsync<IUpdateRotationPlugIn>(p => p.UpdateRotationAsync()).ConfigureAwait(false);
         await this.ResetPetBehaviorAsync().ConfigureAwait(false);
-
-        if (selectedCharacter.MuHelperConfiguration is { } muHelperConfiguration)
-        {
-            await this.InvokeViewPlugInAsync<IMuHelperConfigurationUpdatePlugIn>(p => p.UpdateMuHelperConfigurationAsync(muHelperConfiguration)).ConfigureAwait(false);
-        }
 
         // Add GM mark (mu logo above character's head).
         if (selectedCharacter.CharacterStatus == CharacterStatus.GameMaster)

@@ -88,8 +88,6 @@ public static class WebApplicationExtensions
         services.AddScoped<LoggedInAccountService>();
         services.AddScoped<LoadingOverlayService>();
         services.AddScoped<IDataService<LoggedInAccount>>(serviceProvider => serviceProvider.GetService<LoggedInAccountService>()!);
-        services.AddScoped<OfflineAccountService>();
-        services.AddScoped<IDataService<OfflineAccount>>(serviceProvider => serviceProvider.GetService<OfflineAccountService>()!);
 
         StaticWebAssetsLoader.UseStaticWebAssets(builder.Environment, builder.Configuration);
         return builder;

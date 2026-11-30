@@ -139,9 +139,6 @@ public class GameContext : AsyncDisposable, IGameContext
     /// <inheritdoc />
     public FeaturePlugInContainer FeaturePlugIns { get; }
 
-    /// <inheritdoc />
-    public Offline.OfflinePlayerManager OfflinePlayerManager { get; } = new();
-
     /// <inheritdoc/>
     public IItemPowerUpFactory ItemPowerUpFactory { get; }
 

@@ -283,7 +283,7 @@ public sealed class BotManager
     /// Stops the bot like a regular logout (which saves its progress) and releases its resources.
     /// A stopped-but-not-disposed player keeps its persistence context - and with it the whole tracked
     /// account graph - alive; with the presence rotation stopping bots around the clock, that adds up
-    /// to a leak. Mirrors the teardown of the <see cref="Offline.OfflinePlayerManager"/>; the removal
+    /// to a leak. The removal
     /// from the game context happens through the disconnect event.
     /// </summary>
     private static async ValueTask StopAndDisposeAsync(BotPlayer bot, string key, string reason)

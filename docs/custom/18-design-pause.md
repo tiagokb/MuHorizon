@@ -8,9 +8,9 @@ limpa, revisa e fecha o design — para ter um norte e não refazer coisa.
 ## Ordem
 
 1. **Limpeza do legado já substituído** (item 8 do doc 16) — fatias pequenas, uma por vez: compila → validação rápida no jogo → commit.
-   - [ ] Duel (substituído pelo Desafio)
-   - [ ] Loja pessoal (substituída pelo Mercado)
-   - [ ] MU Helper / offline leveling
+   - [x] Duel (substituído pelo Desafio)
+   - [x] Loja pessoal (substituída pelo Mercado)
+   - [x] MU Helper / offline leveling (o motor `OfflinePlayer` fica: base dos dummies e Bots; renomear na revisão)
    - [ ] Comandos de pet por skill (substituídos pelos modos de companheiro)
    - [ ] Fluxo de quest legado (substituído pelas Missions) — **as quests de classe ainda não foram migradas**: o que elas usam fica até migrar
    - [ ] Views legadas sem uso (varredura: o que nenhum plugin Protobuf implementa/usa)

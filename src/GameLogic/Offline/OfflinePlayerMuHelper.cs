@@ -28,7 +28,6 @@ public sealed class OfflinePlayerMuHelper : AsyncDisposable
     private readonly ItemPickupHandler _itemPickupHandler;
     private readonly MovementHandler _movementHandler;
     private readonly RepairHandler _repairHandler;
-    private readonly ZenConsumptionHandler _zenHandler;
     private readonly HealingHandler _healingHandler;
     private readonly PetHandler _petHandler;
     private readonly CancellationTokenSource _cts = new();
@@ -54,7 +53,6 @@ public sealed class OfflinePlayerMuHelper : AsyncDisposable
         this._movementHandler = new MovementHandler(player, config);
         this._combatHandler = new CombatHandler(player, config, this._movementHandler);
         this._repairHandler = new RepairHandler(player, config);
-        this._zenHandler = new ZenConsumptionHandler(player);
         this._petHandler = new PetHandler(player, config);
 
         if (config is null)
@@ -176,16 +174,6 @@ public sealed class OfflinePlayerMuHelper : AsyncDisposable
             return;
         }
 
-        if (!await this._zenHandler.DeductZenAsync().ConfigureAwait(false))
-        {
-            if (this._player.Account?.LoginName is { } loginName)
-            {
-                await this._player.GameContext.OfflinePlayerManager.StopAsync(loginName).ConfigureAwait(false);
-            }
-
-            return;
-        }
-
         await this._repairHandler.PerformRepairsAsync().ConfigureAwait(false);
         await this._petHandler.CheckPetDurabilityAsync().ConfigureAwait(false);
 
@@ -238,12 +226,6 @@ public sealed class OfflinePlayerMuHelper : AsyncDisposable
                 this._player.ArmRevengeAfterRespawn();
                 this._player.Logger.LogInformation("Bot '{Name}' respawned; resuming.", this._player.Name);
                 return false;
-            }
-
-            if (this._player.Account?.LoginName is { } loginName)
-            {
-                this._player.Logger.LogInformation("Offline player died and successfully respawned. Stopping session for {0}.", loginName);
-                await this._player.GameContext.OfflinePlayerManager.StopAsync(loginName).ConfigureAwait(false);
             }
 
             return true;

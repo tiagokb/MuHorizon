@@ -1,4 +1,4 @@
-// <copyright file="LoginAction.cs" company="MUnique">
+﻿// <copyright file="LoginAction.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -110,32 +110,6 @@ public class LoginAction
                 return (false, null);
             }
 
-            if (player.GameContext.OfflinePlayerManager.TryGetPlayer(username, out var offlinePlayer))
-            {
-                var isTemplateOffline = offlinePlayer!.IsTemplatePlayer;
-                if (!isTemplateOffline && !await gameServerContext.LoginServer.TryLoginAsync(username, gameServerContext.Id).ConfigureAwait(false))
-                {
-                    context.Allowed = false;
-                    await player.InvokeViewPlugInAsync<IShowLoginResultPlugIn>(p => p.ShowLoginResultAsync(LoginResult.AccountAlreadyConnected)).ConfigureAwait(false);
-                    await gameServerContext.EventPublisher.PlayerAlreadyLoggedInAsync(gameServerContext.Id, username).ConfigureAwait(false);
-                    return (false, null);
-                }
-
-                var offlineAccount = await this.HandleOfflineSessionHandoverAsync(player, username).ConfigureAwait(false);
-                if (offlineAccount is null)
-                {
-                    if (!isTemplateOffline)
-                    {
-                        await gameServerContext.LoginServer.LogOffAsync(username, gameServerContext.Id).ConfigureAwait(false);
-                    }
-
-                    context.Allowed = false;
-                    return (false, null);
-                }
-
-                return (true, offlineAccount);
-            }
-
             var loadedAccount = await player.PersistenceContext.GetAccountByLoginNameAsync(username).ConfigureAwait(false);
             if (loadedAccount is null)
             {
@@ -160,30 +134,6 @@ public class LoginAction
             player.Logger.LogError(ex, "Unexpected error during login through login server.");
             await player.InvokeViewPlugInAsync<IShowLoginResultPlugIn>(p => p.ShowLoginResultAsync(LoginResult.ConnectionError)).ConfigureAwait(false);
             return (false, null);
-        }
-    }
-
-    private async ValueTask<Account?> HandleOfflineSessionHandoverAsync(Player player, string username)
-    {
-        player.Logger.LogInformation("Account {Username} has an active offline session. Stopping it and reloading account data.", username);
-
-        try
-        {
-            await player.GameContext.OfflinePlayerManager.StopAsync(username).ConfigureAwait(false);
-            var account = await player.PersistenceContext.GetAccountByLoginNameAsync(username).ConfigureAwait(false);
-            if (account is null)
-            {
-                player.Logger.LogError("Failed to reload account {Username} after stopping offline session.", username);
-                await player.InvokeViewPlugInAsync<IShowLoginResultPlugIn>(p => p.ShowLoginResultAsync(LoginResult.ConnectionError)).ConfigureAwait(false);
-            }
-
-            return account;
-        }
-        catch (Exception ex)
-        {
-            player.Logger.LogError(ex, "Failed to reload account {Username} after stopping offline session.", username);
-            await player.InvokeViewPlugInAsync<IShowLoginResultPlugIn>(p => p.ShowLoginResultAsync(LoginResult.ConnectionError)).ConfigureAwait(false);
-            return null;
         }
     }
 
