@@ -17,7 +17,7 @@ public static class GameContextTestHelper
     /// <summary>
     /// Creates a game context.
     /// </summary>
-    /// <returns>The game context with MuHelperFeaturePlugIn configured.</returns>
+    /// <returns>The game context.</returns>
     public static IGameContext CreateGameContext()
     {
         var contextProvider = new InMemoryPersistenceContextProvider();
@@ -33,14 +33,7 @@ public static class GameContextTestHelper
         gameConfig.ItemDropDuration = TimeSpan.FromMinutes(1);
 
         var mapInitializer = new MapInitializer(gameConfig, new NullLogger<MapInitializer>(), NullLoggerFactory.Instance, NullDropGenerator.Instance, null);
-        var plugInConfigurations = new List<PlugInConfiguration>
-        {
-            new ()
-            {
-                TypeId = new Guid("E90A72C3-0459-4323-B6D3-171F88D35542"), // MuHelperFeaturePlugIn
-                IsActive = true,
-            },
-        };
+        var plugInConfigurations = new List<PlugInConfiguration>();
         var plugInManager = new PlugInManager(plugInConfigurations, new NullLoggerFactory(), null, null);
         var gameContext = new GameContext(gameConfig, contextProvider, mapInitializer, new NullLoggerFactory(), plugInManager, NullDropGenerator.Instance, new ConfigurationChangeMediator());
         mapInitializer.PlugInManager = gameContext.PlugInManager;

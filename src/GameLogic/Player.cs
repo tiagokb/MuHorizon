@@ -97,8 +97,6 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
 
     private SkillHitValidator? _skillHitValidator;
 
-    private IPetCommandManager? _petCommandManager;
-
     private Lazy<ComboStateMachine>? _comboStateLazy;
 
     private Vector2F _continuousPosition;
@@ -349,6 +347,11 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
     /// The mode the pet companion keeps through respawns and map changes.
     /// </summary>
     private NPC.CompanionMode _petCompanionMode = NPC.CompanionMode.AssistOwner;
+
+    /// <summary>
+    /// The health the pet companion left the world with (map change, unequipped): it comes back with it.
+    /// </summary>
+    private int? _petCompanionHealth;
 
     /// <summary>
     /// Gets the pet companion in the world (the Dark Lord's raven), if any.
@@ -666,26 +669,6 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
     }
 
     /// <summary>
-    /// Gets the pet command manager.
-    /// </summary>
-    public IPetCommandManager? PetCommandManager
-    {
-        get
-        {
-            if (this._petCommandManager is null
-                && this.Inventory?.GetItem(InventoryConstants.RightHandSlot) is { } pet && pet.IsTrainablePet())
-            {
-                // Since the Raven is currently the only pet that can attack, we directly use it.
-                // However, in the future we might use a factory as a strategy plugin here which creates the command manager
-                // depending on the actual pet.
-                this._petCommandManager = new RavenCommandManager(this, pet);
-            }
-
-            return this._petCommandManager;
-        }
-    }
-
-    /// <summary>
     /// Gets the last attacked target.
     /// </summary>
     public WeakReference<IAttackable?> LastAttackedTarget { get; } = new(null);
@@ -713,7 +696,6 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
 
         if (character is null)
         {
-            this.RemovePetCommandManager();
             this.LastAttackedTarget.SetTarget(null);
             this._comboStateLazy = null;
 
@@ -725,6 +707,8 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
             this.SkillList = null;
 
             this._selectedCharacter = null;
+            this._petCompanionHealth = null;
+            this.PetCompanionRespawnAt = null;
         }
         else
         {
@@ -2068,7 +2052,12 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
         var ravenEquipped = this.Inventory?.GetItem(InventoryConstants.RightHandSlot) is { Durability: > 0, Definition: { Group: 13, Number: 5 } };
         if (!ravenEquipped || this.CurrentMap is null)
         {
-            this.PetCompanionRespawnAt = null;
+            // Unequipping doesn't skip the respawn delay of a dead companion.
+            if (this.PetCompanionRespawnAt <= DateTime.UtcNow)
+            {
+                this.PetCompanionRespawnAt = null;
+            }
+
             await this.RemovePetCompanionAsync(leavesWithOwner: true).ConfigureAwait(false);
             return;
         }
@@ -2100,6 +2089,12 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
         var monster = new Monster(area, definition, gameMap, NullDropGenerator.Instance, intelligence, this.GameContext.PlugInManager, this.GameContext.PathFinderPool);
         this.PetCompanion = (monster, intelligence);
         monster.Initialize();
+        if (this._petCompanionHealth is { } carriedHealth)
+        {
+            monster.Health = Math.Clamp(carriedHealth, 1, monster.Health);
+            this._petCompanionHealth = null;
+        }
+
         intelligence.SetMode(this._petCompanionMode);
         await gameMap.AddAsync(monster).ConfigureAwait(false);
         monster.OnSpawn();
@@ -2146,19 +2141,11 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
         }
 
         this.PetCompanion = null;
+        this._petCompanionHealth = companion.IsAlive ? companion.Health : null;
         companion.LeavesWithOwner = leavesWithOwner;
         await companion.CurrentMap.RemoveAsync(companion).ConfigureAwait(false);
         companion.Dispose();
         await this.InvokeViewPlugInAsync<Views.World.ICompanionViewPlugIn>(p => p.ShowCompanionAsync(null, this._petCompanionMode)).ConfigureAwait(false);
-    }
-
-    /// <summary>
-    /// Removes the pet command manager.
-    /// </summary>
-    public void RemovePetCommandManager()
-    {
-        this._petCommandManager?.Dispose();
-        this._petCommandManager = null;
     }
 
     /// <summary>
@@ -2188,17 +2175,6 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
         }
 
         return $"Account: [{accountName}], Character:[{characterName}]";
-    }
-
-    /// <summary>
-    /// Resets the pet behavior.
-    /// </summary>
-    public async ValueTask ResetPetBehaviorAsync()
-    {
-        if (this.PetCommandManager is { } petCommandManager)
-        {
-            await petCommandManager.SetBehaviourAsync(PetBehaviour.Idle, null).ConfigureAwait(false);
-        }
     }
 
     /// <summary>
@@ -2303,8 +2279,6 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
     /// <inheritdoc />
     protected override async ValueTask DisposeAsyncCore()
     {
-        this._petCommandManager?.Dispose();
-        this._petCommandManager = null;
         this.LastAttackedTarget.SetTarget(null);
 
         this.PersistenceContext.Dispose();
@@ -3006,7 +2980,6 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
         await this.ClientReadyAfterMapChangeAsync().ConfigureAwait(false);
 
         await this.InvokeViewPlugInAsync<IUpdateRotationPlugIn>(p => p.UpdateRotationAsync()).ConfigureAwait(false);
-        await this.ResetPetBehaviorAsync().ConfigureAwait(false);
 
         // Add GM mark (mu logo above character's head).
         if (selectedCharacter.CharacterStatus == CharacterStatus.GameMaster)
@@ -3215,7 +3188,6 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
             {
                 var minimumExp = pet.Definition!.GetExperienceOfPetLevel(pet.Level, pet.Definition!.MaximumItemLevel);
                 pet.PetExperience = (int)Math.Max((int)(pet.PetExperience * 0.9), minimumExp);
-                await this.ResetPetBehaviorAsync().ConfigureAwait(false);
             }
         }
     }

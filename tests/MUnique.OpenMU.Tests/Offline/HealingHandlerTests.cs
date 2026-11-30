@@ -12,7 +12,6 @@ using MUnique.OpenMU.GameLogic;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.MuHelper;
 using MUnique.OpenMU.GameLogic.Offline;
-using MUnique.OpenMU.GameServer.RemoteView.MuHelper;
 
 /// <summary>
 /// Tests for <see cref="HealingHandler"/>.

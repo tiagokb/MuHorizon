@@ -36,6 +36,12 @@ public partial class GameConfiguration
     public byte CompanionLeashRange { get; set; } = 12;
 
     /// <summary>
+    /// Gets or sets how much of its maximum health (percent) the pet companion recovers per second
+    /// out of combat (see <see cref="CombatLockSeconds"/>); 0 disables it.
+    /// </summary>
+    public int PetCompanionRegenPercent { get; set; } = 5;
+
+    /// <summary>
     /// Gets or sets the market fee to list an item, in percent of its price.
     /// </summary>
     public int MarketFeePercent { get; set; } = 5;

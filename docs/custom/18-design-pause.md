@@ -11,7 +11,7 @@ limpa, revisa e fecha o design — para ter um norte e não refazer coisa.
    - [x] Duel (substituído pelo Desafio)
    - [x] Loja pessoal (substituída pelo Mercado)
    - [x] MU Helper / offline leveling (o motor `OfflinePlayer` fica: base dos dummies e Bots; renomear na revisão)
-   - [ ] Comandos de pet por skill (substituídos pelos modos de companheiro)
+   - [x] Comandos de pet por skill (substituídos pelos modos de companheiro)
    - [ ] Fluxo de quest legado (substituído pelas Missions) — **as quests de classe ainda não foram migradas**: o que elas usam fica até migrar
    - [ ] Views legadas sem uso (varredura: o que nenhum plugin Protobuf implementa/usa)
 2. **Inventário do legado** (frente 1) — junto com a limpeza.
@@ -70,7 +70,7 @@ Cada sessão fecha decisões num doc (ou seção). Pauta inicial e perguntas:
 - **IA**: invocações e mobs; cooldown de teste de 15 s da invocação.
 - **Warps** caindo em tile não andável (e movimento contínuo em tile não andável — `12-backlog.md`).
 - **Guild**: emblema.
-- **Companheiros**: visual (entrega D, `17-companions.md`).
+- **Companheiros**: visual (entrega D, `17-companions.md`). Corvo: **falta testar no jogo** a regeneração fora de combate e a vida guardada ao desequipar/trocar de mapa (`PetCompanionRegenPercent`).
 - **Talentos**: quest de especialização, reset, nossas árvores.
 - **Missions**: objetivo "usar item", migrar quests de classe, conteúdo real.
 - Demais itens abertos em `12-backlog.md` e `11-refinements.md`.

@@ -8,7 +8,6 @@ using MUnique.OpenMU.DataModel;
 using MUnique.OpenMU.GameLogic;
 using MUnique.OpenMU.GameLogic.MuHelper;
 using MUnique.OpenMU.GameLogic.Offline;
-using MUnique.OpenMU.GameServer.RemoteView.MuHelper;
 using Item = MUnique.OpenMU.Persistence.BasicModel.Item;
 using ItemDefinition = MUnique.OpenMU.Persistence.BasicModel.ItemDefinition;
 using ItemSlotType = MUnique.OpenMU.Persistence.BasicModel.ItemSlotType;

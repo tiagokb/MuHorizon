@@ -96,6 +96,12 @@ public static class PvpRules
     /// <returns><c>true</c> if the effect may be applied.</returns>
     public static bool CanAffect(IAttacker source, IAttackable target, bool harmful)
     {
+        // Companions are protected like their owner, also from the owner (see AttackableNpcBase.AttackByAsync).
+        if (harmful && target is Monster { SummonedBy: { } owner } && GetAttackingPlayer(source) is { } companionAttacker)
+        {
+            return CanAttack(companionAttacker, owner);
+        }
+
         if (target is not Player defender || GetAttackingPlayer(source) is not { } player || player == defender)
         {
             return true;

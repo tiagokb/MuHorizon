@@ -49,29 +49,3 @@ public enum PetStorageLocation
     /// </summary>
     InventoryPetSlot,
 }
-
-/// <summary>
-/// Defines the pet (raven) behavior.
-/// </summary>
-public enum PetBehaviour
-{
-    /// <summary>
-    /// The pet is in a idle mode, where it doesn't attack.
-    /// </summary>
-    Idle,
-
-    /// <summary>
-    /// The pet attacks random targets.
-    /// </summary>
-    AttackRandom,
-
-    /// <summary>
-    /// The pet attacks the same targets as the owner.
-    /// </summary>
-    AttackWithOwner,
-
-    /// <summary>
-    /// The pet attacks a specific target until it's dead.
-    /// </summary>
-    AttackTarget,
-}

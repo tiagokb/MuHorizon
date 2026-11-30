@@ -4,6 +4,7 @@
 
 namespace MUnique.OpenMU.GameLogic.NPC;
 
+using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.Pet;
 using MUnique.OpenMU.GameLogic.Views.World;
 
@@ -14,7 +15,16 @@ using MUnique.OpenMU.GameLogic.Views.World;
 /// </summary>
 public sealed class RavenIntelligence : SummonedMonsterIntelligence
 {
+    private static readonly TimeSpan RegenerationInterval = TimeSpan.FromSeconds(1);
+
     private readonly AttackerSurrogate _attacker;
+
+    /// <summary>
+    /// When the raven was last hit. Starts as just hit, so re-equipping it doesn't count as leaving the combat.
+    /// </summary>
+    private DateTime _lastHitUtc = DateTime.UtcNow;
+
+    private DateTime _nextRegenerationUtc;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="RavenIntelligence"/> class.
@@ -24,6 +34,39 @@ public sealed class RavenIntelligence : SummonedMonsterIntelligence
         : base(owner)
     {
         this._attacker = new AttackerSurrogate(owner, new RavenAttributeSystem(owner));
+    }
+
+    /// <summary>
+    /// Recovers health once per second while neither the raven nor its owner is in combat.
+    /// </summary>
+    public async ValueTask RegenerateAsync()
+    {
+        var now = DateTime.UtcNow;
+        if (now < this._nextRegenerationUtc)
+        {
+            return;
+        }
+
+        this._nextRegenerationUtc = now + RegenerationInterval;
+        var configuration = this.Owner.GameContext.Configuration;
+        if (this.Owner.IsInCombat || now - this._lastHitUtc < TimeSpan.FromSeconds(configuration.CombatLockSeconds))
+        {
+            return;
+        }
+
+        var monster = this.Monster;
+        var amount = (int)Math.Ceiling(monster.Attributes[Stats.MaximumHealth] * configuration.PetCompanionRegenPercent / 100);
+        if (monster.TryHeal(amount))
+        {
+            await monster.ForEachWorldObserverAsync<IPlayerVitalsPlugIn>(p => p.ShowVitalsAsync(monster), true).ConfigureAwait(false);
+        }
+    }
+
+    /// <inheritdoc />
+    public override void RegisterHit(IAttacker attacker)
+    {
+        this._lastHitUtc = DateTime.UtcNow;
+        base.RegisterHit(attacker);
     }
 
     /// <inheritdoc />

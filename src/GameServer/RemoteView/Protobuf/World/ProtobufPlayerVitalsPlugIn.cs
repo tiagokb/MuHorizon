@@ -6,6 +6,7 @@ namespace MUnique.OpenMU.GameServer.RemoteView.Protobuf.World;
 
 using MUnique.OpenMU.GameLogic;
 using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.NPC;
 using MUnique.OpenMU.GameLogic.Views.World;
 using MUnique.OpenMU.Network.Protobuf;
 
@@ -37,4 +38,16 @@ internal sealed class ProtobufPlayerVitalsPlugIn : IPlayerVitalsPlugIn
             },
         });
     }
+
+    /// <inheritdoc />
+    public ValueTask ShowVitalsAsync(Monster companion) =>
+        _player.SendEnvelopeAsync(new ServerEnvelope
+        {
+            EntityVitals = new S2CEntityVitals
+            {
+                EntityId = companion.Id,
+                CurrentHealth = (uint)companion.Health,
+                MaxHealth = (uint)companion.Attributes[Stats.MaximumHealth],
+            },
+        });
 }

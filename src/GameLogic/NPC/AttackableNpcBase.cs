@@ -109,6 +109,14 @@ public abstract class AttackableNpcBase : NonPlayerCharacter, IAttackable
             return null;
         }
 
+        // A companion is protected like its owner: not attackable by the owner, its party, or outside of PvP.
+        if (this is Monster { SummonedBy: { } owner }
+            && PvpRules.GetAttackingPlayer(attacker) is { } companionAttacker
+            && !PvpRules.CanAttack(companionAttacker, owner))
+        {
+            return null;
+        }
+
         if (PvpRules.GetAttackingPlayer(attacker) is { } attackingPlayer)
         {
             attackingPlayer.LastCombatUtc = DateTime.UtcNow;
@@ -184,6 +192,23 @@ public abstract class AttackableNpcBase : NonPlayerCharacter, IAttackable
     public void ReloadAttributes()
     {
         (this.Attributes as MonsterAttributeHolder)?.ApplyChanges();
+    }
+
+    /// <summary>
+    /// Recovers health, up to the maximum.
+    /// </summary>
+    /// <param name="amount">The amount of health.</param>
+    /// <returns><c>true</c> if health was recovered; <c>false</c> if it's dead or already at full health.</returns>
+    public bool TryHeal(int amount)
+    {
+        var missing = (int)this.Attributes[Stats.MaximumHealth] - this.Health;
+        if (!this.IsAlive || amount <= 0 || missing <= 0)
+        {
+            return false;
+        }
+
+        Interlocked.Add(ref this._health, Math.Min(amount, missing));
+        return true;
     }
 
     /// <summary>

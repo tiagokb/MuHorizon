@@ -231,6 +231,11 @@ public sealed class GameTickLoop
             {
                 await player.UpdatePetCompanionAsync().ConfigureAwait(false);
             }
+
+            if (player.PetCompanion?.Intelligence is NPC.RavenIntelligence raven)
+            {
+                await raven.RegenerateAsync().ConfigureAwait(false);
+            }
         }
     }
 

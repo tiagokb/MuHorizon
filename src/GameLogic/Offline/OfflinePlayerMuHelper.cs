@@ -29,7 +29,6 @@ public sealed class OfflinePlayerMuHelper : AsyncDisposable
     private readonly MovementHandler _movementHandler;
     private readonly RepairHandler _repairHandler;
     private readonly HealingHandler _healingHandler;
-    private readonly PetHandler _petHandler;
     private readonly CancellationTokenSource _cts = new();
     private readonly EventHandler<DeathInformation> _deathHandler;
     private readonly PeriodicTimer _timer = new(TimeSpan.FromMilliseconds(500));
@@ -53,7 +52,6 @@ public sealed class OfflinePlayerMuHelper : AsyncDisposable
         this._movementHandler = new MovementHandler(player, config);
         this._combatHandler = new CombatHandler(player, config, this._movementHandler);
         this._repairHandler = new RepairHandler(player, config);
-        this._petHandler = new PetHandler(player, config);
 
         if (config is null)
         {
@@ -71,7 +69,6 @@ public sealed class OfflinePlayerMuHelper : AsyncDisposable
     /// <summary>Starts the AI loop and a separate pet AI.</summary>
     public void Start()
     {
-        _ = this._petHandler.InitializeAsync();
         this._loopTask = this.RunLoopAsync(this._cts.Token);
     }
 
@@ -97,7 +94,6 @@ public sealed class OfflinePlayerMuHelper : AsyncDisposable
             }
         }
 
-        await this._petHandler.StopAsync().ConfigureAwait(false);
         await base.DisposeAsyncCore().ConfigureAwait(false);
     }
 
@@ -175,7 +171,6 @@ public sealed class OfflinePlayerMuHelper : AsyncDisposable
         }
 
         await this._repairHandler.PerformRepairsAsync().ConfigureAwait(false);
-        await this._petHandler.CheckPetDurabilityAsync().ConfigureAwait(false);
 
         if (this.IsOnSkillCooldown())
         {
