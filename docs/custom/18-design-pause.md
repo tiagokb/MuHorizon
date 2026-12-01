@@ -16,7 +16,7 @@ limpa, revisa e fecha o design — para ter um norte e não refazer coisa.
    - [ ] Código binário legado: só o WebSocket cria jogadores (`ProtobufRemotePlayer`), o protocolo antigo não roda mais. Sai por área o que já está migrado; o resto fica como referência (lista na frente 1):
      - [x] Mundo e skills
      - [x] Itens, baú e NPC
-     - [ ] Guild, party, amigos, chat e trade
+     - [x] Guild, party, amigos, chat e trade
      - [ ] Login, personagem e eventos
    - [ ] Por último (com destino das views abaixo decidido): `RemotePlayer`, pacotes, criptografia, Connect Server
 2. **Inventário do legado** (frente 1) — junto com a limpeza.
@@ -46,7 +46,7 @@ estar cobertas por outra mensagem — conferir uma a uma):
 - Baú: `IShowVaultLockChangeResponse`, `IUpdateVaultState`, `IUpdateVaultMoney`.
 - Skills: `IShowRageAttack`, `IShowRageAttackRange`, `IShowChainLightning`, `IShowSkillStageUpdate`.
 - Mundo: `IMapEventStateUpdate` (invasões), `IWeatherStatusUpdate`, `IShowDialog` (Blood Castle).
-- Outros: `IChatRoomCreated`, `IShowLoginWindow`. Comandos do cliente sem Protobuf mantidos: emotes (`AnimationHandlerPlugIn`), teleportar aliado, cancelar efeito, skills do RF, entradas de Balgass, reparo de item, juntar/separar joias, senha e zen do baú, buff da Elf Soldier. A Chaos Machine do nosso cliente não escolhe o slot de socket (manda sempre 0).
+- Outros: `IChatRoomCreated`, `IShowLoginWindow`. Comandos do cliente sem Protobuf mantidos: emotes (`AnimationHandlerPlugIn`), teleportar aliado, cancelar efeito, skills do RF, entradas de Balgass, reparo de item, juntar/separar joias, senha e zen do baú, buff da Elf Soldier, sala de chat entre amigos, aparecer offline, guerra e aliança de guild. A Chaos Machine do nosso cliente não escolhe o slot de socket (manda sempre 0).
 
 ## Frente 2 — Design do jogo (brainstorm)
 
