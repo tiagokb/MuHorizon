@@ -18,6 +18,10 @@ internal sealed class ProtobufTeleportPlugIn : ITeleportPlugIn
 
     public ProtobufTeleportPlugIn(ProtobufRemotePlayer player) => _player = player;
 
+    /// <inheritdoc />
+    public ValueTask ShowTeleportRejectedAsync() =>
+        _player.SendEnvelopeAsync(new ServerEnvelope { TeleportRejected = new S2CTeleportRejected() });
+
     public ValueTask ShowTeleportedAsync()
     {
         var tile = _player.Position;

@@ -4,6 +4,7 @@
 
 namespace MUnique.OpenMU.GameLogic.Inputs;
 
+using MUnique.OpenMU.GameLogic.Views.World;
 using MUnique.OpenMU.Pathfinding;
 
 /// <summary>
@@ -25,17 +26,26 @@ public sealed class TeleportInput : IPlayerInput
     /// <inheritdoc />
     public async ValueTask HandleAsync(Player player)
     {
+        // A second request while teleporting is ignored: the client is still waiting for the first one.
+        if (!player.IsTeleporting && !await this.TryTeleportAsync(player).ConfigureAwait(false))
+        {
+            await player.InvokeViewPlugInAsync<ITeleportPlugIn>(p => p.ShowTeleportRejectedAsync()).ConfigureAwait(false);
+        }
+    }
+
+    private async ValueTask<bool> TryTeleportAsync(Player player)
+    {
         // Rooted, stunned or asleep: no movement skill.
-        if (!player.IsAlive || player.IsTeleporting || player.ActiveCast is not null
+        if (!player.IsAlive || player.ActiveCast is not null
             || !SkillCastRules.CanAttack(player) || SkillCastRules.IsCrowdControlled(player))
         {
-            return;
+            return false;
         }
 
         if (player.CurrentMap is not { } map
             || SkillCastRules.GetCastableSkill(player, TeleportSkillNumber)?.Skill is not { } skill)
         {
-            return;
+            return false;
         }
 
         // Aimed at a wall, a stone or someone's feet: land on the nearest free tile instead of not
@@ -43,18 +53,19 @@ public sealed class TeleportInput : IPlayerInput
         var range = skill.Range + SkillCastRules.RangeTolerance;
         if (FindLandingTile(map, player, _target, range) is not { } target)
         {
-            return;
+            return false;
         }
 
         if (!await player.TryConsumeForSkillAsync(skill).ConfigureAwait(false))
         {
-            return;
+            return false;
         }
 
         // Not awaited: the teleport animation takes ~2 seconds and must not stall the map's tick.
         // TeleportAsync sets IsTeleporting before its first await, so a second request in a
         // later tick is rejected above.
         _ = player.TeleportAsync(target, skill);
+        return true;
     }
 
     private const int MaxSnapDistance = 3;

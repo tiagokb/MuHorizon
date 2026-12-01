@@ -74,6 +74,8 @@ public sealed class SkillInput : IPlayerInput
         {
             if (!LineOfSight.HasLineOfSight(player.Position, target.Position, map))
             {
+                player.Logger.LogDebug("[COMBAT] SkillCast id={SkillId}: no line of sight from {From} to {To}", _skillId, player.Position, target.Position);
+                await player.ShowBlueMessageAsync("No line of sight to the target.").ConfigureAwait(false);
                 return;
             }
         }

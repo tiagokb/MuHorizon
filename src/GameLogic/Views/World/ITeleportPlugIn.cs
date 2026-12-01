@@ -13,4 +13,9 @@ public interface ITeleportPlugIn : IViewPlugIn
     /// Will be called when the player teleported or failed to teleport to another location of the same map.
     /// </summary>
     ValueTask ShowTeleportedAsync();
+
+    /// <summary>
+    /// Will be called when the teleport of the player was refused, so it doesn't wait for it.
+    /// </summary>
+    ValueTask ShowTeleportRejectedAsync();
 }
