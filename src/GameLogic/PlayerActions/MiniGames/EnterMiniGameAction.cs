@@ -71,12 +71,6 @@ public class EnterMiniGameAction
             return;
         }
 
-        if (!this.CheckPlayerKillState(miniGameDefinition, player))
-        {
-            await player.InvokeViewPlugInAsync<IShowMiniGameEnterResultPlugIn>(p => p.ShowResultAsync(miniGameType, EnterResult.PlayerKillerCantEnter)).ConfigureAwait(false);
-            return;
-        }
-
         if (player.GuildWarContext is { State: GuildWarState.Started or GuildWarState.Requested })
         {
             await player.InvokeViewPlugInAsync<IShowMiniGameEnterResultPlugIn>(p => p.ShowResultAsync(miniGameType, EnterResult.Failed)).ConfigureAwait(false);
@@ -131,16 +125,6 @@ public class EnterMiniGameAction
         {
             await player.InvokeViewPlugInAsync<IShowMiniGameEnterResultPlugIn>(p => p.ShowResultAsync(miniGameType, enterResult)).ConfigureAwait(false);
         }
-    }
-
-    private bool CheckPlayerKillState(MiniGameDefinition miniGameDefinition, Player player)
-    {
-        if (miniGameDefinition.ArePlayerKillersAllowedToEnter)
-        {
-            return true;
-        }
-
-        return player.SelectedCharacter?.State < HeroState.PlayerKiller1stStage;
     }
 
     private async ValueTask ConsumeTicketItemAsync(Item? ticketItem, Player player)

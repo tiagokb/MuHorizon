@@ -103,12 +103,6 @@ internal static class BotMiniGameHandler
             return false;
         }
 
-        if (!definition.ArePlayerKillersAllowedToEnter && bot.SelectedCharacter?.State >= HeroState.PlayerKiller1stStage)
-        {
-            reason = "player killers cannot enter";
-            return false;
-        }
-
         reason = string.Empty;
         return true;
     }

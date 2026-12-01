@@ -37,6 +37,6 @@ public class PostChatCommandPlugIn : IChatCommandPlugIn
         }
 
         message = $"{player.SelectedCharacter?.Name}: {message}";
-        await player.GameContext.SendGlobalChatMessageAsync("[POST]", message, ChatMessageType.Gens).ConfigureAwait(false);
+        await player.GameContext.SendGlobalChatMessageAsync("[POST]", message, ChatMessageType.Post).ConfigureAwait(false);
     }
 }

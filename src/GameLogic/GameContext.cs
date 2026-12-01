@@ -151,9 +151,6 @@ public class GameContext : AsyncDisposable, IGameContext
     public ConcurrentDictionary<string, Player> PlayersByCharacterName { get; } = new ConcurrentDictionary<string, Player>(StringComparer.OrdinalIgnoreCase);
 
     /// <inheritdoc />
-    public ConcurrentDictionary<(Player Attacker, Player Defender), DateTime> SelfDefenseState { get; } = new();
-
-    /// <inheritdoc />
     public IPartyManager PartyManager { get; }
 
     /// <inheritdoc />

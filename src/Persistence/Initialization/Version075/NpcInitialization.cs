@@ -259,14 +259,5 @@ internal partial class NpcInitialization : InitializerBase
             def.SetGuid(def.Number);
             this.GameConfiguration.Monsters.Add(def);
         }
-
-        {
-            var def = this.Context.CreateNew<MonsterDefinition>();
-            def.Number = 200;
-            def.Designation = "Soccerball";
-            def.ObjectKind = NpcObjectKind.SoccerBall;
-            def.SetGuid(def.Number);
-            this.GameConfiguration.Monsters.Add(def);
-        }
     }
 }

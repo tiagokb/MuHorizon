@@ -306,50 +306,6 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                     b.ToTable("AttributeRequirement", "config");
                 });
 
-            modelBuilder.Entity("MUnique.OpenMU.Persistence.EntityFramework.Model.BattleZoneDefinition", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<Guid?>("GroundId")
-                        .HasColumnType("uuid");
-
-                    b.Property<Guid?>("LeftGoalId")
-                        .HasColumnType("uuid");
-
-                    b.Property<byte?>("LeftTeamSpawnPointX")
-                        .HasColumnType("smallint");
-
-                    b.Property<byte>("LeftTeamSpawnPointY")
-                        .HasColumnType("smallint");
-
-                    b.Property<Guid?>("RightGoalId")
-                        .HasColumnType("uuid");
-
-                    b.Property<byte?>("RightTeamSpawnPointX")
-                        .HasColumnType("smallint");
-
-                    b.Property<byte>("RightTeamSpawnPointY")
-                        .HasColumnType("smallint");
-
-                    b.Property<int>("Type")
-                        .HasColumnType("integer");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("GroundId")
-                        .IsUnique();
-
-                    b.HasIndex("LeftGoalId")
-                        .IsUnique();
-
-                    b.HasIndex("RightGoalId")
-                        .IsUnique();
-
-                    b.ToTable("BattleZoneDefinition", "config");
-                });
-
             modelBuilder.Entity("MUnique.OpenMU.Persistence.EntityFramework.Model.Buff", b =>
                 {
                     b.Property<Guid>("Id")
@@ -434,9 +390,6 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                         .HasMaxLength(10)
                         .HasColumnType("character varying(10)");
 
-                    b.Property<int>("PlayerKillCount")
-                        .HasColumnType("integer");
-
                     b.Property<byte>("Pose")
                         .HasColumnType("smallint");
 
@@ -445,12 +398,6 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
 
                     b.Property<byte>("PositionY")
                         .HasColumnType("smallint");
-
-                    b.Property<int>("State")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("StateRemainingSeconds")
-                        .HasColumnType("integer");
 
                     b.Property<string>("StoreName")
                         .HasColumnType("text");
@@ -1124,9 +1071,6 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
-                    b.Property<Guid?>("BattleZoneId")
-                        .HasColumnType("uuid");
-
                     b.Property<int>("Discriminator")
                         .HasColumnType("integer");
 
@@ -1156,9 +1100,6 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                         .HasColumnType("bytea");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("BattleZoneId")
-                        .IsUnique();
 
                     b.HasIndex("GameConfigurationId");
 
@@ -2465,9 +2406,6 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                     b.Property<bool>("AllowParty")
                         .HasColumnType("boolean");
 
-                    b.Property<bool>("ArePlayerKillersAllowedToEnter")
-                        .HasColumnType("boolean");
-
                     b.Property<string>("Description")
                         .IsRequired()
                         .HasColumnType("text");
@@ -3096,29 +3034,6 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                     b.ToTable("QuestReward", "config");
                 });
 
-            modelBuilder.Entity("MUnique.OpenMU.Persistence.EntityFramework.Model.Rectangle", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<byte>("X1")
-                        .HasColumnType("smallint");
-
-                    b.Property<byte>("X2")
-                        .HasColumnType("smallint");
-
-                    b.Property<byte>("Y1")
-                        .HasColumnType("smallint");
-
-                    b.Property<byte>("Y2")
-                        .HasColumnType("smallint");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Rectangle", "config");
-                });
-
             modelBuilder.Entity("MUnique.OpenMU.Persistence.EntityFramework.Model.SimpleCraftingSettings", b =>
                 {
                     b.Property<Guid>("Id")
@@ -3599,30 +3514,6 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                     b.Navigation("RawAttribute");
                 });
 
-            modelBuilder.Entity("MUnique.OpenMU.Persistence.EntityFramework.Model.BattleZoneDefinition", b =>
-                {
-                    b.HasOne("MUnique.OpenMU.Persistence.EntityFramework.Model.Rectangle", "RawGround")
-                        .WithOne()
-                        .HasForeignKey("MUnique.OpenMU.Persistence.EntityFramework.Model.BattleZoneDefinition", "GroundId")
-                        .OnDelete(DeleteBehavior.Cascade);
-
-                    b.HasOne("MUnique.OpenMU.Persistence.EntityFramework.Model.Rectangle", "RawLeftGoal")
-                        .WithOne()
-                        .HasForeignKey("MUnique.OpenMU.Persistence.EntityFramework.Model.BattleZoneDefinition", "LeftGoalId")
-                        .OnDelete(DeleteBehavior.Cascade);
-
-                    b.HasOne("MUnique.OpenMU.Persistence.EntityFramework.Model.Rectangle", "RawRightGoal")
-                        .WithOne()
-                        .HasForeignKey("MUnique.OpenMU.Persistence.EntityFramework.Model.BattleZoneDefinition", "RightGoalId")
-                        .OnDelete(DeleteBehavior.Cascade);
-
-                    b.Navigation("RawGround");
-
-                    b.Navigation("RawLeftGoal");
-
-                    b.Navigation("RawRightGoal");
-                });
-
             modelBuilder.Entity("MUnique.OpenMU.Persistence.EntityFramework.Model.Buff", b =>
                 {
                     b.HasOne("MUnique.OpenMU.Persistence.EntityFramework.Model.MagicEffectDefinition", "RawMagicEffectDefinition")
@@ -3883,11 +3774,6 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
 
             modelBuilder.Entity("MUnique.OpenMU.Persistence.EntityFramework.Model.GameMapDefinition", b =>
                 {
-                    b.HasOne("MUnique.OpenMU.Persistence.EntityFramework.Model.BattleZoneDefinition", "RawBattleZone")
-                        .WithOne()
-                        .HasForeignKey("MUnique.OpenMU.Persistence.EntityFramework.Model.GameMapDefinition", "BattleZoneId")
-                        .OnDelete(DeleteBehavior.Cascade);
-
                     b.HasOne("MUnique.OpenMU.Persistence.EntityFramework.Model.GameConfiguration", null)
                         .WithMany("RawMaps")
                         .HasForeignKey("GameConfigurationId")
@@ -3896,8 +3782,6 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                     b.HasOne("MUnique.OpenMU.Persistence.EntityFramework.Model.GameMapDefinition", "RawSafezoneMap")
                         .WithMany()
                         .HasForeignKey("SafezoneMapId");
-
-                    b.Navigation("RawBattleZone");
 
                     b.Navigation("RawSafezoneMap");
                 });

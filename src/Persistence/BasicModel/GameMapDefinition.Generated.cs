@@ -169,24 +169,6 @@ public partial class GameMapDefinition : MUnique.OpenMU.DataModel.Configuration.
         set => base.SafezoneMap = value;
     }
 
-    /// <summary>
-    /// Gets the raw object of <see cref="BattleZone" />.
-    /// </summary>
-    [System.Text.Json.Serialization.JsonPropertyName("battleZone")]
-    public BattleZoneDefinition RawBattleZone
-    {
-        get => base.BattleZone as BattleZoneDefinition;
-        set => base.BattleZone = value;
-    }
-
-    /// <inheritdoc/>
-    [System.Text.Json.Serialization.JsonIgnore]
-    public override MUnique.OpenMU.DataModel.Configuration.BattleZoneDefinition BattleZone
-    {
-        get => base.BattleZone;
-        set => base.BattleZone = value;
-    }
-
     /// <inheritdoc />
     public override MUnique.OpenMU.DataModel.Configuration.GameMapDefinition Clone(MUnique.OpenMU.DataModel.Configuration.GameConfiguration gameConfiguration)
     {

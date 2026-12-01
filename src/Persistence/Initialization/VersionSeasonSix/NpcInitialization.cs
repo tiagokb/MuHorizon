@@ -794,26 +794,6 @@ internal partial class NpcInitialization : Version095d.NpcInitialization
 
         {
             var def = this.Context.CreateNew<MonsterDefinition>();
-            def.Number = 543;
-            def.Designation = "Gens Duprian";
-            def.NpcWindow = NpcWindow.NpcDialog;
-            def.ObjectKind = NpcObjectKind.PassiveNpc;
-            this.GameConfiguration.Monsters.Add(def);
-            def.SetGuid(def.Number);
-        }
-
-        {
-            var def = this.Context.CreateNew<MonsterDefinition>();
-            def.Number = 544;
-            def.Designation = "Gens Vanert";
-            def.NpcWindow = NpcWindow.NpcDialog;
-            def.ObjectKind = NpcObjectKind.PassiveNpc;
-            this.GameConfiguration.Monsters.Add(def);
-            def.SetGuid(def.Number);
-        }
-
-        {
-            var def = this.Context.CreateNew<MonsterDefinition>();
             def.Number = 566;
             def.Designation = "Mercenary Guild Felicia";
             def.NpcWindow = NpcWindow.NpcDialog;

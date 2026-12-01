@@ -81,7 +81,6 @@ public static class GameConfigurationHelper
         { typeof(GameMapDefinition), c => c.Maps },
         { typeof(ExitGate), c => c.Maps.SelectMany(m => m.ExitGates) },
         { typeof(EnterGate), c => c.Maps.SelectMany(m => m.EnterGates) },
-        { typeof(BattleZoneDefinition), c => c.Maps.Select(m => m.BattleZone).WhereNotNull() },
         {
             typeof(MonsterSpawnArea), c => c.Maps.SelectMany(m => m.MonsterSpawns)
                 .Concat(c.MiniGameDefinitions.SelectMany(m => m.ChangeEvents).Select(e => e.SpawnArea).WhereNotNull())

@@ -40,12 +40,12 @@ public class PlayerLosesExperienceAfterDeathPlugInConfiguration
         /// </summary>
         /// <param name="minimumLevel">The minimum level.</param>
         /// <param name="isMaster">If set to <c>true</c>, this entry only applies to master characters.</param>
-        /// <param name="losses">The losses.</param>
-        public LossOfLevel(int minimumLevel, bool isMaster, List<LossPerStage> losses)
+        /// <param name="experienceLossPercentage">The experience loss percentage.</param>
+        public LossOfLevel(int minimumLevel, bool isMaster, double experienceLossPercentage)
         {
             this.MinimumLevel = minimumLevel;
             this.IsMaster = isMaster;
-            this.Losses = losses;
+            this.ExperienceLossPercentage = experienceLossPercentage;
         }
 
         /// <summary>
@@ -62,44 +62,6 @@ public class PlayerLosesExperienceAfterDeathPlugInConfiguration
         /// </summary>
         [Display(ResourceType = typeof(PlugInResources), Name = nameof(PlugInResources.PlayerLosesExperienceAfterDeathPlugInConfiguration_IsMaster_Name))]
         public bool IsMaster { get; set; }
-
-        /// <summary>
-        /// Gets or sets the loss per <see cref="HeroState"/>.
-        /// </summary>
-        [Display(ResourceType = typeof(PlugInResources), Name = nameof(PlugInResources.PlayerLosesExperienceAfterDeathPlugInConfiguration_Losses_Name))]
-        [MemberOfAggregate]
-        [ScaffoldColumn(true)]
-        public ICollection<LossPerStage> Losses { get; set; } = [];
-    }
-
-    /// <summary>
-    /// Defines the experience loss for a specific <see cref="HeroState"/>.
-    /// </summary>
-    public class LossPerStage
-    {
-        /// <summary>
-        /// Initializes a new instance of the <see cref="LossPerStage"/> class.
-        /// </summary>
-        public LossPerStage()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="LossPerStage"/> class.
-        /// </summary>
-        /// <param name="state">The state.</param>
-        /// <param name="experienceLossPercentage">The experience loss percentage.</param>
-        public LossPerStage(HeroState state, double experienceLossPercentage)
-        {
-            this.State = state;
-            this.ExperienceLossPercentage = experienceLossPercentage;
-        }
-
-        /// <summary>
-        /// Gets or sets the state.
-        /// </summary>
-        [Display(ResourceType = typeof(PlugInResources), Name = nameof(PlugInResources.PlayerLosesExperienceAfterDeathPlugInConfiguration_State_Name))]
-        public HeroState State { get; set; }
 
         /// <summary>
         /// Gets or sets the experience loss percentage.

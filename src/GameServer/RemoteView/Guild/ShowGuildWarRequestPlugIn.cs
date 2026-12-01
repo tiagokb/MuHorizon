@@ -26,8 +26,8 @@ public class ShowGuildWarRequestPlugIn : IShowGuildWarRequestPlugIn
     public ShowGuildWarRequestPlugIn(RemotePlayer player) => this._player = player;
 
     /// <inheritdoc/>
-    public async ValueTask ShowRequestAsync(string requestingGuildName, GameLogic.GuildWar.GuildWarType warType)
+    public async ValueTask ShowRequestAsync(string requestingGuildName)
     {
-        await this._player.Connection.SendGuildWarRequestAsync(requestingGuildName, warType.Convert()).ConfigureAwait(false);
+        await this._player.Connection.SendGuildWarRequestAsync(requestingGuildName, Network.Packets.ServerToClient.GuildWarType.Normal).ConfigureAwait(false);
     }
 }

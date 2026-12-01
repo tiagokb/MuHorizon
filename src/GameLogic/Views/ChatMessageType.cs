@@ -35,9 +35,9 @@ public enum ChatMessageType
     Alliance,
 
     /// <summary>
-    /// A chat message which can only be read inside the same gens side.
+    /// A chat message which is posted to all players (/post).
     /// </summary>
-    Gens,
+    Post,
 
     /// <summary>
     /// A golden message which is sent to all observing players.

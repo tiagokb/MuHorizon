@@ -283,7 +283,6 @@ public sealed class MapObjectSelector
         {
             result |= objectKind == NpcObjectKind.Trap
                       || objectKind == NpcObjectKind.Statue
-                      || objectKind == NpcObjectKind.SoccerBall
                       || objectKind == NpcObjectKind.Destructible;
         }
 

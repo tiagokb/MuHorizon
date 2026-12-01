@@ -35,17 +35,7 @@ public sealed class GuardIntelligence : BasicMonsterIntelligence
     }
 
     /// <inheritdoc />
-    protected override async ValueTask<IAttackable?> SearchNextTargetAsync()
-    {
-        var currentMap = this.Npc.CurrentMap;
-        var nextTarget = currentMap.GetAttackablesInRange(this.Npc.Position, this.Npc.Definition.ViewRange)
-            .OfType<Player>()
-            .Where(o => o is { SelectedCharacter.State: >= HeroState.PlayerKiller1stStage, IsAlive: true }
-                && !o.IsAtSafezone())
-            .MinBy(this.Npc.GetDistanceTo) as IAttackable;
-
-        return nextTarget;
-    }
+    protected override ValueTask<IAttackable?> SearchNextTargetAsync() => new((IAttackable?)null);
 
     /// <inheritdoc />
     protected override void OnStart()

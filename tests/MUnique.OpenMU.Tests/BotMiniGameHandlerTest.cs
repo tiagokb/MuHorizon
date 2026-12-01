@@ -94,27 +94,6 @@ public class BotMiniGameHandlerTest
     }
 
     /// <summary>
-    /// A player killer bot (should never happen, but the rule is mirrored from the player entry)
-    /// cannot enter events which disallow player killers.
-    /// </summary>
-    /// <param name="killersAllowed">Whether the event allows player killers.</param>
-    /// <param name="expected">Whether the bot qualifies.</param>
-    [TestCase(false, false)]
-    [TestCase(true, true)]
-    public async ValueTask EnforcesPlayerKillerRestrictionAsync(bool killersAllowed, bool expected)
-    {
-        var gameContext = GameContextTestHelper.CreateGameContext();
-        var bot = await CreateBotAsync(gameContext).ConfigureAwait(false);
-        bot.Attributes![Stats.Level] = 100;
-        bot.SelectedCharacter!.State = HeroState.PlayerKiller1stStage;
-        var definition = new MiniGameDefinition { MinimumCharacterLevel = 0, MaximumCharacterLevel = 400, ArePlayerKillersAllowedToEnter = killersAllowed };
-
-        var eligible = BotMiniGameHandler.IsEligible(bot, definition, out _);
-
-        Assert.That(eligible, Is.EqualTo(expected));
-    }
-
-    /// <summary>
     /// Only the bots of the party whose MASTER enters are taken along - and only the bots, not the
     /// human members.
     /// </summary>

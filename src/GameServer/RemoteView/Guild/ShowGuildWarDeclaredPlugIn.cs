@@ -30,7 +30,7 @@ public class ShowGuildWarDeclaredPlugIn : IShowGuildWarDeclaredPlugIn
     {
         if (this._player.GuildWarContext is { } guildWarContext)
         {
-            await this._player.Connection.SendGuildWarDeclaredAsync(guildWarContext.EnemyTeamName, guildWarContext.WarType.Convert(), (byte)guildWarContext.Team).ConfigureAwait(false);
+            await this._player.Connection.SendGuildWarDeclaredAsync(guildWarContext.EnemyTeamName, Network.Packets.ServerToClient.GuildWarType.Normal, (byte)guildWarContext.Team).ConfigureAwait(false);
         }
     }
 }

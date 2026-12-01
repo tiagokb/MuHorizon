@@ -9,47 +9,6 @@ using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.Interfaces;
 
 /// <summary>
-/// The hero state of a player. Given enough time, the state converges to <see cref="Normal"/>.
-/// </summary>
-public enum HeroState
-{
-    /// <summary>
-    /// The character is new.
-    /// </summary>
-    New,
-
-    /// <summary>
-    /// The character is a hero.
-    /// </summary>
-    Hero,
-
-    /// <summary>
-    /// The character is a hero, but the hero state is almost gone.
-    /// </summary>
-    LightHero,
-
-    /// <summary>
-    /// The normal state.
-    /// </summary>
-    Normal,
-
-    /// <summary>
-    /// The character killed another character, and has a kill warning.
-    /// </summary>
-    PlayerKillWarning,
-
-    /// <summary>
-    /// The character killed two characters, and has some restrictions.
-    /// </summary>
-    PlayerKiller1stStage,
-
-    /// <summary>
-    /// The character killed more than two characters, and has hard restrictions.
-    /// </summary>
-    PlayerKiller2ndStage,
-}
-
-/// <summary>
 /// The Character Status of a player.
 /// </summary>
 public enum CharacterStatus
@@ -163,21 +122,6 @@ public class Character
     /// Gets or sets the y-coordinate of its map position.
     /// </summary>
     public byte PositionY { get; set; }
-
-    /// <summary>
-    /// Gets or sets the player kill count.
-    /// </summary>
-    public int PlayerKillCount { get; set; }
-
-    /// <summary>
-    /// Gets or sets the remaining seconds for the current hero state, when the player state is not normal.
-    /// </summary>
-    public int StateRemainingSeconds { get; set; }
-
-    /// <summary>
-    /// Gets or sets the hero state.
-    /// </summary>
-    public HeroState State { get; set; }
 
     /// <summary>
     /// Gets or sets the character status.

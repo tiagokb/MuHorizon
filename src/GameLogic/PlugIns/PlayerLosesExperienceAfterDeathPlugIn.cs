@@ -50,14 +50,14 @@ public class PlayerLosesExperienceAfterDeathPlugIn : IAttackableGotKilledPlugIn,
         this.Configuration ??= CreateDefaultConfiguration();
         if (characterClass.IsMasterClass)
         {
-            if (this.CalculateNewExperience(selectedCharacter, selectedCharacter.MasterExperience, player.GameContext.MasterExperienceTable, attributes, Stats.MasterLevel, player.GameContext.Configuration.MaximumMasterLevel) is { } newExperience)
+            if (this.CalculateNewExperience(selectedCharacter.MasterExperience, player.GameContext.MasterExperienceTable, attributes, Stats.MasterLevel, player.GameContext.Configuration.MaximumMasterLevel) is { } newExperience)
             {
                 selectedCharacter.MasterExperience = newExperience;
             }
         }
         else
         {
-            if (this.CalculateNewExperience(selectedCharacter, selectedCharacter.Experience, player.GameContext.ExperienceTable, attributes, Stats.Level, player.GameContext.Configuration.MaximumLevel) is { } newExperience)
+            if (this.CalculateNewExperience(selectedCharacter.Experience, player.GameContext.ExperienceTable, attributes, Stats.Level, player.GameContext.Configuration.MaximumLevel) is { } newExperience)
             {
                 selectedCharacter.Experience = newExperience;
             }
@@ -76,59 +76,15 @@ public class PlayerLosesExperienceAfterDeathPlugIn : IAttackableGotKilledPlugIn,
         {
             LossesPerLevel =
             [
-                new(
-                    10,
-                    false,
-                    [
-                        new(HeroState.New, 1),
-                        new(HeroState.Hero, 1),
-                        new(HeroState.LightHero, 1),
-                        new(HeroState.Normal, 1),
-                        new(HeroState.PlayerKillWarning, 5),
-                        new(HeroState.PlayerKiller1stStage, 6),
-                        new(HeroState.PlayerKiller2ndStage, 7),
-                    ]),
-                new(
-                    150,
-                    false,
-                    [
-                        new(HeroState.New, 1),
-                        new(HeroState.Hero, 1),
-                        new(HeroState.LightHero, 1),
-                        new(HeroState.Normal, 1),
-                        new(HeroState.PlayerKillWarning, 4),
-                        new(HeroState.PlayerKiller1stStage, 5),
-                        new(HeroState.PlayerKiller2ndStage, 6),
-                    ]),
-                new(
-                    220,
-                    false,
-                    [
-                        new(HeroState.New, 1),
-                        new(HeroState.Hero, 1),
-                        new(HeroState.LightHero, 1),
-                        new(HeroState.Normal, 1),
-                        new(HeroState.PlayerKillWarning, 3),
-                        new(HeroState.PlayerKiller1stStage, 4),
-                        new(HeroState.PlayerKiller2ndStage, 5),
-                    ]),
-                new(
-                    0,
-                    true,
-                    [
-                        new(HeroState.New, 0.7),
-                        new(HeroState.Hero, 0.7),
-                        new(HeroState.LightHero, 0.7),
-                        new(HeroState.Normal, 0.7),
-                        new(HeroState.PlayerKillWarning, 2),
-                        new(HeroState.PlayerKiller1stStage, 3),
-                        new(HeroState.PlayerKiller2ndStage, 4),
-                    ]),
+                new(10, false, 1),
+                new(150, false, 1),
+                new(220, false, 1),
+                new(0, true, 0.7),
             ],
         };
     }
 
-    private long? CalculateNewExperience(Character character, long currentExperience, long[] expTable, IAttributeSystem attributes, AttributeDefinition levelDefinition, int maximumLevel)
+    private long? CalculateNewExperience(long currentExperience, long[] expTable, IAttributeSystem attributes, AttributeDefinition levelDefinition, int maximumLevel)
     {
         var level = (int)attributes[levelDefinition];
         if (level >= maximumLevel)
@@ -139,18 +95,17 @@ public class PlayerLosesExperienceAfterDeathPlugIn : IAttackableGotKilledPlugIn,
         var expForCurrentLevel = expTable[level];
         var expForNextLevel = expTable[level + 1];
         var expDiff = expForNextLevel - expForCurrentLevel;
-        var lossPercentage = this.GetLossPercentage(level, levelDefinition == Stats.MasterLevel, character.State);
+        var lossPercentage = this.GetLossPercentage(level, levelDefinition == Stats.MasterLevel);
         var loss = (int)(expDiff * (lossPercentage / 100.0));
         return Math.Max(expForCurrentLevel, currentExperience - loss);
     }
 
-    private double GetLossPercentage(int playerLevel, bool isMaster, HeroState heroState)
+    private double GetLossPercentage(int playerLevel, bool isMaster)
     {
         return this.Configuration?.LossesPerLevel
             .Where(l => l.IsMaster == isMaster)
             .OrderByDescending(l => l.MinimumLevel)
             .FirstOrDefault(l => l.MinimumLevel <= playerLevel)
-            ?.Losses.FirstOrDefault(loss => loss.State == heroState)
             ?.ExperienceLossPercentage ?? 0;
     }
 }

@@ -88,13 +88,6 @@ public partial class GameMapDefinition
     public virtual GameMapDefinition? SafezoneMap { get; set; }
 
     /// <summary>
-    /// Gets or sets the battle zone.
-    /// This is usually just defined by the Arena map.
-    /// </summary>
-    [MemberOfAggregate]
-    public virtual BattleZoneDefinition? BattleZone { get; set; }
-
-    /// <summary>
     /// Gets or sets the spawn gates.
     /// </summary>
     [MemberOfAggregate]

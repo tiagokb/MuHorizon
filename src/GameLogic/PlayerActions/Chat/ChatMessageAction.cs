@@ -24,7 +24,6 @@ public class ChatMessageAction
             { "~", ChatMessageType.Party },
             { "@", ChatMessageType.Guild },
             { "@@", ChatMessageType.Alliance },
-            { "$", ChatMessageType.Gens },
             { "!", ChatMessageType.GlobalNotification },
             { "/", ChatMessageType.Command },
         };

@@ -103,11 +103,6 @@ public interface IGameContext
     IObjectPool<PathFinder> PathFinderPool { get; }
 
     /// <summary>
-    /// Gets the state of the active self defenses. The datetime holds the timestamp when self-defense ends.
-    /// </summary>
-    ConcurrentDictionary<(Player Attacker, Player Defender), DateTime> SelfDefenseState { get; }
-
-    /// <summary>
     /// Gets the party manager which handles party creation and persistence.
     /// </summary>
     IPartyManager PartyManager { get; }

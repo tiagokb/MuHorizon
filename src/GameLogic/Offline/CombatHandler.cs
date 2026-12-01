@@ -444,10 +444,8 @@ public sealed class CombatHandler
 
         // Self-defense has priority over farming: a player who recently attacked this bot becomes the
         // target, as long as they are still viable and anywhere near. Without this the bot placidly
-        // keeps hitting monsters while a player kills it. The aggressor memory only sets the PRIORITY,
-        // though - whether the bot may actually strike is decided by BotPvpRules per attack: the grudge
-        // outlives the game's self-defense window, and striking outside of it would turn the bot into
-        // an outlaw (see BotPvpRules.IsLegalPvpTarget).
+        // keeps hitting monsters while a player kills it. Whether the bot may
+        // strike is decided by BotPvpRules per attack.
         if (this._config?.UseSelfDefense == true
             && this._player.RecentAggressor is { } aggressor
             && aggressor.IsInRange(this._player.Position, this.HuntingRange * 2)

@@ -12,22 +12,15 @@ public class GuildWarContext
     /// <summary>
     /// Initializes a new instance of the <see cref="GuildWarContext"/> class.
     /// </summary>
-    /// <param name="warType">Type of the war.</param>
     /// <param name="score">The score.</param>
     /// <param name="team">The team.</param>
     /// <param name="requester">The requester.</param>
-    public GuildWarContext(GuildWarType warType, GuildWarScore score, GuildWarTeam team, Player? requester)
+    public GuildWarContext(GuildWarScore score, GuildWarTeam team, Player? requester)
     {
-        this.WarType = warType;
         this.Score = score;
         this.Team = team;
         this.Requester = requester;
     }
-
-    /// <summary>
-    /// Gets the type of the war.
-    /// </summary>
-    public GuildWarType WarType { get; }
 
     /// <summary>
     /// Gets the score.

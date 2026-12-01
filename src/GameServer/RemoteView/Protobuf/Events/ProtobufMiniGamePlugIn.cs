@@ -53,7 +53,6 @@ internal sealed class ProtobufMiniGamePlugIn :
             EnterResult.CharacterLevelTooLow => "Your level is too low for this event.",
             EnterResult.CharacterLevelTooHigh => "Your level is too high for this event.",
             EnterResult.NotEnoughMoney => "Not enough zen for the entrance fee.",
-            EnterResult.PlayerKillerCantEnter => "Player killers can't enter.",
             _ => "You can't enter the event (a valid ticket is needed).",
         };
         return text is null ? ValueTask.CompletedTask : _player.ShowBlueMessageAsync(text);

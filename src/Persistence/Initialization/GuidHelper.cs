@@ -74,7 +74,6 @@ internal static class GuidHelper
         TypeIds.Add(typeof(GameMapDefinition), 0x300);
         TypeIds.Add(typeof(EnterGate), 0x301);
         TypeIds.Add(typeof(ExitGate), 0x302);
-        TypeIds.Add(typeof(BattleZoneDefinition), 0x310);
         TypeIds.Add(typeof(WarpInfo), 0x320);
 
         TypeIds.Add(typeof(Skill), 0x400);
@@ -89,7 +88,6 @@ internal static class GuidHelper
         TypeIds.Add(typeof(MiniGameReward), 0x502);
         TypeIds.Add(typeof(MiniGameSpawnWave), 0x503);
         TypeIds.Add(typeof(MiniGameTerrainChange), 0x504);
-        TypeIds.Add(typeof(Rectangle), 0x505);
 
         TypeIds.Add(typeof(MonsterDefinition), 0x600);
         TypeIds.Add(typeof(MonsterAttribute), 0x601);

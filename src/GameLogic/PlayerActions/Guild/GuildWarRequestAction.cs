@@ -20,20 +20,10 @@ public class GuildWarRequestAction
     /// <param name="targetGuildName">Name of the target guild.</param>
     public ValueTask RequestWarAsync(Player player, string targetGuildName)
     {
-        return this.TryRequestWarAsync(player, targetGuildName, GuildWarType.Normal);
+        return this.TryRequestWarAsync(player, targetGuildName);
     }
 
-    /// <summary>
-    /// Requests the a battle soccer at the guild master of the target guild.
-    /// </summary>
-    /// <param name="player">The player.</param>
-    /// <param name="targetGuildName">Name of the target guild.</param>
-    public ValueTask RequestBattleSoccerAsync(Player player, string targetGuildName)
-    {
-        return this.TryRequestWarAsync(player, targetGuildName, GuildWarType.Soccer);
-    }
-
-    private async ValueTask TryRequestWarAsync(Player player, string targetGuildName, GuildWarType guildWarType)
+    private async ValueTask TryRequestWarAsync(Player player, string targetGuildName)
     {
         if (player.GuildStatus is not { } guildStatus
             || player.GameContext is not IGameServerContext serverContext
@@ -79,13 +69,13 @@ public class GuildWarRequestAction
         {
             FirstGuildName = targetGuildName,
             SecondGuildName = guild.Name!,
-            MaximumScore = (byte)(guildWarType == GuildWarType.Soccer ? 100 : 20),
+            MaximumScore = 20,
         };
 
-        targetGuildMaster.GuildWarContext = new GuildWarContext(guildWarType, score, GuildWarTeam.First, player);
-        player.GuildWarContext = new GuildWarContext(guildWarType, score, GuildWarTeam.Second, null);
+        targetGuildMaster.GuildWarContext = new GuildWarContext(score, GuildWarTeam.First, player);
+        player.GuildWarContext = new GuildWarContext(score, GuildWarTeam.Second, null);
 
-        await targetGuildMaster.InvokeViewPlugInAsync<IShowGuildWarRequestPlugIn>(p => p.ShowRequestAsync(guild.Name!, guildWarType)).ConfigureAwait(false);
+        await targetGuildMaster.InvokeViewPlugInAsync<IShowGuildWarRequestPlugIn>(p => p.ShowRequestAsync(guild.Name!)).ConfigureAwait(false);
         await player.InvokeViewPlugInAsync<IShowShowGuildWarRequestResultPlugIn>(p => p.ShowResultAsync(GuildWarRequestResult.RequestSentToGuildMaster)).ConfigureAwait(false);
     }
 }

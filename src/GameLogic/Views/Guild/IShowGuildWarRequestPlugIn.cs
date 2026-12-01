@@ -15,6 +15,5 @@ public interface IShowGuildWarRequestPlugIn : IViewPlugIn
     /// Shows the guild war request.
     /// </summary>
     /// <param name="requestingGuildName">Name of the requesting guild.</param>
-    /// <param name="warType">Type of the war.</param>
-    ValueTask ShowRequestAsync(string requestingGuildName, GuildWarType warType);
+    ValueTask ShowRequestAsync(string requestingGuildName);
 }

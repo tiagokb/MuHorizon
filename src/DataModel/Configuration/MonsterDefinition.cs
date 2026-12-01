@@ -203,14 +203,9 @@ public enum NpcObjectKind
     Statue,
 
     /// <summary>
-    /// The npc is a soccer ball.
-    /// </summary>
-    SoccerBall,
-
-    /// <summary>
     /// The npc is a destructible.
     /// </summary>
-    Destructible,
+    Destructible = 7,
 }
 
 /// <summary>

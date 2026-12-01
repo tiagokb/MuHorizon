@@ -203,11 +203,6 @@ public class MapInitializer : IMapInitializer
             this._logger.LogDebug("Creating trap {spawn}", spawnArea);
             npc = new Trap(spawnArea, monsterDef, createdMap, intelligence ?? new RandomAttackInRangeTrapIntelligence(createdMap));
         }
-        else if (monsterDef.ObjectKind == NpcObjectKind.SoccerBall)
-        {
-            this._logger.LogDebug("Creating soccer ball {spawn}", spawnArea);
-            npc = new SoccerBall(spawnArea, monsterDef, createdMap);
-        }
         else if (monsterDef.ObjectKind == NpcObjectKind.Destructible)
         {
             this._logger.LogDebug("Creating destructible {spawn}", spawnArea);
@@ -266,9 +261,7 @@ public class MapInitializer : IMapInitializer
     protected virtual GameMap InternalCreateGameMap(GameMapDefinition definition)
     {
         this._logger.LogDebug("Creating GameMap {0}", definition);
-        var map = definition.BattleZone?.Type == BattleType.Soccer
-            ? new SoccerGameMap(definition, this._configuration.ItemDropDuration, this.ChunkSize)
-            : new GameMap(definition, this._configuration.ItemDropDuration, this.ChunkSize);
+        var map = new GameMap(definition, this._configuration.ItemDropDuration, this.ChunkSize);
         map.StartTickLoop(this._loggerFactory.CreateLogger<GameTickLoop>());
         return map;
     }

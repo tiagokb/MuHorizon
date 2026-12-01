@@ -355,13 +355,8 @@ public abstract class AttackableNpcBase : NonPlayerCharacter, IAttackable
 
             await Missions.MissionService.OnMonsterKilledAsync(player, this).ConfigureAwait(false);
 
-            if (!this.IsSummonedMonster && player.SelectedCharacter is { } selectedCharacter)
+            if (!this.IsSummonedMonster && player.SelectedCharacter is not null)
             {
-                if (selectedCharacter.State > HeroState.Normal)
-                {
-                    selectedCharacter.StateRemainingSeconds -= (int)this.Attributes[Stats.Level];
-                }
-
                 _ = this.DropItemDelayedAsync(player, exp); // don't wait for completion.
             }
         }

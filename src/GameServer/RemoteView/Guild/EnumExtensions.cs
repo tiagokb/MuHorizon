@@ -14,21 +14,6 @@ using MUnique.OpenMU.Network.Packets.ServerToClient;
 public static class EnumExtensions
 {
     /// <summary>
-    /// Converts a <see cref="GameLogic.GuildWar.GuildWarType"/> into a <see cref="Network.Packets.ServerToClient.GuildWarType"/>.
-    /// </summary>
-    /// <param name="guildWarType">The <see cref="GameLogic.GuildWar.GuildWarType"/> which should be converted.</param>
-    /// <returns>The converted <see cref="Network.Packets.ServerToClient.GuildWarType"/>.</returns>
-    public static Network.Packets.ServerToClient.GuildWarType Convert(this GameLogic.GuildWar.GuildWarType guildWarType)
-    {
-        return guildWarType switch
-        {
-            GameLogic.GuildWar.GuildWarType.Normal => Network.Packets.ServerToClient.GuildWarType.Normal,
-            GameLogic.GuildWar.GuildWarType.Soccer => Network.Packets.ServerToClient.GuildWarType.Soccer,
-            _ => throw new NotImplementedException($"The case {guildWarType} is not implemented."),
-        };
-    }
-
-    /// <summary>
     /// Converts a <see cref="GameLogic.Views.Guild.GuildWarResult"/> into a <see cref="GuildWarEnded.GuildWarResult"/>.
     /// </summary>
     /// <param name="guildWarResult">The <see cref="GameLogic.Views.Guild.GuildWarResult"/> which should be converted.</param>

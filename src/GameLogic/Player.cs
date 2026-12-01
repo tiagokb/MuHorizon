@@ -747,37 +747,6 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
     }
 
     /// <summary>
-    /// Determines whether the self defense is active for the specified attacker.
-    /// </summary>
-    /// <param name="attacker">The attacker.</param>
-    /// <returns>
-    ///   <c>true</c> if the self defense is active for the specified attacker; otherwise, <c>false</c>.
-    /// </returns>
-    public bool IsSelfDefenseActive(Player attacker)
-    {
-        if (this.GameContext.SelfDefenseState.TryGetValue((attacker, this), out var timeout))
-        {
-            return timeout > DateTime.UtcNow;
-        }
-
-        return false;
-    }
-
-    /// <summary>
-    /// Determines whether the self-defense is active for any attacker.
-    /// </summary>
-    /// <returns>
-    ///   <c>true</c> if any self-defense is active; otherwise, <c>false</c>.
-    /// </returns>
-    public bool IsAnySelfDefenseActive()
-    {
-        var selfDefenses = this.GameContext.SelfDefenseState.Keys.Where(c => c.Attacker == this).ToList();
-        return selfDefenses.Any(sd =>
-            this.GameContext.SelfDefenseState.TryGetValue(sd, out var timeout)
-            && timeout >= DateTime.UtcNow);
-    }
-
-    /// <summary>
     /// Gets the localized message.
     /// </summary>
     /// <param name="resourceName">Name of the resource.</param>
@@ -875,8 +844,7 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
             PvpRules.RegisterCombat(attackingPlayer, this);
         }
 
-        if (!this.GameContext.PvpEnabled && this.CurrentMap?.Definition.BattleZone == null &&
-            this.CurrentMiniGame?.AllowPlayerKilling is false)
+        if (!this.GameContext.PvpEnabled && this.CurrentMiniGame?.AllowPlayerKilling is false)
         {
             return null;
         }
@@ -1642,8 +1610,6 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
                      attributes[r.AbsoluteAttribute]),
                     attributes[r.MaximumAttribute]);
             }
-
-            await this.RegenerateHeroStateAsync().ConfigureAwait(false);
         }
         catch (InvalidOperationException)
         {
@@ -2223,58 +2189,6 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
         return true;
     }
 
-    /// <summary>
-    /// Is called after the player killed a <see cref="Player"/>.
-    /// Increment PK Level.
-    /// </summary>
-    /// <param name="killedPlayer">The player killed.</param>
-    internal async ValueTask AfterKilledPlayerAsync(Player killedPlayer)
-    {
-        var killedPlayerState = killedPlayer.SelectedCharacter?.State;
-        if (killedPlayerState is null)
-        {
-            return;
-        }
-
-        if (killedPlayerState >= HeroState.PlayerKiller1stStage)
-        {
-            // Killing PKs is allowed.
-            return;
-        }
-
-        if (killedPlayerState <= HeroState.PlayerKillWarning
-            && this.IsSelfDefenseActive(killedPlayer))
-        {
-            // Self-defense is allowed.
-            return;
-        }
-
-        // Killing a rival guild member (hostility) is allowed without PK penalty.
-        if (this.GuildStatus is { } killerStatus
-            && killedPlayer.GuildStatus is { } killedStatus
-            && this.GameContext is IGameServerContext serverContext
-            && serverContext.AreGuildsRival(killerStatus.GuildId, killedStatus.GuildId))
-        {
-            return;
-        }
-
-        if (this._selectedCharacter!.State != HeroState.PlayerKiller2ndStage)
-        {
-            if (this._selectedCharacter.State < HeroState.Normal)
-            {
-                this._selectedCharacter.State = HeroState.PlayerKillWarning;
-            }
-            else
-            {
-                this._selectedCharacter.State++;
-            }
-        }
-
-        this._selectedCharacter.StateRemainingSeconds += (int)TimeSpan.FromHours(1).TotalSeconds;
-        this._selectedCharacter.PlayerKillCount += 1;
-        await this.ForEachWorldObserverAsync<IUpdateCharacterHeroStatePlugIn>(o => o.UpdateCharacterHeroStateAsync(this), true).ConfigureAwait(false);
-    }
-
     /// <inheritdoc />
     protected override async ValueTask DisposeAsyncCore()
     {
@@ -2599,37 +2513,6 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
         }
     }
 
-    private async ValueTask RegenerateHeroStateAsync()
-    {
-        var currentCharacter = this._selectedCharacter;
-        if (currentCharacter?.StateRemainingSeconds > 0)
-        {
-            var secondsSinceLastRegenerate = this._lastRegenerate.Subtract(DateTime.UtcNow).TotalSeconds;
-            currentCharacter.StateRemainingSeconds -= (int)Math.Round(secondsSinceLastRegenerate);
-            if (currentCharacter.StateRemainingSeconds <= 0)
-            {
-                // Change the status.
-                if (currentCharacter.State > HeroState.Normal)
-                {
-                    currentCharacter.State--;
-                }
-                else if (currentCharacter.State < HeroState.Normal)
-                {
-                    currentCharacter.State++;
-                }
-                else
-                {
-                    // State is already Normal, no change needed.
-                }
-
-                await this.ForEachWorldObserverAsync<IUpdateCharacterHeroStatePlugIn>(p => p.UpdateCharacterHeroStateAsync(this), true).ConfigureAwait(false);
-                currentCharacter.StateRemainingSeconds = currentCharacter.State == HeroState.Normal
-                    ? 0
-                    : (int)TimeSpan.FromHours(1).TotalSeconds;
-            }
-        }
-    }
-
     /// <summary>
     /// Gets the step delay depending on the equipped items and current movement effects.
     /// </summary>
@@ -2680,21 +2563,6 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
         if (this.CurrentMap is null)
         {
             throw new InvalidOperationException("CurrentMap is not set. Can't determine spawn gate.");
-        }
-
-        if (this.GuildWarContext?.WarType == GuildWarType.Soccer
-            && this.GuildWarContext.State == GuildWarState.Started
-            && this.CurrentMap is SoccerGameMap soccerGameMap
-            && soccerGameMap.Definition.BattleZone?.Ground is { } ground)
-        {
-            return new ExitGate
-            {
-                Map = soccerGameMap.Definition,
-                X1 = ground.X1,
-                X2 = ground.X2,
-                Y1 = ground.Y1,
-                Y2 = ground.Y2,
-            };
         }
 
         var spawnTargetMapDefinition = this.CurrentMap.Definition.SafezoneMap ?? this.CurrentMap.Definition;
@@ -2807,9 +2675,6 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
         this.IsAlive = false;
         this._respawnAfterDeathCts = new CancellationTokenSource();
         await this.ForEachWorldObserverAsync<IObjectGotKilledPlugIn>(p => p.ObjectGotKilledAsync(this, killer), true).ConfigureAwait(false);
-
-        // The legacy player-killer status (AfterKilledPlayerAsync) isn't applied anymore: who can
-        // fight whom is decided by the PvP rules (map mode and PvP flags), without penalties.
 
         // TODO: Drop items
         async Task RespawnAsync(CancellationToken cancellationToken)
