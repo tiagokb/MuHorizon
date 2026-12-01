@@ -17,7 +17,7 @@ limpa, revisa e fecha o design — para ter um norte e não refazer coisa.
      - [x] Mundo e skills
      - [x] Itens, baú e NPC
      - [x] Guild, party, amigos, chat e trade
-     - [ ] Login, personagem e eventos
+     - [x] Login, personagem e eventos
    - [ ] Por último (com destino das views abaixo decidido): `RemotePlayer`, pacotes, criptografia, Connect Server
 2. **Inventário do legado** (frente 1) — junto com a limpeza.
 3. **Sessões de design** (frente 2) — uma ou duas por dia, no ritmo do usuário; decidem o destino do legado sem destino.
@@ -46,7 +46,7 @@ estar cobertas por outra mensagem — conferir uma a uma):
 - Baú: `IShowVaultLockChangeResponse`, `IUpdateVaultState`, `IUpdateVaultMoney`.
 - Skills: `IShowRageAttack`, `IShowRageAttackRange`, `IShowChainLightning`, `IShowSkillStageUpdate`.
 - Mundo: `IMapEventStateUpdate` (invasões), `IWeatherStatusUpdate`, `IShowDialog` (Blood Castle).
-- Outros: `IChatRoomCreated`, `IShowLoginWindow`. Comandos do cliente sem Protobuf mantidos: emotes (`AnimationHandlerPlugIn`), teleportar aliado, cancelar efeito, skills do RF, entradas de Balgass, reparo de item, juntar/separar joias, senha e zen do baú, buff da Elf Soldier, sala de chat entre amigos, aparecer offline, guerra e aliança de guild. A Chaos Machine do nosso cliente não escolhe o slot de socket (manda sempre 0).
+- Outros: `IChatRoomCreated`, `IShowLoginWindow`. Comandos do cliente sem Protobuf mantidos: emotes (`AnimationHandlerPlugIn`), teleportar aliado, cancelar efeito, skills do RF, entradas de Balgass, reparo de item, juntar/separar joias, senha e zen do baú, buff da Elf Soldier, sala de chat entre amigos, aparecer offline, guerra e aliança de guild, pontos de master skill, configuração de teclas. A Chaos Machine do nosso cliente não escolhe o slot de socket (manda sempre 0).
 
 ## Frente 2 — Design do jogo (brainstorm)
 
