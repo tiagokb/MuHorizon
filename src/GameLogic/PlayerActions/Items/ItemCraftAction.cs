@@ -53,13 +53,6 @@ public class ItemCraftAction
     }
 
     /// <summary>
-    /// Finds the relevant <see cref="ItemCrafting"/> by testing the mix items against every crafting's item requirements.
-    /// </summary>
-    /// <param name="player">The player.</param>
-    /// <returns>The relevant <see cref="ItemCrafting"/>.</returns>
-    public ItemCrafting? FindAppropriateCraftingByItems(Player player) => this.GetMixPreview(player)?.Crafting;
-
-    /// <summary>
     /// Finds the crafting the items in the <see cref="Player.TemporaryStorage"/> fit, with its success rate
     /// and price, so the client can show what a mix would do (the legacy client worked this out itself).
     /// </summary>
