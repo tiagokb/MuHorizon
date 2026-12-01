@@ -40,13 +40,13 @@ internal static class ProtobufQuestDialog
         var msg = new S2CQuestDialog { NpcId = npc.Id, NpcName = npc.Definition.Designation };
         foreach (var quest in quests)
         {
-            msg.Quests.Add(BuildQuest(player, character, quest, quests));
+            msg.Quests.Add(BuildQuest(player, character, quest));
         }
 
         return player.SendEnvelopeAsync(new ServerEnvelope { QuestDialog = msg });
     }
 
-    private static QuestInfo BuildQuest(Player player, Character character, QuestDefinition quest, IList<QuestDefinition> npcQuests)
+    private static QuestInfo BuildQuest(Player player, Character character, QuestDefinition quest)
     {
         var state = player.GetQuestState(quest.Group);
         var isActive = Equals(state?.ActiveQuest, quest);
@@ -57,7 +57,7 @@ internal static class ProtobufQuestDialog
             Name = quest.Name,
             MinimumLevel = (uint)quest.MinimumCharacterLevel,
             StartCost = (uint)Math.Max(0, quest.RequiredStartMoney),
-            Status = GetStatus(player, quest, state, isActive, npcQuests),
+            Status = GetStatus(player, quest, state, isActive),
         };
 
         var allMet = true;
@@ -95,23 +95,19 @@ internal static class ProtobufQuestDialog
         return info;
     }
 
-    private static QuestStatus GetStatus(Player player, QuestDefinition quest, CharacterQuestState? state, bool isActive, IList<QuestDefinition> npcQuests)
+    private static QuestStatus GetStatus(Player player, QuestDefinition quest, CharacterQuestState? state, bool isActive)
     {
         if (isActive)
         {
             return QuestStatus.Active;
         }
 
-        var lastFinished = state?.LastFinishedQuest?.Number ?? -1;
-        if (lastFinished >= quest.Number && !quest.Repeatable)
+        if (player.IsQuestDone(quest))
         {
             return QuestStatus.Completed;
         }
 
-        // Quests of a group are done in order (e.g. Scroll of Emperor, then Treasures of MU).
-        var previous = npcQuests.Where(q => q.Group == quest.Group && q.Number < quest.Number).Select(q => (int?)q.Number).Max();
-        var previousDone = previous is null || lastFinished >= previous;
-        return previousDone && state?.ActiveQuest is null && player.Level >= quest.MinimumCharacterLevel
+        return player.IsPreviousQuestDone(quest) && state?.ActiveQuest is null && player.Level >= quest.MinimumCharacterLevel
             ? QuestStatus.Available
             : QuestStatus.Locked;
     }

@@ -4,7 +4,6 @@
 
 namespace MUnique.OpenMU.GameLogic.PlayerActions.Quests;
 
-using MUnique.OpenMU.GameLogic.Views.Quest;
 
 /// <summary>
 /// Cancels the specified quest for the player.
@@ -25,8 +24,6 @@ public class QuestCancelAction
             return;
         }
 
-        var quest = questState.ActiveQuest;
         await questState.ClearAsync(player.PersistenceContext).ConfigureAwait(false);
-        await player.InvokeViewPlugInAsync<IQuestCancelledPlugIn>(p => p.QuestCancelledAsync(quest)).ConfigureAwait(false);
     }
 }

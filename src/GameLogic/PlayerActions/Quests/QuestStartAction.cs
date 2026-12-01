@@ -45,13 +45,18 @@ public class QuestStartAction
         if (questState.ActiveQuest != null)
         {
             player.Logger.LogDebug("There is already an active quest of this group.");
-            await player.InvokeViewPlugInAsync<IQuestProgressPlugIn>(p => p.ShowQuestProgressAsync(questState.ActiveQuest, false)).ConfigureAwait(false);
             return;
         }
 
-        if (Equals(questState.LastFinishedQuest, quest) && !quest.Repeatable)
+        if (player.IsQuestDone(quest))
         {
             player.Logger.LogDebug("The quest is not repeatable.");
+            return;
+        }
+
+        if (!player.IsPreviousQuestDone(quest))
+        {
+            player.Logger.LogDebug("The previous quest of the group has to be done first.");
             return;
         }
 

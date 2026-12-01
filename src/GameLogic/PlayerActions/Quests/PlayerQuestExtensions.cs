@@ -52,17 +52,32 @@ public static class PlayerQuestExtensions
     }
 
     /// <summary>
-    /// Gets the available quests of the currently opened NPC depending on the players character class.
+    /// Determines whether the player already did the quest (or a later one of its group) and can't repeat it.
     /// </summary>
     /// <param name="player">The player.</param>
-    /// <returns>The available quests of the currently opened NPC depending on the players character class.</returns>
-    public static IEnumerable<QuestDefinition> GetAvailableQuestsOfOpenedNpc(this Player player)
+    /// <param name="quest">The quest.</param>
+    /// <returns><c>true</c> if the quest is done and not repeatable.</returns>
+    public static bool IsQuestDone(this Player player, QuestDefinition quest)
     {
-        return player.OpenedNpc?.Definition.Quests
-                   .Where(q => q.QualifiedCharacter is null
-                               || Equals(q.QualifiedCharacter, player.SelectedCharacter?.CharacterClass))
-                   .Where(q => q.MinimumCharacterLevel <= player.Level
-                               && (q.MaximumCharacterLevel == default || q.MaximumCharacterLevel >= player.Level))
-               ?? Enumerable.Empty<QuestDefinition>();
+        return !quest.Repeatable && player.GetLastFinishedQuestNumber(quest.Group) >= quest.Number;
     }
+
+    /// <summary>
+    /// Determines whether the player did the quest which comes before the specified one: the quests of
+    /// a group of the opened NPC are done in order (e.g. Scroll of Emperor, then Treasures of MU).
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <param name="quest">The quest.</param>
+    /// <returns><c>true</c> if there is no previous quest, or it's done.</returns>
+    public static bool IsPreviousQuestDone(this Player player, QuestDefinition quest)
+    {
+        var previous = player.OpenedNpc?.Definition.Quests
+            .Where(q => q.Group == quest.Group && q.Number < quest.Number)
+            .Where(q => q.QualifiedCharacter is null || Equals(q.QualifiedCharacter, player.SelectedCharacter?.CharacterClass))
+            .Select(q => (int?)q.Number)
+            .Max();
+        return previous is null || player.GetLastFinishedQuestNumber(quest.Group) >= previous;
+    }
+
+    private static int GetLastFinishedQuestNumber(this Player player, short group) => player.GetQuestState(group)?.LastFinishedQuest?.Number ?? -1;
 }
