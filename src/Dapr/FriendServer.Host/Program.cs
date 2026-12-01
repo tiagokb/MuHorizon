@@ -15,7 +15,6 @@ var builder = DaprService.CreateBuilder("FriendServer", args);
 // Add services to the container.
 var services = builder.Services;
 services.AddSingleton<IFriendServer, FriendServer>()
-    .AddSingleton<IChatServer, ChatServer>()
     .AddSingleton<IFriendNotifier, FriendNotifier>()
     .AddPeristenceProvider();
 

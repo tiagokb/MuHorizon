@@ -17,7 +17,6 @@ public class FriendServer : IFriendServer
     private readonly IPersistenceContextProvider _persistenceContextProvider;
     private readonly ILogger<FriendServer> _logger;
     private readonly IFriendNotifier _friendNotifier;
-    private readonly IChatServer? _chatServer;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="FriendServer" /> class.
@@ -25,12 +24,10 @@ public class FriendServer : IFriendServer
     /// <param name="friendNotifier">The friend notifier.</param>
     /// <param name="persistenceContextProvider">The persistence context provider.</param>
     /// <param name="logger">The logger.</param>
-    /// <param name="chatServer">The chat server (optional — not yet implemented).</param>
-    public FriendServer(IFriendNotifier friendNotifier, IPersistenceContextProvider persistenceContextProvider, ILogger<FriendServer> logger, IChatServer? chatServer = null)
+    public FriendServer(IFriendNotifier friendNotifier, IPersistenceContextProvider persistenceContextProvider, ILogger<FriendServer> logger)
     {
         this._friendNotifier = friendNotifier;
         this._persistenceContextProvider = persistenceContextProvider;
-        this._chatServer = chatServer;
         this._logger = logger;
         this.OnlineFriends = new Dictionary<string, OnlineFriend>();
     }
@@ -139,74 +136,6 @@ public class FriendServer : IFriendServer
         {
             await context.SaveChangesAsync().ConfigureAwait(false);
         }
-    }
-
-    /// <inheritdoc/>
-    public async ValueTask CreateChatRoomAsync(string playerName, string friendName)
-    {
-        if (!this.OnlineFriends.TryGetValue(playerName, out var player))
-        {
-            return;
-        }
-
-        if (!this.OnlineFriends.TryGetValue(friendName, out var friend))
-        {
-            return;
-        }
-
-        if (!friend.HasSubscriber(player))
-        {
-            return;
-        }
-
-        if (this._chatServer is null)
-        {
-            return;
-        }
-
-        var roomId = await this._chatServer.CreateChatRoomAsync().ConfigureAwait(false);
-        if (await this._chatServer.RegisterClientAsync(roomId, playerName).ConfigureAwait(false) is { } authenticationInfoPlayer)
-        {
-            await this._friendNotifier.ChatRoomCreatedAsync(player.ServerId, authenticationInfoPlayer, friendName).ConfigureAwait(false);
-        }
-
-        if (await this._chatServer.RegisterClientAsync(roomId, friendName).ConfigureAwait(false) is { } authenticationInfoFriend)
-        {
-            await this._friendNotifier.ChatRoomCreatedAsync(friend.ServerId, authenticationInfoFriend, playerName).ConfigureAwait(false);
-        }
-    }
-
-    /// <inheritdoc />
-    public async ValueTask<bool> InviteFriendToChatRoomAsync(string playerName, string friendName, ushort roomId)
-    {
-        if (!this.OnlineFriends.TryGetValue(playerName, out var player))
-        {
-            return false;
-        }
-
-        if (!this.OnlineFriends.TryGetValue(friendName, out var friend))
-        {
-            return false;
-        }
-
-        if (!friend.HasSubscriber(player))
-        {
-            return false;
-        }
-
-        if (friend.IsInvisibleOrOffline)
-        {
-            return false;
-        }
-
-        var authenticationInfoFriend = await this._chatServer!.RegisterClientAsync(roomId, friendName).ConfigureAwait(false);
-        if (authenticationInfoFriend is not null)
-        {
-            await this._friendNotifier.ChatRoomCreatedAsync(friend.ServerId, authenticationInfoFriend, playerName).ConfigureAwait(false);
-            return true;
-        }
-
-        return false;
     }
 
     /// <remarks>Note, that the ServerId is not filled by this implementation. The player will receive it separately when the subscription is created.</remarks>

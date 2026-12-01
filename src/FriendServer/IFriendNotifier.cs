@@ -35,14 +35,6 @@ public interface IFriendNotifier
     ValueTask FriendOnlineStateChangedAsync(int playerServerId, string player, string friend, int friendServerId);
 
     /// <summary>
-    /// Notifies the game server that a chat room got created on the chat server for a player which is online on this game server.
-    /// </summary>
-    /// <param name="serverId">The server identifier.</param>
-    /// <param name="playerAuthenticationInfo">Authentication information of the player who should get notified about the created chat room.</param>
-    /// <param name="friendName">Name of the friend player which is expected to be in the chat room.</param>
-    ValueTask ChatRoomCreatedAsync(int serverId, ChatServerAuthenticationInfo playerAuthenticationInfo, string friendName);
-
-    /// <summary>
     /// Initializes the messenger for a connected player.
     /// </summary>
     /// <param name="serverId">The server identifier.</param>

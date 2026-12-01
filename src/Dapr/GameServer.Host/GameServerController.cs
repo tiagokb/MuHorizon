@@ -143,16 +143,6 @@ public class GameServerController : ControllerBase
     }
 
     /// <summary>
-    /// Notifies the game server that a chat room got created on the chat server for a player which is online on this game server.
-    /// </summary>
-    /// <param name="data">The chat room creation arguments.</param>
-    [HttpPost(nameof(IGameServer.ChatRoomCreatedAsync))]
-    public ValueTask ChatRoomCreatedAsync([FromBody] ChatRoomCreationArguments data)
-    {
-        return this._gameServer.ChatRoomCreatedAsync(data.AuthenticationInfo, data.FriendName);
-    }
-
-    /// <summary>
     /// Disconnects the player from the game.
     /// </summary>
     /// <param name="playerName">Name of the player.</param>

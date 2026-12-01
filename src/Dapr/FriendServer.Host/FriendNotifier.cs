@@ -84,19 +84,6 @@ public class FriendNotifier : IFriendNotifier
     }
 
     /// <inheritdoc />
-    public async ValueTask ChatRoomCreatedAsync(int serverId, ChatServerAuthenticationInfo playerAuthenticationInfo, string friendName)
-    {
-        try
-        {
-            await this._daprClient.InvokeMethodAsync(this._appIds[serverId], nameof(IGameServer.ChatRoomCreatedAsync), new ChatRoomCreationArguments(playerAuthenticationInfo, friendName)).ConfigureAwait(false);
-        }
-        catch (Exception ex)
-        {
-            this._logger.LogError(ex, nameof(this.FriendRequestAsync));
-        }
-    }
-
-    /// <inheritdoc />
     public async ValueTask InitializeMessengerAsync(int serverId, MessengerInitializationData initializationData)
     {
         try

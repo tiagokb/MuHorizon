@@ -216,7 +216,6 @@ internal abstract class AccountInitializerBase : InitializerBase
         character.Name = name;
         character.CharacterSlot = slot;
         character.CreateDate = DateTime.UtcNow;
-        character.KeyConfiguration = new byte[30];
         foreach (
             var attribute in
             character.CharacterClass.StatAttributes.Select(

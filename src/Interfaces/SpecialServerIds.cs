@@ -14,9 +14,4 @@ public static class SpecialServerIds
     /// The connect server special server id.
     /// </summary>
     public static readonly int ConnectServer = 0x10000;
-
-    /// <summary>
-    /// The chat server special server id.
-    /// </summary>
-    public static readonly int ChatServer = 0x20000;
 }

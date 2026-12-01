@@ -156,12 +156,6 @@ public class GameServer : IGameServer
     }
 
     /// <inheritdoc />
-    public async ValueTask ChatRoomCreatedAsync(ChatServerAuthenticationInfo playerAuthenticationInfo, string friendName)
-    {
-        await this._client.InvokeMethodAsync(this._targetAppId, nameof(this.ChatRoomCreatedAsync), new ChatRoomCreationArguments(playerAuthenticationInfo, friendName)).ConfigureAwait(false);
-    }
-
-    /// <inheritdoc />
     public async ValueTask<bool> DisconnectPlayerAsync(string playerName)
     {
         return await this._client.InvokeMethodAsync<string, bool>(this._targetAppId, nameof(this.DisconnectPlayerAsync), playerName).ConfigureAwait(false);

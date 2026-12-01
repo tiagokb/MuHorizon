@@ -368,15 +368,6 @@ public sealed class GameServer : IGameServer, IDisposable, IGameServerContextPro
     }
 
     /// <inheritdoc/>
-    public async ValueTask ChatRoomCreatedAsync(ChatServerAuthenticationInfo authenticationInfo, string creatorName)
-    {
-        if (this._gameContext.GetPlayerByCharacterName(authenticationInfo.ClientName) is { } player)
-        {
-            await player.InvokeViewPlugInAsync<IChatRoomCreatedPlugIn>(p => p.ChatRoomCreatedAsync(authenticationInfo, creatorName, true)).ConfigureAwait(false);
-        }
-    }
-
-    /// <inheritdoc/>
     public async ValueTask GuildDeletedAsync(uint guildId)
     {
         // Inform the online members first: RemoveGuildAsync forgets who they are.

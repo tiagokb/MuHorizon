@@ -233,22 +233,6 @@ internal sealed class BotGenerator
         return deleted;
     }
 
-    private static byte[] CreateDefaultKeyConfiguration()
-    {
-        // Mirrors CreateCharacterAction: bind Q to the healing potion and W to the mana potion,
-        // leave E and R unbound. An all-zero blob would otherwise bind the apple (a heal) to all slots.
-        const byte healingPotion = 1;
-        const byte manaPotion = 4;
-        const byte unbound = 0xFF;
-
-        var keyConfiguration = new byte[30];
-        keyConfiguration[21] = healingPotion; // Q
-        keyConfiguration[22] = manaPotion; // W
-        keyConfiguration[23] = unbound; // E
-        keyConfiguration[25] = unbound; // R
-        return keyConfiguration;
-    }
-
     /// <summary>
     /// Builds a shuffled queue of character classes with even quotas across <paramref name="classes"/>,
     /// so the generated population is balanced instead of relying on the variance of independent random
@@ -385,7 +369,6 @@ internal sealed class BotGenerator
         character.Name = name;
         character.CharacterSlot = slot;
         character.CreateDate = DateTime.UtcNow;
-        character.KeyConfiguration = CreateDefaultKeyConfiguration();
 
         foreach (var attribute in characterClass.StatAttributes.Select(a => context.CreateNew<StatAttribute>(a.Attribute, a.BaseValue)))
         {

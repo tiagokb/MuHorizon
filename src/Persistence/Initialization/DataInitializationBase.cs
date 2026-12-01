@@ -100,7 +100,6 @@ public abstract class DataInitializationBase : IDataInitializationPlugIn
         using var notificationSuspension = contextWithConfiguration.SuspendChangeNotifications();
         this.Context = contextWithConfiguration;
         this.CreateGameClientDefinition();
-        await this.CreateChatServerDefinitionAsync().ConfigureAwait(false);
         this.GameConfigurationInitializer.Initialize();
 
         var gameServerConfiguration = this.CreateGameServerConfiguration(this.GameConfiguration.Maps);
@@ -261,21 +260,6 @@ public abstract class DataInitializationBase : IDataInitializationPlugIn
                 port++;
             }
         }
-    }
-
-    private async ValueTask CreateChatServerDefinitionAsync()
-    {
-        var server = this.Context!.CreateNew<ChatServerDefinition>();
-        server.SetGuid(0);
-        server.ServerId = 0;
-        server.Description = "Chat Server";
-
-        var client = (await this.Context!.GetAsync<GameClientDefinition>().ConfigureAwait(false)).First();
-        var endPoint = this.Context.CreateNew<ChatServerEndpoint>();
-        server.SetGuid(0);
-        endPoint.Client = client;
-        endPoint.NetworkPort = 55980;
-        server.Endpoints.Add(endPoint);
     }
 
     private GameServerConfiguration CreateGameServerConfiguration(ICollection<GameMapDefinition> maps)

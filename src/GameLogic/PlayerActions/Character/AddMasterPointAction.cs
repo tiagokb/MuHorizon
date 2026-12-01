@@ -92,7 +92,6 @@ public class AddMasterPointAction
             }
 
             player.SelectedCharacter.MasterLevelUpPoints -= requiredPoints;
-            await player.InvokeViewPlugInAsync<IMasterSkillLevelChangedPlugIn>(p => p.MasterSkillLevelChangedAsync(learnedSkill)).ConfigureAwait(false);
         }
         else
         {

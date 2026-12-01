@@ -521,9 +521,4 @@ public enum PacketType : byte
     /// A KanturuGroup packet.
     /// </summary>
     KanturuGroup = 0xD1,
-
-    /// <summary>
-    /// A CashShopGroup packet.
-    /// </summary>
-    CashShopGroup = 0xD2,
 }

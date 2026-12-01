@@ -1,6 +1,6 @@
 # 19 — Inventário do legado
 
-Status: **proposta** (2026-12-01), aguardando decisão. Fontes: código e banco do openMU; do `MuMain`,
+Status: **decidido** (2026-12-01): blocos A e B aprovados, C depois; desgaste desligado até a sessão de economia. Fontes: código e banco do openMU; do `MuMain`,
 só a lista de janelas (`NewUI*.h`). "Hoje" é o que foi visto no código/banco — nada foi testado no jogo
 para este documento. A coluna **Destino** é recomendação.
 
@@ -21,7 +21,7 @@ para este documento. A coluna **Destino** é recomendação.
 | I6 | Opção 380 (guardian) | Motor e receita | **Remover** | Sistema fracassado |
 | I7 | Harmony e refino | Joia e 3 receitas | **Remover** | Mais uma camada de opção; a sessão de itens cria a nossa |
 | I8 | Asas (3 níveis) | Funciona | Redesenhar (itens, monetização) | Identidade do MU; separar poder de visual |
-| I9 | Durabilidade e reparo | **Desgasta, mas o cliente não tem reparo** | Redesenhar (economia) | Possível sink de zen |
+| I9 | Durabilidade e reparo | Desgaste desligado (0 nos três campos de durabilidade do `GameConfiguration`); sem reparo no cliente | Redesenhar (economia) | Possível sink de zen |
 | I10 | Flechas (munição) | Consome | **Remover** | Burocracia que não combina com MOBA; mexe no equipamento da Elf |
 | I11 | Poções (vida, mana, shield, complexas) | Funciona | Redesenhar (economia, PvP) | Uso em PvP e cooldown |
 | I12 | Frutas | Lógica existe, cliente não mostra resultado | **Remover** | Poder permanente por consumível |
@@ -128,11 +128,11 @@ para este documento. A coluna **Destino** é recomendação.
 | T6 | Dapr (8 projetos) | Fora do ambiente de dev | Frente 4 | Decidir com a medição de carga |
 | T7 | Admin panel, limite por IP, banimento, idioma | Em uso | Manter | — |
 
-## 8. Decisões pedidas
+## 8. Decisões
 
-- **Bloco A — limpeza sem efeito no jogo:** I24, P4, P10, P13, S2, S6.
-- **Bloco B — tira algo do jogo:** I5, I6, I7, I10, I12, I13, I19, I21, C4, C5, C6, C8, P5, G1, G2, G3, G7, G9, E3, E9, E11.
-- **Bloco C — limpeza maior de código:** T1.
+- **Bloco A — limpeza sem efeito no jogo (aprovado, feito):** I24, P4, P10, P13, S2, S6.
+- **Bloco B — tira algo do jogo (aprovado; em fatias: PvP/guild, mundo, itens/receitas, reset):** I5, I6, I7, I10, I12, I13, I19, I21, C4, C5, C6, C8, P5, G1, G2, G3, G7, G9, E3, E9, E11.
+- **Bloco C — limpeza maior de código (depois):** T1.
 - **Bloco D — vai para as sessões:** todos os "Redesenhar".
 
 Remover item, opção ou skill do banco exige conferir antes o que já existe nos personagens (inventário,

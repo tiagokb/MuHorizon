@@ -30,9 +30,6 @@
             case ServerType.ConnectServer:
                 <NavLink href="@("edit-connectionServer/" + this.Server.ConfigurationId)">@this.Server.Description</NavLink>
                 break;
-            case ServerType.ChatServer:
-                <NavLink href="@("edit-config/" + typeof(ChatServerDefinition).FullName + "/" + this.Server.ConfigurationId)">@this.Server.Description</NavLink>
-                break;
             default:
                 @this.Server.Description
                 break;

@@ -108,25 +108,4 @@ public class FriendServerController : ControllerBase
     {
         await this._friendServer.DeleteFriendAsync(data.Requester, data.Receiver).ConfigureAwait(false);
     }
-
-    /// <summary>
-    /// Creates a new chat room.
-    /// </summary>
-    /// <param name="data">The data.</param>
-    [HttpPost(nameof(IFriendServer.CreateChatRoomAsync))]
-    public async Task CreateChatRoomAsync([FromBody] RequestArguments data)
-    {
-        await this._friendServer.CreateChatRoomAsync(data.Requester, data.Receiver).ConfigureAwait(false);
-    }
-
-    /// <summary>
-    /// Invites a friend to an existing chat room.
-    /// </summary>
-    /// <param name="data">The data.</param>
-    /// <returns>The success of the invitation.</returns>
-    [HttpPost(nameof(IFriendServer.InviteFriendToChatRoomAsync))]
-    public async Task<bool> InviteFriendToChatRoomAsync([FromBody] ChatRoomInvitationArguments data)
-    {
-        return await this._friendServer.InviteFriendToChatRoomAsync(data.CharacterName, data.FriendName, data.RoomNumber).ConfigureAwait(false);
-    }
 }

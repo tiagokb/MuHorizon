@@ -192,17 +192,17 @@ public partial class GameConfiguration
     public byte MaximumItemOptionLevelDrop { get; set; }
 
     /// <summary>
-    /// Gets or sets the accumulated damage which needs to be done to decrease <see cref="Item.Durability"/> of a defending item by 1.
+    /// Gets or sets the accumulated damage which needs to be done to decrease <see cref="Item.Durability"/> of a defending item by 1. 0 disables the wear.
     /// </summary>
     public double DamagePerOneItemDurability { get; set; }
 
     /// <summary>
-    /// Gets or sets the accumulated damage which needs to be done to decrease <see cref="Item.Durability"/> of a pet item by 1.
+    /// Gets or sets the accumulated damage which needs to be done to decrease <see cref="Item.Durability"/> of a pet item by 1. 0 disables the wear.
     /// </summary>
     public double DamagePerOnePetDurability { get; set; }
 
     /// <summary>
-    /// Gets or sets the number of hits which needs to be done to decrease the <see cref="Item.Durability"/> of an offensive item by 1.
+    /// Gets or sets the number of hits which needs to be done to decrease the <see cref="Item.Durability"/> of an offensive item by 1. 0 disables the wear.
     /// </summary>
     public double HitsPerOneItemDurability { get; set; }
 

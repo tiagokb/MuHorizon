@@ -122,31 +122,4 @@ public class FriendServer : IFriendServer
             this._logger.LogError(ex, "Unexpected error when deleting a friend.");
         }
     }
-
-    /// <inheritdoc />
-    public async ValueTask CreateChatRoomAsync(string playerName, string friendName)
-    {
-        try
-        {
-            await this._daprClient.InvokeMethodAsync(this._targetAppId, nameof(this.CreateChatRoomAsync), new RequestArguments(playerName, friendName)).ConfigureAwait(false);
-        }
-        catch (Exception ex)
-        {
-            this._logger.LogError(ex, "Unexpected error when creating a chat room.");
-        }
-    }
-
-    /// <inheritdoc />
-    public async ValueTask<bool> InviteFriendToChatRoomAsync(string selectedCharacterName, string friendName, ushort roomNumber)
-    {
-        try
-        {
-            return await this._daprClient.InvokeMethodAsync<ChatRoomInvitationArguments, bool>(this._targetAppId, nameof(this.InviteFriendToChatRoomAsync), new ChatRoomInvitationArguments(selectedCharacterName, friendName, roomNumber)).ConfigureAwait(false);
-        }
-        catch (Exception ex)
-        {
-            this._logger.LogError(ex, "Unexpected error when inviting a friend to a chat room.");
-            return false;
-        }
-    }
 }

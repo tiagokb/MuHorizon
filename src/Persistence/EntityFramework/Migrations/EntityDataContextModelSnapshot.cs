@@ -414,9 +414,6 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                     b.Property<bool>("IsStoreOpened")
                         .HasColumnType("boolean");
 
-                    b.Property<byte[]>("KeyConfiguration")
-                        .HasColumnType("bytea");
-
                     b.Property<byte[]>("SkillLoadout")
                         .HasColumnType("bytea");
 
@@ -583,60 +580,6 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                     b.HasIndex("LastFinishedQuestId");
 
                     b.ToTable("CharacterQuestState", "data");
-                });
-
-            modelBuilder.Entity("MUnique.OpenMU.Persistence.EntityFramework.Model.ChatServerDefinition", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<TimeSpan>("ClientCleanUpInterval")
-                        .HasColumnType("interval");
-
-                    b.Property<TimeSpan>("ClientTimeout")
-                        .HasColumnType("interval");
-
-                    b.Property<string>("Description")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<int>("MaximumConnections")
-                        .HasColumnType("integer");
-
-                    b.Property<TimeSpan>("RoomCleanUpInterval")
-                        .HasColumnType("interval");
-
-                    b.Property<byte>("ServerId")
-                        .HasColumnType("smallint");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("ChatServerDefinition", "config");
-                });
-
-            modelBuilder.Entity("MUnique.OpenMU.Persistence.EntityFramework.Model.ChatServerEndpoint", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<Guid?>("ChatServerDefinitionId")
-                        .HasColumnType("uuid");
-
-                    b.Property<Guid?>("ClientId")
-                        .HasColumnType("uuid");
-
-                    b.Property<int>("NetworkPort")
-                        .HasColumnType("integer");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("ChatServerDefinitionId");
-
-                    b.HasIndex("ClientId");
-
-                    b.ToTable("ChatServerEndpoint", "config");
                 });
 
             modelBuilder.Entity("MUnique.OpenMU.Persistence.EntityFramework.Model.CombinationBonusRequirement", b =>
@@ -3790,20 +3733,6 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                     b.Navigation("RawLastFinishedQuest");
                 });
 
-            modelBuilder.Entity("MUnique.OpenMU.Persistence.EntityFramework.Model.ChatServerEndpoint", b =>
-                {
-                    b.HasOne("MUnique.OpenMU.Persistence.EntityFramework.Model.ChatServerDefinition", null)
-                        .WithMany("RawEndpoints")
-                        .HasForeignKey("ChatServerDefinitionId")
-                        .OnDelete(DeleteBehavior.Cascade);
-
-                    b.HasOne("MUnique.OpenMU.Persistence.EntityFramework.Model.GameClientDefinition", "RawClient")
-                        .WithMany()
-                        .HasForeignKey("ClientId");
-
-                    b.Navigation("RawClient");
-                });
-
             modelBuilder.Entity("MUnique.OpenMU.Persistence.EntityFramework.Model.CombinationBonusRequirement", b =>
                 {
                     b.HasOne("MUnique.OpenMU.Persistence.EntityFramework.Model.ItemOptionCombinationBonus", null)
@@ -5103,11 +5032,6 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
             modelBuilder.Entity("MUnique.OpenMU.Persistence.EntityFramework.Model.CharacterQuestState", b =>
                 {
                     b.Navigation("RawRequirementStates");
-                });
-
-            modelBuilder.Entity("MUnique.OpenMU.Persistence.EntityFramework.Model.ChatServerDefinition", b =>
-                {
-                    b.Navigation("RawEndpoints");
                 });
 
             modelBuilder.Entity("MUnique.OpenMU.Persistence.EntityFramework.Model.DropItemGroup", b =>

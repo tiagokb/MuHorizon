@@ -90,20 +90,4 @@ public interface IFriendServer
     /// <param name="name">The player who is deleting a friend from his friend list.</param>
     /// <param name="friendName">Name of the friend who should be deleted.</param>
     ValueTask DeleteFriendAsync(string name, string friendName);
-
-    /// <summary>
-    /// Creates a new chat room.
-    /// </summary>
-    /// <param name="playerName">Name of the player who is creating the chat room.</param>
-    /// <param name="friendName">Name of the friend who should be invited to the chat room.</param>
-    ValueTask CreateChatRoomAsync(string playerName, string friendName);
-
-    /// <summary>
-    /// Invites a friend to an existing chat room.
-    /// </summary>
-    /// <param name="selectedCharacterName">Name of the selected character.</param>
-    /// <param name="friendName">Name of the friend.</param>
-    /// <param name="roomNumber">The room number.</param>
-    /// <returns>The success of the invitation.</returns>
-    ValueTask<bool> InviteFriendToChatRoomAsync(string selectedCharacterName, string friendName, ushort roomNumber);
 }

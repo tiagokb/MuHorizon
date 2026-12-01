@@ -154,7 +154,6 @@ public class QuestCompletionAction
                         reward.Value,
                         null),
                     true).ConfigureAwait(false);
-                await player.InvokeViewPlugInAsync<IUpdateMasterStatsPlugIn>(p => p.SendMasterStatsAsync()).ConfigureAwait(false);
                 break;
             case QuestRewardType.Experience:
                 await player.AddExperienceAsync(reward.Value, null).ConfigureAwait(false);

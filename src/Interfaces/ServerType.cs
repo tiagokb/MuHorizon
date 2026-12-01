@@ -23,9 +23,4 @@ public enum ServerType
     /// A connect server.
     /// </summary>
     ConnectServer = 2,
-
-    /// <summary>
-    /// A chat server.
-    /// </summary>
-    ChatServer = 3,
 }

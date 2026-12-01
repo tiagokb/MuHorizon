@@ -34,8 +34,6 @@ internal static class GuidHelper
         TypeIds.Add(typeof(GameServerEndpoint), 5);
         TypeIds.Add(typeof(ConnectServerDefinition), 6);
 
-        TypeIds.Add(typeof(ChatServerDefinition), 8);
-        TypeIds.Add(typeof(ChatServerEndpoint), 9);
 
         TypeIds.Add(typeof(SystemConfiguration), 0x10);
 

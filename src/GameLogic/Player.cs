@@ -2965,7 +2965,6 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
         await this.InvokeViewPlugInAsync<IUpdateCharacterStatsPlugIn>(p => p.UpdateCharacterStatsAsync()).ConfigureAwait(false);
         await this.InvokeViewPlugInAsync<IUpdateInventoryListPlugIn>(p => p.UpdateInventoryListAsync()).ConfigureAwait(false);
         await this.InvokeViewPlugInAsync<ISkillListViewPlugIn>(p => p.UpdateSkillListAsync()).ConfigureAwait(false);
-        await this.InvokeViewPlugInAsync<IApplyKeyConfigurationPlugIn>(p => p.ApplyKeyConfigurationAsync()).ConfigureAwait(false);
 
         this.Attributes.AttributeValueChanged += this.OnAttributeValueChanged;
         this.Attributes.GetOrCreateAttribute(Stats.TransformationSkin).ValueChanged += this.OnTransformationSkinChanged;
@@ -3112,7 +3111,8 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
             await this.DecreaseDefenseItemDurabilityAsync(randomDefensiveItem, hitInfo).ConfigureAwait(false);
         }
 
-        if (Rand.NextRandomBool(skill?.Attributes?[Stats.RagefulBlowMasteryDurabilityDecChance] ?? 0))
+        if (this.GameContext.Configuration.DamagePerOneItemDurability > 0
+            && Rand.NextRandomBool(skill?.Attributes?[Stats.RagefulBlowMasteryDurabilityDecChance] ?? 0))
         {
             var randomArmorItem = this.Inventory?.EquippedItems.Where(ItemExtensions.IsArmorItem).SelectRandom();
             if (randomArmorItem is { })
@@ -3156,6 +3156,11 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
         }
 
         var damageDivisor = targetItem.IsTrainablePet() ? this.GameContext.Configuration.DamagePerOnePetDurability : this.GameContext.Configuration.DamagePerOneItemDurability;
+        if (damageDivisor <= 0)
+        {
+            return;
+        }
+
         if (itemDurationIncrease.HasValue)
         {
             damageDivisor *= (double)itemDurationIncrease;
@@ -3171,12 +3176,13 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
     private async ValueTask DecreaseWeaponDurabilityAfterHitAsync()
     {
         var targetItem = this.Inventory?.GetRandomOffensiveItem();
-        if (targetItem is null || targetItem.Durability == 0)
+        var hitsPerDurability = this.GameContext.Configuration.HitsPerOneItemDurability;
+        if (targetItem is null || targetItem.Durability == 0 || hitsPerDurability <= 0)
         {
             return;
         }
 
-        var decrement = 1.0 / this.GameContext.Configuration.HitsPerOneItemDurability;
+        var decrement = 1.0 / hitsPerDurability;
         if (targetItem.DecreaseDurability(decrement))
         {
             await this.InvokeViewPlugInAsync<IItemDurabilityChangedPlugIn>(p => p.ItemDurabilityChangedAsync(targetItem, false)).ConfigureAwait(false);

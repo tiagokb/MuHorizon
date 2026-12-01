@@ -28,7 +28,7 @@ limpa, revisa e fecha o design — para ter um norte e não refazer coisa.
 
 ## Frente 1 — Inventário do legado
 
-Feito, aguardando decisão: [`19-legacy-inventory.md`](19-legacy-inventory.md).
+Feito e decidido: [`19-legacy-inventory.md`](19-legacy-inventory.md).
 
 Listar tudo o que o MU original tem e classificar **manter / remover / redesenhar**, com o motivo
 (tabela como o §1 do doc 16). O que for "redesenhar" vira pauta de uma sessão de design.
@@ -91,6 +91,6 @@ Cada sessão fecha decisões num doc (ou seção). Pauta inicial e perguntas:
 - **Guild**: emblema.
 - **Companheiros**: visual (entrega D, `17-companions.md`). Corvo: **falta testar no jogo** a regeneração fora de combate e a vida guardada ao desequipar/trocar de mapa (`PetCompanionRegenPercent`).
 - **Talentos**: quest de especialização, reset, nossas árvores.
-- **Quests de classe** (resolver na migração para Missions): a ordem só vale dentro do mesmo NPC; o Devin (380+) não exige classe nem as quests da Sevina/Marlon, que passam a contar como concluídas, e um personagem de 1ª classe só sobe para a 2ª. MG/DL não passam pela Sevina. As 483 quests do Elf Soldier (grupos 15, 18, 19) continuam no banco sem janela: virar Missions ou apagar.
+- **Quests de classe** (resolver na migração para Missions): a ordem só vale dentro do mesmo NPC; o Devin (380+) não exige classe nem as quests da Sevina/Marlon, que passam a contar como concluídas, e um personagem de 1ª classe só sobe para a 2ª. MG/DL não passam pela Sevina. As 483 quests do Elf Soldier (grupos 15, 18, 19) foram apagadas.
 - **Missions**: objetivo "usar item", migrar quests de classe, conteúdo real.
 - Demais itens abertos em `12-backlog.md` e `11-refinements.md`.

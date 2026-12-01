@@ -50,15 +50,6 @@ public class FriendNotifierToGameServer : IFriendNotifier
     }
 
     /// <inheritdoc />
-    public async ValueTask ChatRoomCreatedAsync(int serverId, ChatServerAuthenticationInfo playerAuthenticationInfo, string friendName)
-    {
-        if (this._gameServers.TryGetValue(serverId, out var gameServer))
-        {
-            await gameServer.ChatRoomCreatedAsync(playerAuthenticationInfo, friendName).ConfigureAwait(false);
-        }
-    }
-
-    /// <inheritdoc />
     public async ValueTask InitializeMessengerAsync(int serverId, MessengerInitializationData initializationData)
     {
         if (this._gameServers.TryGetValue(serverId, out var gameServer))
