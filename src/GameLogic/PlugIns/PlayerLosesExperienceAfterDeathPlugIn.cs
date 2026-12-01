@@ -41,12 +41,6 @@ public class PlayerLosesExperienceAfterDeathPlugIn : IAttackableGotKilledPlugIn,
             return;
         }
 
-        const int MAP_INDEX_CRYWOLF_FIRSTZONE = 34;
-        if (player.CurrentMap?.Definition.Number == MAP_INDEX_CRYWOLF_FIRSTZONE)
-        {
-            return;
-        }
-
         this.Configuration ??= CreateDefaultConfiguration();
         if (characterClass.IsMasterClass)
         {

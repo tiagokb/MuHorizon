@@ -219,15 +219,6 @@ internal partial class NpcInitialization : Version095d.NpcInitialization
 
         {
             var def = this.Context.CreateNew<MonsterDefinition>();
-            def.Number = 379;
-            def.Designation = "Fireworks Girl";
-            def.ObjectKind = NpcObjectKind.PassiveNpc;
-            this.GameConfiguration.Monsters.Add(def);
-            def.SetGuid(def.Number);
-        }
-
-        {
-            var def = this.Context.CreateNew<MonsterDefinition>();
             def.Number = 371;
             def.Designation = "Leo The Helper";
             def.ObjectKind = NpcObjectKind.PassiveNpc;
@@ -284,15 +275,6 @@ internal partial class NpcInitialization : Version095d.NpcInitialization
             var def = this.Context.CreateNew<MonsterDefinition>();
             def.Number = 384;
             def.Designation = "Illusion Item Storage";
-            def.ObjectKind = NpcObjectKind.PassiveNpc;
-            this.GameConfiguration.Monsters.Add(def);
-            def.SetGuid(def.Number);
-        }
-
-        {
-            var def = this.Context.CreateNew<MonsterDefinition>();
-            def.Number = 385;
-            def.Designation = "Mirage";
             def.ObjectKind = NpcObjectKind.PassiveNpc;
             this.GameConfiguration.Monsters.Add(def);
             def.SetGuid(def.Number);
@@ -630,87 +612,6 @@ internal partial class NpcInitialization : Version095d.NpcInitialization
 
         {
             var def = this.Context.CreateNew<MonsterDefinition>();
-            def.Number = 467;
-            def.Designation = "Snowman";
-            def.ObjectKind = NpcObjectKind.PassiveNpc;
-            this.GameConfiguration.Monsters.Add(def);
-            def.SetGuid(def.Number);
-        }
-
-        {
-            var def = this.Context.CreateNew<MonsterDefinition>();
-            def.Number = 468;
-            def.Designation = "Little Santa Yellow";
-            def.ObjectKind = NpcObjectKind.PassiveNpc;
-            this.GameConfiguration.Monsters.Add(def);
-            def.SetGuid(def.Number);
-        }
-
-        {
-            var def = this.Context.CreateNew<MonsterDefinition>();
-            def.Number = 469;
-            def.Designation = "Little Santa Green";
-            def.ObjectKind = NpcObjectKind.PassiveNpc;
-            this.GameConfiguration.Monsters.Add(def);
-            def.SetGuid(def.Number);
-        }
-
-        {
-            var def = this.Context.CreateNew<MonsterDefinition>();
-            def.Number = 470;
-            def.Designation = "Little Santa Red";
-            def.ObjectKind = NpcObjectKind.PassiveNpc;
-            this.GameConfiguration.Monsters.Add(def);
-            def.SetGuid(def.Number);
-        }
-
-        {
-            var def = this.Context.CreateNew<MonsterDefinition>();
-            def.Number = 471;
-            def.Designation = "Little Santa Blue";
-            def.ObjectKind = NpcObjectKind.PassiveNpc;
-            this.GameConfiguration.Monsters.Add(def);
-            def.SetGuid(def.Number);
-        }
-
-        {
-            var def = this.Context.CreateNew<MonsterDefinition>();
-            def.Number = 472;
-            def.Designation = "Little Santa White";
-            def.ObjectKind = NpcObjectKind.PassiveNpc;
-            this.GameConfiguration.Monsters.Add(def);
-            def.SetGuid(def.Number);
-        }
-
-        {
-            var def = this.Context.CreateNew<MonsterDefinition>();
-            def.Number = 473;
-            def.Designation = "Little Santa Black";
-            def.ObjectKind = NpcObjectKind.PassiveNpc;
-            this.GameConfiguration.Monsters.Add(def);
-            def.SetGuid(def.Number);
-        }
-
-        {
-            var def = this.Context.CreateNew<MonsterDefinition>();
-            def.Number = 474;
-            def.Designation = "Little Santa Orange";
-            def.ObjectKind = NpcObjectKind.PassiveNpc;
-            this.GameConfiguration.Monsters.Add(def);
-            def.SetGuid(def.Number);
-        }
-
-        {
-            var def = this.Context.CreateNew<MonsterDefinition>();
-            def.Number = 475;
-            def.Designation = "Little Santa Pink";
-            def.ObjectKind = NpcObjectKind.PassiveNpc;
-            this.GameConfiguration.Monsters.Add(def);
-            def.SetGuid(def.Number);
-        }
-
-        {
-            var def = this.Context.CreateNew<MonsterDefinition>();
             def.Number = 476;
             def.Designation = "Cursed Santa";
             def.ObjectKind = NpcObjectKind.PassiveNpc;
@@ -722,15 +623,6 @@ internal partial class NpcInitialization : Version095d.NpcInitialization
             var def = this.Context.CreateNew<MonsterDefinition>();
             def.Number = 477;
             def.Designation = "Transformed Snowman";
-            def.ObjectKind = NpcObjectKind.PassiveNpc;
-            this.GameConfiguration.Monsters.Add(def);
-            def.SetGuid(def.Number);
-        }
-
-        {
-            var def = this.Context.CreateNew<MonsterDefinition>();
-            def.Number = 478;
-            def.Designation = "Delgado - Lucky Coins";
             def.ObjectKind = NpcObjectKind.PassiveNpc;
             this.GameConfiguration.Monsters.Add(def);
             def.SetGuid(def.Number);
@@ -751,24 +643,6 @@ internal partial class NpcInitialization : Version095d.NpcInitialization
             def.Number = 492;
             def.Designation = "Moss The Merchant";
             def.NpcWindow = NpcWindow.Merchant;
-            def.ObjectKind = NpcObjectKind.PassiveNpc;
-            this.GameConfiguration.Monsters.Add(def);
-            def.SetGuid(def.Number);
-        }
-
-        {
-            var def = this.Context.CreateNew<MonsterDefinition>();
-            def.Number = 522;
-            def.Designation = "Adviser Jerinteu";
-            def.ObjectKind = NpcObjectKind.PassiveNpc;
-            this.GameConfiguration.Monsters.Add(def);
-            def.SetGuid(def.Number);
-        }
-
-        {
-            var def = this.Context.CreateNew<MonsterDefinition>();
-            def.Number = 540;
-            def.Designation = "Lugard";
             def.ObjectKind = NpcObjectKind.PassiveNpc;
             this.GameConfiguration.Monsters.Add(def);
             def.SetGuid(def.Number);
@@ -926,15 +800,6 @@ internal partial class NpcInitialization : Version095d.NpcInitialization
                 { Stats.MaximumHealth, 5000000 },
             };
             def.AddAttributes(attributes, this.Context, this.GameConfiguration);
-            def.SetGuid(def.Number);
-            this.GameConfiguration.Monsters.Add(def);
-        }
-
-        {
-            var def = this.Context.CreateNew<MonsterDefinition>();
-            def.Number = 579;
-            def.Designation = "David";
-            def.ObjectKind = NpcObjectKind.PassiveNpc;
             def.SetGuid(def.Number);
             this.GameConfiguration.Monsters.Add(def);
         }

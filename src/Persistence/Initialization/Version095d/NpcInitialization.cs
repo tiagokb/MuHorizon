@@ -45,15 +45,6 @@ internal partial class NpcInitialization : Version075.NpcInitialization
 
         {
             var def = this.Context.CreateNew<MonsterDefinition>();
-            def.Number = 236;
-            def.Designation = "Golden Archer";
-            def.ObjectKind = NpcObjectKind.PassiveNpc;
-            def.SetGuid(def.Number);
-            this.GameConfiguration.Monsters.Add(def);
-        }
-
-        {
-            var def = this.Context.CreateNew<MonsterDefinition>();
             def.Number = 237;
             def.Designation = "Charon";
             def.NpcWindow = NpcWindow.DevilSquare;

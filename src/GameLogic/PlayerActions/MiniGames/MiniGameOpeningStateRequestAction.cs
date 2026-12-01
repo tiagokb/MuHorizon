@@ -42,10 +42,6 @@ public class MiniGameOpeningStateRequestAction
             case MiniGameType.DevilSquare:
                 await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.EventMapCreatedOnEntranceWithoutTimetable)).ConfigureAwait(false);
                 break;
-            case MiniGameType.Doppelganger:
-            case MiniGameType.IllusionTemple:
-                await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.EventNotImplementedYet)).ConfigureAwait(false);
-                break;
             default:
                 throw new ArgumentOutOfRangeException($"Unhandled event type {miniGameType}.");
         }
