@@ -11,7 +11,6 @@ using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.GameLogic;
 using MUnique.OpenMU.GameLogic.PlayerActions.ItemConsumeActions;
 using MUnique.OpenMU.GameLogic.Resets;
-using MUnique.OpenMU.GameServer.MessageHandler;
 using MUnique.OpenMU.Network;
 using MUnique.OpenMU.Network.PlugIns;
 using MUnique.OpenMU.Persistence.Initialization.Updates;
@@ -164,14 +163,6 @@ public abstract class DataInitializationBase : IDataInitializationPlugIn
                 }
 
                 plugInConfiguration.SetConfiguration(config, referenceHandler);
-            }
-
-            // We don't move the player anymore by his request. This was usually requested after a player performed a skill.
-            // However, it adds way for cheaters to move through the map.
-            // The plugin is therefore deactivated by default.
-            if (plugInType.IsAssignableTo(typeof(CharacterMoveBaseHandlerPlugIn)))
-            {
-                plugInConfiguration.IsActive = false;
             }
 
             // Disable plugins marked as disabled by default.

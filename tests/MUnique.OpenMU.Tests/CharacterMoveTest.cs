@@ -5,8 +5,6 @@
 namespace MUnique.OpenMU.Tests;
 
 using MUnique.OpenMU.GameLogic;
-using MUnique.OpenMU.GameServer;
-using MUnique.OpenMU.GameServer.MessageHandler;
 using MUnique.OpenMU.Pathfinding;
 
 /// <summary>
@@ -60,12 +58,13 @@ public class CharacterMoveTest
     /// <returns>The player which walked.</returns>
     private async ValueTask<Player> DoTheWalkAsync()
     {
-        var packet = new byte[] { 0xC1, 0x08, (byte)PacketType.Walk, 0x93, 0x78, 0x44, 0x33, 0x44 };
         var player = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
         player.SelectedCharacter!.PositionX = StartPoint.X;
         player.SelectedCharacter.PositionY = StartPoint.Y;
-        var moveHandler = new CharacterWalkHandlerPlugIn();
-        await moveHandler.HandlePacketAsync(player, packet).ConfigureAwait(false);
+
+        Point[] path = [StartPoint, new(148, 121), new(149, 122), new(150, 122), EndPoint];
+        var steps = path.Zip(path.Skip(1), (from, to) => new WalkingStep(from, to, from.GetDirectionTo(to))).ToArray();
+        await player.WalkToAsync(EndPoint, steps).ConfigureAwait(false);
 
         return player;
     }
