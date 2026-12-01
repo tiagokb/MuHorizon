@@ -28,6 +28,8 @@ limpa, revisa e fecha o design — para ter um norte e não refazer coisa.
 
 ## Frente 1 — Inventário do legado
 
+Feito, aguardando decisão: [`19-legacy-inventory.md`](19-legacy-inventory.md).
+
 Listar tudo o que o MU original tem e classificar **manter / remover / redesenhar**, com o motivo
 (tabela como o §1 do doc 16). O que for "redesenhar" vira pauta de uma sessão de design.
 
