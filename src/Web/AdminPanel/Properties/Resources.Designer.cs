@@ -105,14 +105,6 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
             }
         }
 
-        /// <summary>
-        ///   Looks up a localized string similar to Active Offline Player.
-        /// </summary>
-        public static string ActiveOfflinePlayer {
-            get {
-                return ResourceManager.GetString("ActiveOfflinePlayer", resourceCulture);
-            }
-        }
 
         /// <summary>
         ///   Looks up a localized string similar to Add New.
@@ -177,14 +169,6 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
             }
         }
 
-        /// <summary>
-        ///   Looks up a localized string similar to available updates.
-        /// </summary>
-        public static string AvailableUpdates {
-            get {
-                return ResourceManager.GetString("AvailableUpdates", resourceCulture);
-            }
-        }
 
         /// <summary>
         ///   Looks up a localized string similar to Back.
@@ -240,23 +224,7 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
             }
         }
 
-        /// <summary>
-        ///   Looks up a localized string similar to The connection server configuration has been saved. Initializing connect server ....
-        /// </summary>
-        public static string ConnectionServerConfigurationSaved {
-            get {
-                return ResourceManager.GetString("ConnectionServerConfigurationSaved", resourceCulture);
-            }
-        }
 
-        /// <summary>
-        ///   Looks up a localized string similar to Connect Server.
-        /// </summary>
-        public static string ConnectServer {
-            get {
-                return ResourceManager.GetString("ConnectServer", resourceCulture);
-            }
-        }
 
         /// <summary>
         ///   Looks up a localized string similar to Couldn&apos;t find &apos;{0}&apos; to delete..
@@ -294,14 +262,6 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
             }
         }
 
-        /// <summary>
-        ///   Looks up a localized string similar to Create Connect Server.
-        /// </summary>
-        public static string CreateConnectServer {
-            get {
-                return ResourceManager.GetString("CreateConnectServer", resourceCulture);
-            }
-        }
 
         /// <summary>
         ///   Looks up a localized string similar to New object successfully created..
@@ -330,14 +290,6 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
             }
         }
 
-        /// <summary>
-        ///   Looks up a localized string similar to Creating Configuration ....
-        /// </summary>
-        public static string CreatingConfigurationInfo {
-            get {
-                return ResourceManager.GetString("CreatingConfigurationInfo", resourceCulture);
-            }
-        }
 
         /// <summary>
         ///   Looks up a localized string similar to Current State.
@@ -684,23 +636,7 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
             }
         }
 
-        /// <summary>
-        ///   Looks up a localized string similar to Initializing Connect Server ....
-        /// </summary>
-        public static string InitializingConnectServerInfo {
-            get {
-                return ResourceManager.GetString("InitializingConnectServerInfo", resourceCulture);
-            }
-        }
 
-        /// <summary>
-        ///   Looks up a localized string similar to Initializing Game Server ....
-        /// </summary>
-        public static string InitializingGameServerInfo {
-            get {
-                return ResourceManager.GetString("InitializingGameServerInfo", resourceCulture);
-            }
-        }
 
         /// <summary>
         ///   Looks up a localized string similar to Installing, please wait ....
@@ -783,14 +719,6 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
             }
         }
 
-        /// <summary>
-        ///   Looks up a localized string similar to Major.
-        /// </summary>
-        public static string MajorVersion {
-            get {
-                return ResourceManager.GetString("MajorVersion", resourceCulture);
-            }
-        }
 
         /// <summary>
         ///   Looks up a localized string similar to Mandatory updates are always applied and cannot be deselected..
@@ -855,14 +783,6 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
             }
         }
 
-        /// <summary>
-        ///   Looks up a localized string similar to Minor.
-        /// </summary>
-        public static string MinorVersion {
-            get {
-                return ResourceManager.GetString("MinorVersion", resourceCulture);
-            }
-        }
 
         /// <summary>
         ///   Looks up a localized string similar to Monsters.
@@ -972,14 +892,6 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
             }
         }
 
-        /// <summary>
-        ///   Looks up a localized string similar to Patch.
-        /// </summary>
-        public static string Patch {
-            get {
-                return ResourceManager.GetString("Patch", resourceCulture);
-            }
-        }
 
         /// <summary>
         ///   Looks up a localized string similar to Patch-Address.
@@ -990,14 +902,6 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
             }
         }
 
-        /// <summary>
-        ///   Looks up a localized string similar to Patch-Version.
-        /// </summary>
-        public static string PatchVersion {
-            get {
-                return ResourceManager.GetString("PatchVersion", resourceCulture);
-            }
-        }
 
         /// <summary>
         ///   Looks up a localized string similar to Players.
@@ -1143,14 +1047,6 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
             }
         }
 
-        /// <summary>
-        ///   Looks up a localized string similar to Saving Configuration ....
-        /// </summary>
-        public static string SavingConfigurationInfo {
-            get {
-                return ResourceManager.GetString("SavingConfigurationInfo", resourceCulture);
-            }
-        }
 
         /// <summary>
         ///   Looks up a localized string similar to Search.
@@ -1287,14 +1183,6 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
             }
         }
 
-        /// <summary>
-        ///   Looks up a localized string similar to Socket {0}.
-        /// </summary>
-        public static string SocketNumber {
-            get {
-                return ResourceManager.GetString("SocketNumber", resourceCulture);
-            }
-        }
 
         /// <summary>
         ///   Looks up a localized string similar to Start.

@@ -216,14 +216,6 @@ internal partial class GameConfiguration : IConvertibleTo<BasicModel.GameConfigu
     }
 }
 
-internal partial class ConnectServerDefinition : IConvertibleTo<BasicModel.ConnectServerDefinition>
-{
-    public BasicModel.ConnectServerDefinition Convert()
-    {
-        MapsterConfigurator.EnsureConfigured();
-        return this.Adapt<BasicModel.ConnectServerDefinition>();
-    }
-}
 
 internal partial class GameClientDefinition : IConvertibleTo<BasicModel.GameClientDefinition>
 {

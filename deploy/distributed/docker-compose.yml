@@ -113,34 +113,6 @@ services:
     ports:
       - "9411:9411"
 
-  connectServer:
-    image: munique/openmu-connect
-    container_name: connectServer
-    ports:
-      - "50001"
-      - "44405:44405"
-      - "9464" # Prometheus
-    environment:
-      APPID: connectServer
-      ASPNETCORE_URLS: http://+:8080
-    depends_on:
-      - rabbit
-      - zipkin
-      - database
-
-  connectServer-dapr:
-    image: "daprio/daprd:latest"
-    container_name: connectServer_dapr
-    command: [ "./daprd", "-app-id", "connectServer", "-app-port", "8080",
-                "-components-path", "/components",
-                "-config", "/components/config.yaml",
-                "-placement-host-address", "dapr-placement:50006"  ]
-    depends_on:
-      - connectServer
-    network_mode: "service:connectServer"
-    volumes:
-      - "./dapr-components/:/components"
-
   loginServer:
     image: munique/openmu-login
     container_name: loginServer
@@ -291,7 +263,6 @@ services:
       PATH_BASE: /gameServer/0/
       ASPNETCORE_URLS: http://+:8080
     depends_on:
-      - connectServer-dapr
       - loginServer-dapr
       - friendServer-dapr
       - rabbit
@@ -330,7 +301,6 @@ services:
       PATH_BASE: /gameServer/1/
       ASPNETCORE_URLS: http://+:8080
     depends_on:
-      - connectServer-dapr
       - loginServer-dapr
       - friendServer-dapr
       - rabbit

@@ -42,7 +42,6 @@ public class EntityDataContext : ExtendedTypeContext
         modelBuilder.Ignore<ConstantElement>();
         modelBuilder.Ignore<SimpleElement>();
         modelBuilder.Entity<Model.AttributeDefinition>();
-        modelBuilder.Entity<ConnectServerDefinition>();
         modelBuilder.Entity<MiniGameRankingEntry>();
         modelBuilder.Entity<GameServerDefinition>(entity =>
         {

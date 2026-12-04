@@ -32,7 +32,6 @@ internal static class GuidHelper
         TypeIds.Add(typeof(GameServerDefinition), 3);
         TypeIds.Add(typeof(GameServerConfiguration), 4);
         TypeIds.Add(typeof(GameServerEndpoint), 5);
-        TypeIds.Add(typeof(ConnectServerDefinition), 6);
 
 
         TypeIds.Add(typeof(SystemConfiguration), 0x10);

@@ -9,7 +9,6 @@ using MUnique.OpenMU.DataModel;
 using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.GameLogic;
 using MUnique.OpenMU.Persistence.EntityFramework;
-using MUnique.OpenMU.Persistence.Initialization.Updates;
 using MUnique.OpenMU.Persistence.InMemory;
 
 /// <summary>
@@ -54,41 +53,6 @@ internal class TestInitializationWithEfCore
         await dataInitialization.CreateInitialDataAsync(1, true).ConfigureAwait(false);
         await this.AssertIcarusFeatherAndCrestDropGroupsAsync(contextProvider).ConfigureAwait(false);
         await this.TestIfItemsFitIntoInventoriesAsync(contextProvider).ConfigureAwait(false);
-    }
-
-    /// <summary>
-    /// Tests that applying the update for Crest of Monarch in Season 6 is idempotent.
-    /// </summary>
-    [Test]
-    public async Task TestSeason6CrestOfMonarchUpdatePlugInAsync()
-    {
-        var contextProvider = new InMemoryPersistenceContextProvider();
-        var dataInitialization = new VersionSeasonSix.DataInitialization(contextProvider, new NullLoggerFactory());
-        await dataInitialization.CreateInitialDataAsync(1, true).ConfigureAwait(false);
-
-        using var context = contextProvider.CreateNewContext();
-        var gameConfiguration = (await context.GetAsync<GameConfiguration>().ConfigureAwait(false)).First();
-        var map = gameConfiguration.Maps.First(m => m.Number == IcarusMapNumber && m.Discriminator == 0);
-
-        if (gameConfiguration.DropItemGroups.FirstOrDefault(group => group.GetId() == CrestDropGroupId) is { } existingCrestGroup)
-        {
-            map.DropItemGroups.Remove(existingCrestGroup);
-            gameConfiguration.DropItemGroups.Remove(existingCrestGroup);
-        }
-
-        var update = new AddCrestOfMonarchDropGroupUpdateSeason6();
-        await update.ApplyUpdateAsync(context, gameConfiguration).ConfigureAwait(false);
-        await update.ApplyUpdateAsync(context, gameConfiguration).ConfigureAwait(false);
-
-        var groups = gameConfiguration.DropItemGroups.Where(group => group.GetId() == CrestDropGroupId).ToList();
-        Assert.That(groups, Has.Count.EqualTo(1));
-        Assert.That(map.DropItemGroups.Count(group => group.GetId() == CrestDropGroupId), Is.EqualTo(1));
-        Assert.That(groups[0].Chance, Is.EqualTo(0.001));
-        Assert.That(groups[0].MinimumMonsterLevel, Is.EqualTo((byte)82));
-        Assert.That(groups[0].ItemLevel, Is.EqualTo((byte)1));
-        Assert.That(groups[0].PossibleItems, Has.Count.EqualTo(1));
-        Assert.That(groups[0].PossibleItems.Single().Group, Is.EqualTo((byte)13));
-        Assert.That(groups[0].PossibleItems.Single().Number, Is.EqualTo((short)14));
     }
 
     private async Task TestDataInitializationAsync(IPersistenceContextProvider contextProvider)

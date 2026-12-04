@@ -1,4 +1,4 @@
-﻿@using System.ComponentModel
+@using System.ComponentModel
 @using MUnique.OpenMU.DataModel
 @using MUnique.OpenMU.DataModel.Configuration
 @using MUnique.OpenMU.Interfaces
@@ -27,9 +27,6 @@
             case ServerType.GameServer:
                 <NavLink href="@("edit-config/" + typeof(GameServerDefinition).FullName + "/" + this.Server.ConfigurationId)">@this.Server.Description</NavLink>
                 break;
-            case ServerType.ConnectServer:
-                <NavLink href="@("edit-connectionServer/" + this.Server.ConfigurationId)">@this.Server.Description</NavLink>
-                break;
             default:
                 @this.Server.Description
                 break;
@@ -49,7 +46,7 @@
         <button type="button" class="btn btn-warning btn-sm" title="@Resources.Stop" @onclick="this.OnPauseClickAsync">
           <span class="oi oi-media-pause"></span>
         </button>
-        @if (this.Server.Type is ServerType.GameServer or ServerType.ConnectServer)
+        @if (this.Server.Type is ServerType.GameServer)
         {
           <button type="button" class="btn btn-secondary btn-sm" title="@Resources.Remove" disabled>
             <span class="oi oi-trash"></span>
@@ -64,7 +61,7 @@
         <button type="button" class="btn btn-secondary btn-sm" title="@Resources.Stop" disabled>
           <span class="oi oi-media-pause"></span>
         </button>
-        @if (this.Server.Type is ServerType.GameServer or ServerType.ConnectServer)
+        @if (this.Server.Type is ServerType.GameServer)
         {
           <button type="button" class="btn btn-danger btn-sm" title="@Resources.Remove" @onclick="this.OnDeleteServerClickAsync">
             <span class="oi oi-trash"></span>
@@ -79,7 +76,7 @@
         <button type="button" class="btn btn-secondary btn-sm" title="@Resources.Stop" disabled>
           <span class="oi oi-media-pause"></span>
         </button>
-        @if (this.Server.Type is ServerType.GameServer or ServerType.ConnectServer)
+        @if (this.Server.Type is ServerType.GameServer)
         {
           <button type="button" class="btn btn-secondary btn-sm" title="@Resources.Remove" disabled>
             <span class="oi oi-trash"></span>
@@ -106,12 +103,6 @@
     /// </summary>
     [Inject]
     public IGameServerInstanceManager GameServerInstanceManager { get; set; } = null!;
-
-    /// <summary>
-    /// Gets or sets the <see cref="IConnectServerInstanceManager"/>.
-    /// </summary>
-    [Inject]
-    public IConnectServerInstanceManager ConnectServerInstanceManager { get; set; } = null!;
 
     /// <summary>
     /// Gets or sets the <see cref="IPersistenceContextProvider"/>.
@@ -185,7 +176,7 @@
 
     private async Task OnDeleteServerClickAsync()
     {
-      if (this.Server.Type is not (ServerType.GameServer or ServerType.ConnectServer))
+      if (this.Server.Type is not ServerType.GameServer)
       {
         return;
       }
@@ -199,16 +190,8 @@
       }
 
       await this.Server.StopAsync(default);
-      if (this.Server.Type == ServerType.GameServer)
-      {
-        await this.GameServerInstanceManager.RemoveGameServerAsync((byte)this.Server.Id);
-        await this.DeleteAsync<GameServerDefinition>(s => s.ServerID == this.Server.Id);
-      }
-      else
-      {
-        await this.ConnectServerInstanceManager.RemoveConnectServerAsync(this.Server.ConfigurationId);
-        await this.DeleteAsync<ConnectServerDefinition>(s => s.ConfigurationId == this.Server.ConfigurationId);
-      }
+      await this.GameServerInstanceManager.RemoveGameServerAsync((byte)this.Server.Id);
+      await this.DeleteAsync<GameServerDefinition>(s => s.ServerID == this.Server.Id);
     }
 
     private async ValueTask DeleteAsync<T>(Predicate<T> predicate)

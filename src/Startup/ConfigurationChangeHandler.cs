@@ -40,11 +40,6 @@ public class ConfigurationChangeHandler : IConfigurationChangePublisher
             plugInManager.ApplyChangedConfiguration(type, id, configuration);
         }
 
-        if (configuration is ConnectServerDefinition connectServerDefinition)
-        {
-            await this.OnConnectServerDefinitionChangedAsync(id, connectServerDefinition).ConfigureAwait(false);
-        }
-
         if (configuration is SystemConfiguration systemConfiguration)
         {
             this.OnSystemConfigurationChanged(id, systemConfiguration);
@@ -83,24 +78,5 @@ public class ConfigurationChangeHandler : IConfigurationChangePublisher
         }
 
         ipAddressResolver.Configure(systemConfiguration.IpResolver, systemConfiguration.IpResolverParameter);
-    }
-
-    private async ValueTask OnConnectServerDefinitionChangedAsync(Guid id, ConnectServerDefinition connectServerDefinition)
-    {
-        if (this._serviceProvider.GetService<ConnectServerContainer>() is not { } connectServerContainer)
-        {
-            return;
-        }
-
-        foreach (var connectServer in connectServerContainer)
-        {
-            if (connectServer.ServerState == ServerState.Started)
-            {
-                await connectServer.ShutdownAsync().ConfigureAwait(false);
-
-                //// todo: is applying new settings required?
-                await connectServer.StartAsync().ConfigureAwait(false);
-            }
-        }
     }
 }

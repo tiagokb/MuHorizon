@@ -4,8 +4,6 @@
       "commandName": "DockerCompose",
       "commandVersion": "1.0",
       "serviceActions": {
-        "connectServer": "StartDebugging",
-        "connectServer-dapr": "StartWithoutDebugging",
         "dapr-placement": "StartWithoutDebugging",
         "database": "StartWithoutDebugging",
         "gameServer1": "StartDebugging",

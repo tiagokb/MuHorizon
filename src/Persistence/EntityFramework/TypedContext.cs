@@ -23,7 +23,6 @@ internal class TypedContext : EntityDataContext, ITypedContext
     {
         { typeof(GameServerDefinition), [typeof(GameServerConfiguration)] },
         { typeof(GameServerEndpoint), [typeof(GameClientDefinition)] },
-        { typeof(ConnectServerDefinition), [typeof(GameClientDefinition)] },
         { typeof(DuelArea), [typeof(GameMapDefinition)] },
     };
 

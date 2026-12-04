@@ -21,8 +21,7 @@ services.AddPeristenceProvider(true)
     .AddPlugInManager(plugInConfigurations)
     .AddManageableServerRegistry()
     .AddSingleton<ILoginServer, LoginServer>()
-    .AddSingleton<IGameServerInstanceManager, DockerGameServerInstanceManager>()
-    .AddSingleton<IConnectServerInstanceManager, DockerConnectServerInstanceManager>();
+    .AddSingleton<IGameServerInstanceManager, DockerGameServerInstanceManager>();
 
 builder.AddAdminPanel();
 

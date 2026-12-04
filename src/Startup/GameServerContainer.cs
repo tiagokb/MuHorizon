@@ -26,7 +26,6 @@ public sealed class GameServerContainer : ServerContainerBase, IGameServerInstan
     private readonly ILoggerFactory _loggerFactory;
     private readonly IList<IManageableServer> _servers;
     private readonly IPersistenceContextProvider _persistenceContextProvider;
-    private readonly ConnectServerContainer _connectServerContainer;
     private readonly IGuildServer _guildServer;
     private readonly ILoginServer _loginServer;
     private readonly IFriendServer _friendServer;
@@ -45,7 +44,6 @@ public sealed class GameServerContainer : ServerContainerBase, IGameServerInstan
     /// <param name="servers">The servers.</param>
     /// <param name="gameServers">The game servers.</param>
     /// <param name="persistenceContextProvider">The persistence context provider.</param>
-    /// <param name="connectServerContainer">The connect server container.</param>
     /// <param name="guildServer">The guild server.</param>
     /// <param name="loginServer">The login server.</param>
     /// <param name="friendServer">The friend server.</param>
@@ -59,7 +57,6 @@ public sealed class GameServerContainer : ServerContainerBase, IGameServerInstan
         IList<IManageableServer> servers,
         IDictionary<int, IGameServer> gameServers,
         IPersistenceContextProvider persistenceContextProvider,
-        ConnectServerContainer connectServerContainer,
         IGuildServer guildServer,
         ILoginServer loginServer,
         IFriendServer friendServer,
@@ -74,7 +71,6 @@ public sealed class GameServerContainer : ServerContainerBase, IGameServerInstan
         this._servers = servers;
         this._gameServers = gameServers;
         this._persistenceContextProvider = persistenceContextProvider;
-        this._connectServerContainer = connectServerContainer;
         this._guildServer = guildServer;
         this._loginServer = loginServer;
         this._friendServer = friendServer;

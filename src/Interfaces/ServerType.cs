@@ -18,9 +18,4 @@ public enum ServerType
     /// A game server.
     /// </summary>
     GameServer = 1,
-
-    /// <summary>
-    /// A connect server.
-    /// </summary>
-    ConnectServer = 2,
 }

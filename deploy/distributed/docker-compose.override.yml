@@ -25,13 +25,6 @@ services:
     ports:
       - "82:8080"
 
-  connectServer:
-    build:
-      context: ../../src
-      dockerfile: Dapr/ConnectServer.Host/Dockerfile
-    environment:
-      ASPNETCORE_ENVIRONMENT: Development
-
   loginServer:
     build:
       context: ../../src

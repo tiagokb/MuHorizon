@@ -62,11 +62,6 @@ services:
   zipkin:
     restart: "unless-stopped"
 
-  connectServer:
-    restart: "unless-stopped"
-    environment:
-      ASPNETCORE_ENVIRONMENT: Production
-
   loginServer:
     restart: "unless-stopped"
     environment:

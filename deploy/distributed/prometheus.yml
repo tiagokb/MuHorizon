@@ -10,5 +10,5 @@ scrape_configs:
       - targets: ['localhost:9090']
   - job_name: openmu
     static_configs:
-      - targets: ['gameServer1:9464', 'connectServer:9464', 'chatServer:9464']
+      - targets: ['gameServer1:9464', 'chatServer:9464']
   

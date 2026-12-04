@@ -121,7 +121,7 @@ para este documento. A coluna **Destino** é recomendação.
 | # | Sistema | Hoje | Destino | Por quê |
 |---|---|---|---|---|
 | T1 | Versões 0.75, 0.95d e 0.97d | ~6.800 linhas; a Season 6 herda parte (14 arquivos) | **Remover**, extraindo o que a S6 usa | Temos um jogo só |
-| T2 | `RemotePlayer`, pacotes, criptografia, Connect Server | Código morto | **Remover** depois das referências | Doc 18 |
+| T2 | `RemotePlayer`, pacotes, criptografia, Connect Server | Código morto | **Removido** (RemotePlayer, views/handlers binários, Network.Packets, Connect Server). Resta o núcleo de `Network` (Connection, pipes, criptografia), usado pelos testes de rede | Doc 18 |
 | T3 | 83 plugins de atualização do banco | Só servem a bancos antigos | Frente 3 | Uma base nova zera o histórico |
 | T4 | Bots e `OfflinePlayer` | Ativos; usam regras antigas (reset, PK, joias) | Manter até o auto-play novo | Teste de carga |
 | T5 | Detecção de speed hack | Ativa, do ritmo antigo | Frente 3 | O server novo valida por conta própria |

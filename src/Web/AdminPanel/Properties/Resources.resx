@@ -159,9 +159,6 @@
   <data name="Loading" xml:space="preserve">
     <value>Loading ...</value>
   </data>
-  <data name="CreateConnectServer" xml:space="preserve">
-    <value>Create Connect Server</value>
-  </data>
   <data name="CreateGameServer" xml:space="preserve">
     <value>Create Game Server</value>
   </data>
@@ -171,18 +168,6 @@
   <data name="ServerWithPortAlreadyExists" xml:space="preserve">
     <value>A server with tcp port {0} already exists. Please use another tcp port.</value>
   </data>
-  <data name="CreatingConfigurationInfo" xml:space="preserve">
-    <value>Creating Configuration ...</value>
-  </data>
-  <data name="SavingConfigurationInfo" xml:space="preserve">
-    <value>Saving Configuration ...</value>
-  </data>
-  <data name="ConnectionServerConfigurationSaved" xml:space="preserve">
-    <value>The connection server configuration has been saved. Initializing connect server ...</value>
-  </data>
-  <data name="InitializingConnectServerInfo" xml:space="preserve">
-    <value>Initializing Connect Server ...</value>
-  </data>
   <data name="NoChangesSaved" xml:space="preserve">
     <value>No changes have been saved.</value>
   </data>
@@ -191,9 +176,6 @@
   </data>
   <data name="GameServerConfigurationSavedInfo" xml:space="preserve">
     <value>The game server configuration has been saved. Initializing game server ...</value>
-  </data>
-  <data name="InitializingGameServerInfo" xml:space="preserve">
-    <value>Initializing Game Server ...</value>
   </data>
   <data name="Edit" xml:space="preserve">
     <value>Edit</value>
@@ -342,9 +324,6 @@
   <data name="CurrentState" xml:space="preserve">
     <value>Current State</value>
   </data>
-  <data name="ConnectServer" xml:space="preserve">
-    <value>Connect Server</value>
-  </data>
   <data name="ReloadConfigurationAndRestartAllGameServers" xml:space="preserve">
     <value>Reload configuration and restart all Game Servers</value>
   </data>
@@ -389,9 +368,6 @@
   </data>
   <data name="Updates" xml:space="preserve">
     <value>Updates</value>
-  </data>
-  <data name="AvailableUpdates" xml:space="preserve">
-    <value>available updates</value>
   </data>
   <data name="Users" xml:space="preserve">
     <value>Users</value>
@@ -471,23 +447,11 @@
   <data name="ApplySelectedUpdates" xml:space="preserve">
     <value>Apply selected updates</value>
   </data>
-  <data name="PatchVersion" xml:space="preserve">
-    <value>Patch-Version</value>
-  </data>
-  <data name="MajorVersion" xml:space="preserve">
-    <value>Major</value>
-  </data>
   <data name="PatchAddress" xml:space="preserve">
     <value>Patch-Address</value>
   </data>
   <data name="Seconds" xml:space="preserve">
     <value>seconds</value>
-  </data>
-  <data name="MinorVersion" xml:space="preserve">
-    <value>Minor</value>
-  </data>
-  <data name="Patch" xml:space="preserve">
-    <value>Patch</value>
   </data>
   <data name="Save" xml:space="preserve">
     <value>Save</value>
@@ -552,9 +516,6 @@
   <data name="TotalPlayers" xml:space="preserve">
     <value>Total Players</value>
   </data>
-  <data name="SocketNumber" xml:space="preserve">
-    <value>Socket {0}</value>
-  </data>
   <data name="Action" xml:space="preserve">
     <value>Action</value>
   </data>
@@ -566,9 +527,6 @@
   </data>
   <data name="StartedAt" xml:space="preserve">
     <value>Started At</value>
-  </data>
-  <data name="ActiveOfflinePlayer" xml:space="preserve">
-    <value>Active Offline Player</value>
   </data>
   <data name="CouldNotFindToDelete" xml:space="preserve">
     <value>Couldn't find '{0}' to delete.</value>

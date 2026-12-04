@@ -104,7 +104,6 @@ public abstract class DataInitializationBase : IDataInitializationPlugIn
 
         var gameServerConfiguration = this.CreateGameServerConfiguration(this.GameConfiguration.Maps);
         await this.CreateGameServerDefinitionsAsync(gameServerConfiguration, numberOfGameServers).ConfigureAwait(false);
-        await this.CreateConnectServerDefinitionAsync().ConfigureAwait(false);
         await this.Context.SaveChangesAsync().ConfigureAwait(false);
 
         this.GameMapsInitializer.SetSafezoneMaps();
@@ -219,22 +218,6 @@ public abstract class DataInitializationBase : IDataInitializationPlugIn
         var updateState = this.Context.CreateNew<ConfigurationUpdateState>();
         updateState.InitializationKey = this.Key;
         updateState.CurrentInstalledVersion = updates.Max(u => (int)u.Version);
-    }
-
-    private async ValueTask CreateConnectServerDefinitionAsync()
-    {
-        var port = 44405;
-        var clients = await this.Context.GetAsync<GameClientDefinition>().ConfigureAwait(false);
-        foreach (var client in clients.OrderBy(c => c.Season))
-        {
-            var connectServer = this.Context.CreateNew<ConnectServerDefinition>();
-            connectServer.InitializeDefaults();
-            connectServer.SetGuid(client.Season, client.Episode);
-            connectServer.Client = client;
-            connectServer.ClientListenerPort = port;
-            connectServer.Description = $"Connect Server ({client.Description})";
-            port++;
-        }
     }
 
     private async ValueTask CreateGameServerDefinitionsAsync(GameServerConfiguration gameServerConfiguration, int numberOfServers)
