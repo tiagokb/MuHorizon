@@ -23,7 +23,7 @@ para este documento. A coluna **Destino** é recomendação.
 | I8 | Asas (3 níveis) | Funciona | Decidido (doc 21): slot de poder; visual vira skin | Identidade do MU; separar poder de visual |
 | I9 | Durabilidade e reparo | Desgaste desligado (0 nos três campos de durabilidade do `GameConfiguration`); sem reparo no cliente | Redesenhar (economia) | Possível sink de zen |
 | I10 | Flechas (munição) | Consome | **Removido** | Burocracia que não combina com MOBA; mexe no equipamento da Elf |
-| I11 | Poções (vida, mana, shield, complexas) | Funciona | Redesenhar (economia, PvP) | Uso em PvP e cooldown |
+| I11 | Poções (vida, mana, shield, complexas) | Funciona | Decidido (doc 22) no PvP: cooldown no mundo, proibidas na arena; resto é economia | Uso em PvP e cooldown |
 | I12 | Frutas | Lógica existe, cliente não mostra resultado | **Removido** | Poder permanente por consumível |
 | I13 | Poções de cerco e álcool | Lógica existe | **Removido** | Sem conteúdo |
 | I14 | Caixas (Box of Luck/Kundun) | Dropam itens | Decidido (doc 21): recompensa de conteúdo, tabela visível | De onde vêm os itens |
@@ -62,11 +62,11 @@ para este documento. A coluna **Destino** é recomendação.
 | P5 | Reset de personagem | Desligado | **Removido** | Contra a progressão planejada; os bots dependem (adaptar) |
 | P6 | Reset de atributos | Desligado | Redesenhar (itens) | Junto com o reset de talentos |
 | P7 | Combo do DK | Ainda ligado às actions que o cast novo usa; conferir no jogo | Redesenhar (balanceamento) | Pode virar passiva |
-| P8 | Shield (SD) | Ativo | Redesenhar (PvP) | Segunda barra de vida só no PvP |
+| P8 | Shield (SD) | Ativo | Decidido (doc 22): sai | Segunda barra de vida só no PvP |
 | P9 | Quests de classe (grupo 0, 16 quests) | Fluxo antigo | Redesenhar → Missions | Já decidido; furos no doc 18 |
 | P10 | 483 quests de matar/coletar (grupos 15, 18, 19) | No banco, sem janela | **Removido** | Missions substitui |
 | P11 | Buff da Elf Soldier | Sem cliente | Redesenhar (loop) | Ajuda a novatos |
-| P12 | Perda de exp e zen na morte | Ativa | Redesenhar (PvP, economia) | Contra o ritmo MOBA |
+| P12 | Perda de exp e zen na morte | Ativa | Decidido (doc 22): morte sem perda | Contra o ritmo MOBA |
 | P13 | Configuração de teclas no server | Sem cliente; loadout substitui | **Removido** | Preferência de tecla é local |
 | P14 | Emotes | Sem cliente | Manter (migrar) | Pequeno; abre skins de emote |
 | P15 | Happy hour | Ativo | Redesenhar (loop) | Formato pronto de evento temporário |
