@@ -2,10 +2,10 @@
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
-namespace MUnique.OpenMU.Persistence.Initialization.Version095d.Maps;
+namespace MUnique.OpenMU.Persistence.Initialization.VersionSeasonSix.Maps;
 
 using MUnique.OpenMU.DataModel.Configuration;
-using MUnique.OpenMU.Persistence.Initialization.Version095d.Events;
+using MUnique.OpenMU.Persistence.Initialization.VersionSeasonSix.Events;
 
 /// <summary>
 /// Initialization for the devil square map which hosts devil square 1 to 4.

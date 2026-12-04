@@ -18,11 +18,10 @@ internal static class TerrainUpdateHelper
     /// Updates the <see cref="GameMapDefinition.TerrainData"/> from the embedded resources.
     /// </summary>
     /// <param name="gameMapDefinition">The game map definition.</param>
-    /// <param name="terrainVersionPrefix">The terrain version prefix.</param>
-    public static void UpdateTerrainFromResources(this GameMapDefinition gameMapDefinition, string terrainVersionPrefix = "")
+    public static void UpdateTerrainFromResources(this GameMapDefinition gameMapDefinition)
     {
         var assembly = Assembly.GetExecutingAssembly();
-        var terrainResourceName = gameMapDefinition.GetTerrainFileName(terrainVersionPrefix);
+        var terrainResourceName = gameMapDefinition.GetTerrainFileName();
         if (string.IsNullOrWhiteSpace(terrainResourceName))
         {
             return;
@@ -41,13 +40,13 @@ internal static class TerrainUpdateHelper
         }
     }
 
-    private static string GetTerrainFileName(this GameMapDefinition gameMapDefinition, string terrainVersionPrefix = "")
+    private static string GetTerrainFileName(this GameMapDefinition gameMapDefinition)
     {
         var assembly = Assembly.GetExecutingAssembly();
         var resourceNames = assembly.GetManifestResourceNames();
         for (var mapNumber = gameMapDefinition.Number + 1; mapNumber > 0 && mapNumber > gameMapDefinition.Number - 10; mapNumber--)
         {
-            var candidate = $"{assembly.GetName().Name}.Resources.{terrainVersionPrefix}Terrain{mapNumber}{(gameMapDefinition.Discriminator > 0 ? ("_" + gameMapDefinition.Discriminator) : string.Empty)}.att";
+            var candidate = $"{assembly.GetName().Name}.Resources.Terrain{mapNumber}{(gameMapDefinition.Discriminator > 0 ? ("_" + gameMapDefinition.Discriminator) : string.Empty)}.att";
             if (resourceNames.Contains(candidate))
             {
                 return candidate;
@@ -55,7 +54,7 @@ internal static class TerrainUpdateHelper
 
             if (gameMapDefinition.Discriminator > 0)
             {
-                var candidate2 = $"{assembly.GetName().Name}.Resources.{terrainVersionPrefix}Terrain{mapNumber}.att";
+                var candidate2 = $"{assembly.GetName().Name}.Resources.Terrain{mapNumber}.att";
                 if (resourceNames.Contains(candidate2))
                 {
                     return candidate2;

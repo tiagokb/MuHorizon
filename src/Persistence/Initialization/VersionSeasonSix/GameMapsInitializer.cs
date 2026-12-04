@@ -32,10 +32,10 @@ public class GameMapsInitializer : GameMapsInitializerBase
             yield return typeof(Devias);
             yield return typeof(Noria);
             yield return typeof(LostTower);
-            yield return typeof(Version075.Maps.Exile);
-            yield return typeof(Version075.Maps.Arena);
+            yield return typeof(Exile);
+            yield return typeof(Arena);
             yield return typeof(Atlans);
-            yield return typeof(Version095d.Maps.Tarkan);
+            yield return typeof(Tarkan);
             yield return typeof(Icarus);
             yield return typeof(Elvenland);
             yield return typeof(Karutan1);
@@ -85,10 +85,10 @@ public class GameMapsInitializer : GameMapsInitializerBase
             yield return typeof(IllusionTemple4);
             yield return typeof(IllusionTemple5);
             yield return typeof(IllusionTemple6);
-            yield return typeof(Version095d.Maps.DevilSquare1);
-            yield return typeof(Version095d.Maps.DevilSquare2);
-            yield return typeof(Version095d.Maps.DevilSquare3);
-            yield return typeof(Version095d.Maps.DevilSquare4);
+            yield return typeof(DevilSquare1);
+            yield return typeof(DevilSquare2);
+            yield return typeof(DevilSquare3);
+            yield return typeof(DevilSquare4);
             yield return typeof(DevilSquare5);
             yield return typeof(DevilSquare6);
             yield return typeof(DevilSquare7);

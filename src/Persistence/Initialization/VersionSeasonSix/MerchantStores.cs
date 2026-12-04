@@ -13,7 +13,7 @@ using MUnique.OpenMU.Persistence.Initialization.Items;
 internal partial class NpcInitialization
 {
     /// <inheritdoc />
-    protected override ItemStorage CreatePotionGirlItemStorage(short number)
+    private ItemStorage CreatePotionGirlItemStorage(short number)
     {
         List<Item> itemList = new()
         {
@@ -63,7 +63,7 @@ internal partial class NpcInitialization
     }
 
     /// <inheritdoc />
-    protected override ItemStorage CreateWanderingMerchant(short number)
+    private ItemStorage CreateWanderingMerchant(short number)
     {
         List<Item> itemList = new()
         {
@@ -104,7 +104,7 @@ internal partial class NpcInitialization
     }
 
     /// <inheritdoc />
-    protected override ItemStorage CreateHanzoTheBlacksmith(short number)
+    private ItemStorage CreateHanzoTheBlacksmith(short number)
     {
         List<Item> itemList = new()
         {
@@ -145,7 +145,7 @@ internal partial class NpcInitialization
     }
 
     /// <inheritdoc />
-    protected override ItemStorage CreatePasiTheMageStore(short number)
+    private ItemStorage CreatePasiTheMageStore(short number)
     {
         List<Item> itemList = new()
         {
@@ -190,7 +190,7 @@ internal partial class NpcInitialization
     }
 
     /// <inheritdoc />
-    protected override ItemStorage CreateElfLalaStore(short number)
+    private ItemStorage CreateElfLalaStore(short number)
     {
         List<Item> itemList = new()
         {
@@ -266,7 +266,7 @@ internal partial class NpcInitialization
     }
 
     /// <inheritdoc />
-    protected override ItemStorage CreateIzabelTheWizardStore(short number)
+    private ItemStorage CreateIzabelTheWizardStore(short number)
     {
         List<Item> itemList = new()
         {
@@ -326,7 +326,7 @@ internal partial class NpcInitialization
     }
 
     /// <inheritdoc />
-    protected override ItemStorage CreateEoTheCraftsmanStore(short number)
+    private ItemStorage CreateEoTheCraftsmanStore(short number)
     {
         List<Item> itemList = new()
         {
@@ -363,7 +363,7 @@ internal partial class NpcInitialization
     }
 
     /// <inheritdoc />
-    protected override ItemStorage CreateZiennaStore(short number)
+    private ItemStorage CreateZiennaStore(short number)
     {
         List<Item> itemList = new()
         {
@@ -396,7 +396,7 @@ internal partial class NpcInitialization
     }
 
     /// <inheritdoc />
-    protected override ItemStorage CreateLumenTheBarmaidStore(short number)
+    private ItemStorage CreateLumenTheBarmaidStore(short number)
     {
         List<Item> itemList = new()
         {
@@ -441,7 +441,7 @@ internal partial class NpcInitialization
     }
 
     /// <inheritdoc />
-    protected override ItemStorage CreateCarenTheBarmaidStore(short number)
+    private ItemStorage CreateCarenTheBarmaidStore(short number)
     {
         List<Item> itemList = new()
         {
@@ -552,5 +552,22 @@ internal partial class NpcInitialization
         var storage = this.CreateMerchantStore(itemList);
         storage.SetGuid(number);
         return storage;
+    }
+
+    /// <summary>
+    /// Creates the merchant store with the specified item list.
+    /// </summary>
+    /// <param name="itemList">The item list.</param>
+    /// <returns>The created store.</returns>
+    private ItemStorage CreateMerchantStore(IEnumerable<Item> itemList)
+    {
+        var merchantStore = this.Context.CreateNew<ItemStorage>();
+
+        foreach (var item in itemList)
+        {
+            merchantStore.Items.Add(item);
+        }
+
+        return merchantStore;
     }
 }

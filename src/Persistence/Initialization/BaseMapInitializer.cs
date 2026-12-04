@@ -76,11 +76,6 @@ internal abstract class BaseMapInitializer : IMapInitializer
     protected abstract string MapName { get; }
 
     /// <summary>
-    /// Gets the version prefix for Terrain resources.
-    /// </summary>
-    protected virtual string TerrainVersionPrefix => string.Empty;
-
-    /// <summary>
     /// Gets the discriminator of the map definition.
     /// </summary>
     protected virtual byte Discriminator { get; }
@@ -88,7 +83,7 @@ internal abstract class BaseMapInitializer : IMapInitializer
     /// <summary>
     /// Gets the map number of the safezone map where a player respawns after death.
     /// </summary>
-    protected virtual byte SafezoneMapNumber => (byte)(this._mapDefinition?.ExitGates.Any(g => g.IsSpawnGate) ?? false ? this._mapDefinition.Number : Version075.Maps.Lorencia.Number);
+    protected virtual byte SafezoneMapNumber => (byte)(this._mapDefinition?.ExitGates.Any(g => g.IsSpawnGate) ?? false ? this._mapDefinition.Number : VersionSeasonSix.Maps.Lorencia.Number);
 
     private short MapId
     {
@@ -114,7 +109,7 @@ internal abstract class BaseMapInitializer : IMapInitializer
         this._mapDefinition.Number = this.MapNumber;
         this._mapDefinition.Name = this.MapName;
         this._mapDefinition.Discriminator = this.Discriminator;
-        this._mapDefinition.UpdateTerrainFromResources(this.TerrainVersionPrefix);
+        this._mapDefinition.UpdateTerrainFromResources();
 
         this._mapDefinition.ExpMultiplier = 1;
         foreach (var spawn in this.CreateNpcSpawns().Concat(this.CreateMonsterSpawns()))

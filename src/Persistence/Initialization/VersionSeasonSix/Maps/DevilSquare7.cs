@@ -7,7 +7,7 @@ namespace MUnique.OpenMU.Persistence.Initialization.VersionSeasonSix.Maps;
 using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.GameLogic.Attributes;
-using MUnique.OpenMU.Persistence.Initialization.Version095d.Events;
+using MUnique.OpenMU.Persistence.Initialization.VersionSeasonSix.Events;
 
 /// <summary>
 /// Initialization for the devil square map which hosts devil square 7.
