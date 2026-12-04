@@ -68,7 +68,7 @@
 
 **Por quê:** O cliente legado foi descartado (P6) e o jogo roda só em Season 6. Cada mudança de dados (ex.: movement speed aditivo) precisava ser escrita 3 vezes, para versões que nunca seriam instaladas.
 
-**O que ficou:** ~26 classes em `Version075/`, `Version095d/` e `Version097d/` que o Season 6 ainda herda (mapas Lorencia/Devias/Noria/Atlans/Dungeon/LostTower/Exile/Arena/Icarus/Tarkan/Devil Square 1-4, `NpcInitialization` + `MerchantStores`, `InvasionMobsInitialization`, `DevilSquareInitializer`, `Jewels`/`Jewelery`). Fundir cada cadeia 075 → 095d → S6 numa classe só fica para uma etapa posterior. `SlotTypesInitializer` foi movido para `Initialization/Items` (era genérico). O update de joias do 0.75 virou `AddItemDropGroupForJewelsUpdateBase` (abstrato), base do update do Season 6.
+**O que ficou:** ~26 classes em `Version075/`, `Version095d/` e `Version097d/` que o Season 6 ainda herda (mapas Lorencia/Devias/Noria/Atlans/Dungeon/LostTower/Exile/Arena/Icarus/Tarkan/Devil Square 1-4, `NpcInitialization` + `MerchantStores`, `InvasionMobsInitialization`, `DevilSquareInitializer`, `Jewels`/`Jewelery`). Fundir cada cadeia 075 → 095d → S6 numa classe só fica para uma etapa posterior. `SlotTypesInitializer` foi movido para `Initialization/Items` (era genérico). O update de joias do 0.75 virou `AddItemDropGroupForJewelsUpdateBase` (abstrato), base do update do Season 6. **Atualização (2026-12-04):** essas classes foram fundidas na Season 6 (`5828c3340`); as pastas antigas não existem mais.
 
 **Impacto:** Bancos já instalados em Season 6 não mudam. Os números do `UpdateVersion` são explícitos, então os updates restantes mantêm a numeração. Um backup dos arquivos removidos não é necessário: está no histórico do git.
 

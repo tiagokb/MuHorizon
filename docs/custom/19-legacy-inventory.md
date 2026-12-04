@@ -56,7 +56,7 @@ para este documento. A coluna **Destino** é recomendação.
 | # | Sistema | Hoje | Destino | Por quê |
 |---|---|---|---|---|
 | P1 | Classes e evoluções | 18 registros (7 classes) | Manter | Identidade; a evolução vira Mission |
-| P2 | Desbloqueio de classe por nível | Ativo (SU 1, RF 150, MG 220, DL 250) | Redesenhar (loop) | Trava a classe favorita |
+| P2 | Desbloqueio de classe por nível | Ativo (SU 1, RF 150, MG 220, DL 250) | **Remover** (loop decidiu: todas as classes livres, doc 20) | Trava a classe favorita |
 | P3 | Nível 400 e pontos de atributo | Funciona | Redesenhar (itens, PvP) | Base da build |
 | P4 | Master skill: views e comando antigos | Substituídos pela `TalentWindow` | **Removido** | O motor (`AddMasterPointAction`) fica: Talentos e bots usam |
 | P5 | Reset de personagem | Desligado | **Removido** | Contra a progressão planejada; os bots dependem (adaptar) |

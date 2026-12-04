@@ -54,7 +54,7 @@ estar cobertas por outra mensagem — conferir uma a uma):
 
 Cada sessão fecha decisões num doc (ou seção). Pauta inicial e perguntas:
 
-- **Loop do jogador** — o que faz alguém logar; rotina do dia (ex.: diárias → evento → arena), da semana, da temporada. Como os sistemas se ligam e o que cada um dá de recompensa.
+- ✅ **Loop do jogador** (`20-player-loop.md`) — o que faz alguém logar; rotina do dia (ex.: diárias → evento → arena), da semana, da temporada. Como os sistemas se ligam e o que cada um dá de recompensa.
 - **Progressão e itens** — o que substitui sockets / 380 / exc; como um item se diferencia (nível, opções, conjunto, algo novo); de onde vêm os itens.
 - **PvP × PvE** — como quem só gosta de PvP se diverte e constrói o personagem? Item de PvP só dropa no PvE? Ideia a discutir: o ranked normaliza atributos (vale habilidade, não equipamento) e dá moeda própria para equipamento PvP; o PvE dá drop; os dois caminhos chegam ao mesmo poder por rotas diferentes.
 - **Economia** — de onde vem o zen, para onde vai (sinks: taxa do mercado, reparo...); o que tem valor de troca.
