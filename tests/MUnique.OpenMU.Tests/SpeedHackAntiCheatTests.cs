@@ -464,7 +464,6 @@ public class SpeedHackAntiCheatTests
                 new(Stats.CurrentHealth, 100, false),
                 new(Stats.CurrentMana, 100, false),
                 new(Stats.CurrentShield, 100, false),
-                new(Stats.Resets, 0, false),
                 new(Stats.AttackSpeed, 20, false), // Added Stats.AttackSpeed to StatAttributes
                 new(Stats.MovementSpeed, 0, false),
                 new(Stats.MovementSpeedUnderwater, 0, false),

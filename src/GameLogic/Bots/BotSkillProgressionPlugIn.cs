@@ -118,13 +118,10 @@ public class BotSkillProgressionPlugIn : ICharacterLevelUpPlugIn
             return;
         }
 
-        var resetMeta = BotResetHandler.GetResetConfiguration(player.GameContext) is not null;
-        var weights = BotProgression.GetStatWeights(characterClass, character.Name, resetMeta);
-        var vitalityTarget = resetMeta ? BotProgression.GetVitalityTarget(character.Name) : (int?)null;
+        var weights = BotProgression.GetStatWeights(characterClass, character.Name);
 
         // Mirrors the capacity checks of the stat-increase action (a stat's configured maximum on fun
-        // servers), plus the bot's personal vitality target on reset-meta servers: a full stat drops
-        // out of the split, so its share flows into the rest of the build instead of getting lost.
+        // servers): a full stat drops out of the split, so its share flows into the rest of the build.
         long CapacityOf(AttributeDefinition stat)
         {
             var classBase = characterClass.StatAttributes.FirstOrDefault(a => a.Attribute == stat);
@@ -133,12 +130,6 @@ public class BotSkillProgressionPlugIn : ICharacterLevelUpPlugIn
             if (classBase?.Attribute?.MaximumValue is { } maximumValue)
             {
                 capacity = (long)maximumValue - current;
-            }
-
-            if (vitalityTarget is { } target && stat == Stats.BaseVitality)
-            {
-                var invested = current - (long)(classBase?.BaseValue ?? 0f);
-                capacity = Math.Min(capacity, target - invested);
             }
 
             return capacity;

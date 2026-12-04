@@ -183,24 +183,6 @@
   <data name="GatekeeperNpcPlugin_Description" xml:space="preserve">
     <value>Handle Gatekeeper NPC Request</value>
   </data>
-  <data name="ResetCharacterNpcPlugin_Name" xml:space="preserve">
-    <value>ResetCharacterNpcPlugin</value>
-  </data>
-  <data name="ResetCharacterNpcPlugin_Description" xml:space="preserve">
-    <value>Handle Reset Character NPC Request</value>
-  </data>
-  <data name="ResetChatCommandPlugIn_Name" xml:space="preserve">
-    <value>Reset chat command</value>
-  </data>
-  <data name="ResetChatCommandPlugIn_Description" xml:space="preserve">
-    <value>Handles the chat command '/reset'.</value>
-  </data>
-  <data name="ResetFeaturePlugIn_Name" xml:space="preserve">
-    <value>Reset Feature</value>
-  </data>
-  <data name="ResetFeaturePlugIn_Description" xml:space="preserve">
-    <value>Provides configuration for the reset feature.</value>
-  </data>
   <data name="EndDuelWhenLeavingDuelMapPlugIn_Name" xml:space="preserve">
     <value>End Duel When Leaving Duel Map</value>
   </data>
@@ -819,12 +801,6 @@
   <data name="GetMoneyChatCommandPlugIn_Description" xml:space="preserve">
     <value>Gets money of a player. Usage: /getmoney (optional:character)</value>
   </data>
-  <data name="GetResetsChatCommandPlugIn_Name" xml:space="preserve">
-    <value>Get resets command</value>
-  </data>
-  <data name="GetResetsChatCommandPlugIn_Description" xml:space="preserve">
-    <value>Gets resets of a player. Usage: /getresets (optional:character)</value>
-  </data>
   <data name="GetStatChatCommandPlugIn_Name" xml:space="preserve">
     <value>Get Stat chat command</value>
   </data>
@@ -860,12 +836,6 @@
   </data>
   <data name="SetMoneyChatCommandPlugIn_Description" xml:space="preserve">
     <value>Sets money of a player. Usage: /setmoney (amount) (optional:character)</value>
-  </data>
-  <data name="SetResetsChatCommandPlugIn_Name" xml:space="preserve">
-    <value>Set resets command</value>
-  </data>
-  <data name="SetResetsChatCommandPlugIn_Description" xml:space="preserve">
-    <value>Sets resets of a player. Usage: /setresets (resets) (optional:character)</value>
   </data>
   <data name="SetStatChatCommandPlugIn_Name" xml:space="preserve">
     <value>Set Stat chat command</value>
@@ -1100,39 +1070,6 @@
   </data>
   <data name="PeriodicTaskConfiguration_EndMessage_Description" xml:space="preserve">
     <value>The text which prints as a golden message in the game when task ends.</value>
-  </data>
-  <data name="ResetConfiguration_ResetLimit_Name" xml:space="preserve">
-    <value>Reset limit</value>
-  </data>
-  <data name="ResetConfiguration_RequiredLevel_Name" xml:space="preserve">
-    <value>Required level</value>
-  </data>
-  <data name="ResetConfiguration_LevelAfterReset_Name" xml:space="preserve">
-    <value>Level after reset</value>
-  </data>
-  <data name="ResetConfiguration_RequiredMoney_Name" xml:space="preserve">
-    <value>Required money</value>
-  </data>
-  <data name="ResetConfiguration_MultiplyRequiredMoneyByResetCount_Name" xml:space="preserve">
-    <value>Multiply required money by reset count</value>
-  </data>
-  <data name="ResetConfiguration_ResetStats_Name" xml:space="preserve">
-    <value>Reset base stats to class defaults</value>
-  </data>
-  <data name="ResetConfiguration_PointsPerReset_Name" xml:space="preserve">
-    <value>Points per reset</value>
-  </data>
-  <data name="ResetConfiguration_MultiplyPointsByResetCount_Name" xml:space="preserve">
-    <value>Multiply points by reset count</value>
-  </data>
-  <data name="ResetConfiguration_ReplacePointsPerReset_Name" xml:space="preserve">
-    <value>Replace level-up points with reset total</value>
-  </data>
-  <data name="ResetConfiguration_MoveHome_Name" xml:space="preserve">
-    <value>Move home</value>
-  </data>
-  <data name="ResetConfiguration_LogOut_Name" xml:space="preserve">
-    <value>Log out</value>
   </data>
   <data name="MiniGameStartConfiguration_EntranceOpenedMessage_Name" xml:space="preserve">
     <value>Entrance opened message</value>

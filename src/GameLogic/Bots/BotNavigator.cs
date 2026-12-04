@@ -145,17 +145,6 @@ internal sealed class BotNavigator : AsyncDisposable
     private static readonly TimeSpan LeaderSettleTime = TimeSpan.FromSeconds(20);
 
     /// <summary>
-    /// Bounds of the random delay between becoming eligible for a character reset and performing it.
-    /// A real player finishes the fight, walks to town, maybe trades first - and 250 bots resetting
-    /// the very second they hit the required level would be an obvious give-away (and a thundering
-    /// herd of simultaneous re-gearing). The delay is rolled per bot when it becomes eligible.
-    /// </summary>
-    private static readonly TimeSpan MinResetDelay = TimeSpan.FromMinutes(1);
-
-    /// <summary>Upper bound of the random reset delay, see <see cref="MinResetDelay"/>.</summary>
-    private static readonly TimeSpan MaxResetDelay = TimeSpan.FromMinutes(10);
-
-    /// <summary>
     /// If the bot's position has not changed for this long it is considered stuck (a wedged walk, or a
     /// monster it can't reach). The navigator then forces a fresh destination so the bot gets going again.
     /// </summary>
@@ -199,7 +188,6 @@ internal sealed class BotNavigator : AsyncDisposable
     private Point _travelPathTarget;
     private Point? _shoppingTarget;
     private DateTime _nextShoppingCheckUtc = DateTime.MinValue;
-    private DateTime? _resetDueAtUtc;
     private short _leaderMapNumber;
     private DateTime _leaderOnMapSinceUtc = DateTime.MinValue;
 
@@ -407,15 +395,6 @@ internal sealed class BotNavigator : AsyncDisposable
 
         // A walk (travel hop or local combat move) is already in progress.
         if (this._player.IsWalking)
-        {
-            return;
-        }
-
-        // On servers with the reset feature, a due character reset outranks the whole routine below:
-        // the bot has reached the required level, so hunting on only gains it nothing until it resets.
-        // It keeps fighting normally through the random grace delay, then resets and starts its next
-        // cycle (see BotResetHandler).
-        if (await this.TryResetCharacterAsync().ConfigureAwait(false))
         {
             return;
         }
@@ -898,72 +877,6 @@ internal sealed class BotNavigator : AsyncDisposable
     }
 
     /// <summary>
-    /// Performs the bot's character reset once it is due (reset feature enabled, required level
-    /// reached, reset limit not exhausted). The reset is not executed the moment the bot becomes
-    /// eligible: a random grace delay (<see cref="MinResetDelay"/>..<see cref="MaxResetDelay"/>) is
-    /// rolled first, during which the bot hunts on normally. After the reset the navigation state is
-    /// cleared, so the bot starts its next cycle fresh - re-investing its points (queued by the reset
-    /// handler) and heading for a hunting ground that suits it again.
-    /// </summary>
-    /// <returns>True, if a reset was performed.</returns>
-    private async ValueTask<bool> TryResetCharacterAsync()
-    {
-        if (BotPartyHandler.HasHumanCompanion(this._player))
-        {
-            // Not in the middle of a hunting session with a player: the reset would wipe the bot's
-            // strength and teleport it home, deserting the group. It resets right after the party
-            // ends (the boredom timer of BotPartyHandler bounds how long that takes).
-            return false;
-        }
-
-        if (BotResetHandler.GetResetConfiguration(this._player.GameContext) is not { } resetConfiguration
-            || !BotResetHandler.IsResetDue(this._player, resetConfiguration))
-        {
-            this._resetDueAtUtc = null;
-            return false;
-        }
-
-        if (this._resetDueAtUtc is not { } dueAt)
-        {
-            var delay = MinResetDelay + TimeSpan.FromSeconds(Rand.NextInt(0, (int)(MaxResetDelay - MinResetDelay).TotalSeconds + 1));
-            this._resetDueAtUtc = DateTime.UtcNow + delay;
-            this._player.Logger.LogDebug(
-                "Bot {Character} reached the reset level; resetting in {Delay}.",
-                this._player.Name,
-                delay);
-            return false;
-        }
-
-        if (DateTime.UtcNow < dueAt)
-        {
-            return false;
-        }
-
-        this._resetDueAtUtc = null;
-        var payCosts = this._player.GameContext.FeaturePlugIns.GetPlugIn<BotFeaturePlugIn>()?.Configuration?.BotsPayResetCosts == true;
-
-        // Queued into the MuHelper tick: the reset writes the level/reset/stat attributes, and such
-        // mutations must not race the combat handler's recalculations (see PendingBotActions). The
-        // queued call re-validates the eligibility itself; if it refuses (e.g. unaffordable costs
-        // when BotsPayResetCosts is enabled), the check above re-schedules a fresh grace delay.
-        var player = this._player;
-        player.PendingBotActions.Enqueue(async () =>
-        {
-            await BotResetHandler.TryResetAsync(player, resetConfiguration, payCosts).ConfigureAwait(false);
-        });
-
-        // Start the next cycle fresh: no stale destination or route, and no warp cooldown - a freshly
-        // reset player heads straight back out, and the point pool (queued by the reset handler into
-        // the bot's AI tick) is invested before the next evaluation gets this far. Cleared
-        // optimistically - if the queued reset refuses, the bot merely re-picks its hunting ground.
-        this._hasDestination = false;
-        this._travelPath = null;
-        this._emptyGroundSince = null;
-        this._lastWarpUtc = DateTime.MinValue;
-        return true;
-    }
-
-    /// <summary>
     /// Warps to the map that offers the strongest monsters this bot can still safely handle, so it
     /// earns the best experience without being slaughtered. It arrives at the destination safezone
     /// and walks out to a hunting ground like a real player.
@@ -1269,12 +1182,12 @@ internal sealed class BotNavigator : AsyncDisposable
     }
 
     /// <summary>
-    /// The bot's reset-aware effective level (see <see cref="BotResetHandler.GetEffectiveLevel"/>),
+    /// The bot's effective level (see <see cref="BotLevel.GetEffectiveLevel"/>),
     /// used for hunting decisions (which monsters pay off). Map ACCESS is deliberately not decided
     /// by this - the game gates warps by the plain character level (see <see cref="TryGetLegalWarpGate"/>),
     /// and the bots must obey the same rule.
     /// </summary>
-    private int GetBotLevel() => BotResetHandler.GetEffectiveLevel(this._player);
+    private int GetBotLevel() => BotLevel.GetEffectiveLevel(this._player);
 
     /// <summary>
     /// Gets the gate through which the bot may legally warp to the given map, exactly like a player

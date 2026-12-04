@@ -205,15 +205,6 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Cannot do reset with any windows opened..
-        /// </summary>
-        public static string CantResetWithOpenedWindows {
-            get {
-                return ResourceManager.GetString("CantResetWithOpenedWindows", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to The character has no stat attribute &apos;{0}&apos;..
         /// </summary>
         public static string CharacterHasNoStatAttribute {
@@ -520,24 +511,6 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Invalid resets - must be bigger than 0..
-        /// </summary>
-        public static string InvalidResetsAmount {
-            get {
-                return ResourceManager.GetString("InvalidResetsAmount", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Invalid resets - must be between 0 and {0}..
-        /// </summary>
-        public static string InvalidResetsWithLimits {
-            get {
-                return ResourceManager.GetString("InvalidResetsWithLimits", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Invalid {0} - must be bigger than 1..
         /// </summary>
         public static string InvalidStatValue {
@@ -772,15 +745,6 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Maximum resets of {0} reached..
-        /// </summary>
-        public static string MaximumResetsReached {
-            get {
-                return ResourceManager.GetString("MaximumResetsReached", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Can&apos;t start with less than {0} players..
         /// </summary>
         public static string MiniGameCantStartWithLessThanPlayers {
@@ -925,24 +889,6 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Reset #{0}: requires level {1}, zen {2}; grants {3} points, {4} total.
-        /// </summary>
-        public static string NextResetInfoCompactNoItem {
-            get {
-                return ResourceManager.GetString("NextResetInfoCompactNoItem", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Reset #{0}: requires level {1}, zen {2}, {3} x {4}; grants {5} points, {6} total.
-        /// </summary>
-        public static string NextResetInfoCompactWithItem {
-            get {
-                return ResourceManager.GetString("NextResetInfoCompactWithItem", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to You cannot start a duel during guild war..
         /// </summary>
         public static string NoDuelDuringGuildWar {
@@ -1042,29 +988,11 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to You don&apos;t have enough required items for reset, required {0} x {1}..
-        /// </summary>
-        public static string NotEnoughItemsForReset {
-            get {
-                return ResourceManager.GetString("NotEnoughItemsForReset", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to You don&apos;t have enough Money.
         /// </summary>
         public static string NotEnoughMoney {
             get {
                 return ResourceManager.GetString("NotEnoughMoney", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to You don&apos;t have enough money for reset, required zen is {0}..
-        /// </summary>
-        public static string NotEnoughMoneyForReset {
-            get {
-                return ResourceManager.GetString("NotEnoughMoneyForReset", resourceCulture);
             }
         }
         
@@ -1339,51 +1267,6 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Required level for reset is {0}..
-        /// </summary>
-        public static string RequiredLevelForReset {
-            get {
-                return ResourceManager.GetString("RequiredLevelForReset", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Reset is not configured..
-        /// </summary>
-        public static string ResetNotConfigured {
-            get {
-                return ResourceManager.GetString("ResetNotConfigured", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Reset is not enabled..
-        /// </summary>
-        public static string ResetNotEnabled {
-            get {
-                return ResourceManager.GetString("ResetNotEnabled", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Resets of &apos;{0}&apos;: {1}..
-        /// </summary>
-        public static string ResetsInfo {
-            get {
-                return ResourceManager.GetString("ResetsInfo", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to The reset system is not enabled on this server..
-        /// </summary>
-        public static string ResetSystemInactive {
-            get {
-                return ResourceManager.GetString("ResetSystemInactive", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Selected Item is not a stacked Jewel..
         /// </summary>
         public static string SelectedItemIsNotStackedJewel {
@@ -1461,15 +1344,6 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         public static string SetMoneyResult {
             get {
                 return ResourceManager.GetString("SetMoneyResult", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Resets set to {0}..
-        /// </summary>
-        public static string SetResetsResult {
-            get {
-                return ResourceManager.GetString("SetResetsResult", resourceCulture);
             }
         }
         

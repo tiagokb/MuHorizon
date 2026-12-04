@@ -17,11 +17,7 @@ using MUnique.OpenMU.GameLogic.PlayerActions.Character;
 /// regular <see cref="AddMasterPointAction"/> with all its validations.
 /// </summary>
 /// <remarks>
-/// On servers with the reset feature the evolution follows one iron rule: a bot only becomes a master
-/// when no reset can ever follow, i.e. the configured reset limit is exhausted. While resets remain -
-/// or when no limit is configured at all, so resetting forever is the endgame - the bot keeps resetting
-/// and never masters, like the players of such servers. Without the reset feature it evolves as soon as
-/// it reaches the maximum level.
+/// A bot evolves as soon as it reaches the maximum level.
 /// The master class's base attributes (master experience rate, master points per level) and the master
 /// level stat are only mounted into the attribute system when the character enters the world, so the
 /// caller must restart the bot after the evolution (see <c>BotManager.RestartBotAsync</c>) - the ghost
@@ -54,8 +50,7 @@ internal static class BotMasterHandler
 
     /// <summary>
     /// Determines whether the bot is due for its master evolution: it has a master class to evolve
-    /// into, stands at the game's maximum level, and - on reset servers - exhausted the reset limit
-    /// (see the remarks of <see cref="BotMasterHandler"/> for the rationale).
+    /// into and stands at the game's maximum level.
     /// </summary>
     /// <param name="player">The bot player.</param>
     /// <returns>True, if the bot should evolve into its master class now.</returns>
@@ -68,19 +63,7 @@ internal static class BotMasterHandler
             return false;
         }
 
-        if ((int)attributes[Stats.Level] < player.GameContext.Configuration.MaximumLevel)
-        {
-            return false;
-        }
-
-        if (BotResetHandler.GetResetConfiguration(player.GameContext) is { } resetConfiguration
-            && (resetConfiguration.ResetLimit is not > 0
-                || (int)attributes[Stats.Resets] < resetConfiguration.ResetLimit))
-        {
-            return false;
-        }
-
-        return true;
+        return (int)attributes[Stats.Level] >= player.GameContext.Configuration.MaximumLevel;
     }
 
     /// <summary>
@@ -106,7 +89,7 @@ internal static class BotMasterHandler
 
         try
         {
-            // Persist right away like a performed reset - the following restart reloads the character
+            // Persist right away - the following restart reloads the character
             // from the database, so the class change must be down there before it.
             await player.SaveProgressAsync().ConfigureAwait(false);
         }
@@ -345,7 +328,6 @@ internal static class BotMasterHandler
                && BotProgression.IsPreferredWeaponGroup(
                    characterClass,
                    character.Name,
-                   BotResetHandler.GetResetConfiguration(player.GameContext) is not null,
                    weaponGroup);
     }
 }

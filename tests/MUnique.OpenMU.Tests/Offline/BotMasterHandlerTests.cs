@@ -10,7 +10,6 @@ using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.Bots;
-using MUnique.OpenMU.GameLogic.Resets;
 
 /// <summary>
 /// Tests for <see cref="BotMasterHandler"/>: when a bot evolves into its master class (including the
@@ -58,32 +57,6 @@ public class BotMasterHandlerTests
         player.Attributes![Stats.Level] = 400;
 
         Assert.That(BotMasterHandler.IsMasterEvolutionDue(player), Is.False);
-    }
-
-    /// <summary>
-    /// The iron rule of reset servers: the evolution is only due once the reset limit is exhausted,
-    /// and with no limit configured (resetting forever is the endgame) it is never due at all.
-    /// Uses the plain test context, where the added feature plugin is the effective one (see the
-    /// remarks at <see cref="BotResetHandlerTests.EffectiveLevelCountsResetsAsLevelSpansAsync"/>).
-    /// </summary>
-    /// <param name="resetLimit">The configured reset limit; 0 means no limit.</param>
-    /// <param name="resets">The bot's performed resets.</param>
-    /// <param name="expectsDue">Whether the evolution is expected to be due.</param>
-    [TestCase(3, 2, false)]
-    [TestCase(3, 3, true)]
-    [TestCase(0, 50, false)]
-    public async ValueTask EvolutionOnResetServersOnlyAfterLastResetAsync(int resetLimit, int resets, bool expectsDue)
-    {
-        var player = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
-        player.GameContext.Configuration.MaximumLevel = 400;
-        GiveMasterTarget(player);
-        player.GameContext.FeaturePlugIns.AddPlugIn(
-            new ResetFeaturePlugIn { Configuration = new ResetConfiguration { RequiredLevel = 400, ResetLimit = resetLimit } },
-            true);
-        player.Attributes![Stats.Level] = 400;
-        player.Attributes[Stats.Resets] = resets;
-
-        Assert.That(BotMasterHandler.IsMasterEvolutionDue(player), Is.EqualTo(expectsDue));
     }
 
     /// <summary>

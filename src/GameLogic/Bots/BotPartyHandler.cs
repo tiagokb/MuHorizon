@@ -18,12 +18,8 @@ using MUnique.OpenMU.GameLogic.Offline;
 internal static class BotPartyHandler
 {
     /// <summary>
-    /// The maximum difference of the reset-aware effective level (see
-    /// <see cref="BotResetHandler.GetEffectiveLevel"/>) between the bot and the inviter. Within one
-    /// reset worth of levels plus some slack, hunting together still makes sense for both; grouping a
-    /// fresh character with a 15-resets veteran would only be a power-leveling service. On servers
-    /// without the reset feature the plain levels always lie within this bound, matching OpenMU's own
-    /// party action, which has no level gate at all.
+    /// The maximum difference of the effective level (see <see cref="BotLevel.GetEffectiveLevel"/>)
+    /// between the bot and the inviter, so hunting together still makes sense for both.
     /// </summary>
     private const int MaxEffectiveLevelGap = 500;
 
@@ -216,7 +212,7 @@ internal static class BotPartyHandler
             return false;
         }
 
-        var levelGap = Math.Abs(BotResetHandler.GetEffectiveLevel(bot) - BotResetHandler.GetEffectiveLevel(requester));
+        var levelGap = Math.Abs(BotLevel.GetEffectiveLevel(bot) - BotLevel.GetEffectiveLevel(requester));
         return levelGap <= MaxEffectiveLevelGap;
     }
 }

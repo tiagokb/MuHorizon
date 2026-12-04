@@ -736,24 +736,6 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Gets resets of a player. Usage: /getresets (optional:character).
-        /// </summary>
-        public static string GetResetsChatCommandPlugIn_Description {
-            get {
-                return ResourceManager.GetString("GetResetsChatCommandPlugIn_Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Get resets command.
-        /// </summary>
-        public static string GetResetsChatCommandPlugIn_Name {
-            get {
-                return ResourceManager.GetString("GetResetsChatCommandPlugIn_Name", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Get stat points. Usage: /get (ene|agi|vit|str|cmd) (optional:character).
         /// </summary>
         public static string GetStatChatCommandPlugIn_Description {
@@ -2088,159 +2070,6 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Handle Reset Character NPC Request.
-        /// </summary>
-        public static string ResetCharacterNpcPlugin_Description {
-            get {
-                return ResourceManager.GetString("ResetCharacterNpcPlugin_Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to ResetCharacterNpcPlugin.
-        /// </summary>
-        public static string ResetCharacterNpcPlugin_Name {
-            get {
-                return ResourceManager.GetString("ResetCharacterNpcPlugin_Name", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Handles the chat command &apos;/reset&apos;..
-        /// </summary>
-        public static string ResetChatCommandPlugIn_Description {
-            get {
-                return ResourceManager.GetString("ResetChatCommandPlugIn_Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Reset chat command.
-        /// </summary>
-        public static string ResetChatCommandPlugIn_Name {
-            get {
-                return ResourceManager.GetString("ResetChatCommandPlugIn_Name", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Level after reset.
-        /// </summary>
-        public static string ResetConfiguration_LevelAfterReset_Name {
-            get {
-                return ResourceManager.GetString("ResetConfiguration_LevelAfterReset_Name", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Log out.
-        /// </summary>
-        public static string ResetConfiguration_LogOut_Name {
-            get {
-                return ResourceManager.GetString("ResetConfiguration_LogOut_Name", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Move home.
-        /// </summary>
-        public static string ResetConfiguration_MoveHome_Name {
-            get {
-                return ResourceManager.GetString("ResetConfiguration_MoveHome_Name", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Multiply points by reset count.
-        /// </summary>
-        public static string ResetConfiguration_MultiplyPointsByResetCount_Name {
-            get {
-                return ResourceManager.GetString("ResetConfiguration_MultiplyPointsByResetCount_Name", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Multiply required money by reset count.
-        /// </summary>
-        public static string ResetConfiguration_MultiplyRequiredMoneyByResetCount_Name {
-            get {
-                return ResourceManager.GetString("ResetConfiguration_MultiplyRequiredMoneyByResetCount_Name", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Points per reset.
-        /// </summary>
-        public static string ResetConfiguration_PointsPerReset_Name {
-            get {
-                return ResourceManager.GetString("ResetConfiguration_PointsPerReset_Name", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Replace level-up points with reset total.
-        /// </summary>
-        public static string ResetConfiguration_ReplacePointsPerReset_Name {
-            get {
-                return ResourceManager.GetString("ResetConfiguration_ReplacePointsPerReset_Name", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Required level.
-        /// </summary>
-        public static string ResetConfiguration_RequiredLevel_Name {
-            get {
-                return ResourceManager.GetString("ResetConfiguration_RequiredLevel_Name", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Required money.
-        /// </summary>
-        public static string ResetConfiguration_RequiredMoney_Name {
-            get {
-                return ResourceManager.GetString("ResetConfiguration_RequiredMoney_Name", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Reset limit.
-        /// </summary>
-        public static string ResetConfiguration_ResetLimit_Name {
-            get {
-                return ResourceManager.GetString("ResetConfiguration_ResetLimit_Name", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Reset base stats to class defaults.
-        /// </summary>
-        public static string ResetConfiguration_ResetStats_Name {
-            get {
-                return ResourceManager.GetString("ResetConfiguration_ResetStats_Name", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Provides configuration for the reset feature..
-        /// </summary>
-        public static string ResetFeaturePlugIn_Description {
-            get {
-                return ResourceManager.GetString("ResetFeaturePlugIn_Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Reset Feature.
-        /// </summary>
-        public static string ResetFeaturePlugIn_Name {
-            get {
-                return ResourceManager.GetString("ResetFeaturePlugIn_Name", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Updates the state of the self defense system..
         /// </summary>
         public static string SelfDefensePlugIn_Description {
@@ -2354,24 +2183,6 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         public static string SetMoneyChatCommandPlugIn_Name {
             get {
                 return ResourceManager.GetString("SetMoneyChatCommandPlugIn_Name", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Sets resets of a player. Usage: /setresets (resets) (optional:character).
-        /// </summary>
-        public static string SetResetsChatCommandPlugIn_Description {
-            get {
-                return ResourceManager.GetString("SetResetsChatCommandPlugIn_Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Set resets command.
-        /// </summary>
-        public static string SetResetsChatCommandPlugIn_Name {
-            get {
-                return ResourceManager.GetString("SetResetsChatCommandPlugIn_Name", resourceCulture);
             }
         }
         

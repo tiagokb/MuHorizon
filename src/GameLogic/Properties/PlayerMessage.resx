@@ -291,12 +291,6 @@
   <data name="MoneyInfo" xml:space="preserve">
     <value>Money of '{0}': {1}.</value>
   </data>
-  <data name="ResetsInfo" xml:space="preserve">
-    <value>Resets of '{0}': {1}.</value>
-  </data>
-  <data name="ResetSystemInactive" xml:space="preserve">
-    <value>The reset system is not enabled on this server.</value>
-  </data>
   <data name="StatPointInfo" xml:space="preserve">
     <value>Stat of '{0}': {1}.</value>
   </data>
@@ -380,15 +374,6 @@
   </data>
   <data name="SetMoneyResult" xml:space="preserve">
     <value>Money set to {0}.</value>
-  </data>
-  <data name="InvalidResetsAmount" xml:space="preserve">
-    <value>Invalid resets - must be bigger than 0.</value>
-  </data>
-  <data name="InvalidResetsWithLimits" xml:space="preserve">
-    <value>Invalid resets - must be between 0 and {0}.</value>
-  </data>
-  <data name="SetResetsResult" xml:space="preserve">
-    <value>Resets set to {0}.</value>
   </data>
   <data name="InvalidStatValue" xml:space="preserve">
     <value>Invalid {0} - must be bigger than 1.</value>
@@ -546,35 +531,8 @@
   <data name="SelfDefenseDiminishesFormat" xml:space="preserve">
     <value>Self defense of {0} against {1} diminishes.</value>
   </data>
-  <data name="ResetNotEnabled" xml:space="preserve">
-    <value>Reset is not enabled.</value>
-  </data>
-  <data name="CantResetWithOpenedWindows" xml:space="preserve">
-    <value>Cannot do reset with any windows opened.</value>
-  </data>
   <data name="NotEnteredTheGame" xml:space="preserve">
     <value>Not entered the game.</value>
-  </data>
-  <data name="ResetNotConfigured" xml:space="preserve">
-    <value>Reset is not configured.</value>
-  </data>
-  <data name="NextResetInfoCompactWithItem" xml:space="preserve">
-    <value>Reset #{0}: requires level {1}, zen {2}, {3} x {4}; grants {5} points, {6} total</value>
-  </data>
-  <data name="NextResetInfoCompactNoItem" xml:space="preserve">
-    <value>Reset #{0}: requires level {1}, zen {2}; grants {3} points, {4} total</value>
-  </data>
-  <data name="RequiredLevelForReset" xml:space="preserve">
-    <value>Required level for reset is {0}.</value>
-  </data>
-  <data name="MaximumResetsReached" xml:space="preserve">
-    <value>Maximum resets of {0} reached.</value>
-  </data>
-  <data name="NotEnoughItemsForReset" xml:space="preserve">
-    <value>You don't have enough required items for reset, required {0} x {1}.</value>
-  </data>
-  <data name="NotEnoughMoneyForReset" xml:space="preserve">
-    <value>You don't have enough money for reset, required zen is {0}.</value>
   </data>
   <data name="DuelBattleBeginsInSecondsFormat" xml:space="preserve">
     <value>The battle begins in {0} seconds</value>

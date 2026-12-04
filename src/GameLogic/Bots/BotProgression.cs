@@ -47,12 +47,6 @@ internal static class BotProgression
     private const byte FistMasterNumber = 25;
 
     /// <summary>
-    /// The share of each invested batch that goes into vitality on reset-meta servers, until the bot's
-    /// personal <see cref="GetVitalityTarget"/> is reached (out of a nominal weight total of ~100).
-    /// </summary>
-    private const int ResetMetaVitalityWeight = 5;
-
-    /// <summary>
     /// The base classes which evolve into a second-generation class at <see cref="ClassEvolutionLevel"/>:
     /// Dark Wizard, Dark Knight, Fairy Elf and Summoner. The Magic Gladiator, Dark Lord and Rage Fighter
     /// have no second generation - their next class is the level-400 master evolution, out of bot scope.
@@ -97,26 +91,17 @@ internal static class BotProgression
     }
 
     /// <summary>
-    /// How a bot invests its stat points, per class and per bot, in one of two meta profiles chosen
-    /// by the server type (see <see cref="BotResetHandler.GetResetConfiguration"/> at the call sites):
-    /// <list type="bullet">
-    /// <item><b>Reset meta</b> (reset feature enabled) - modeled on the actual endgame characters of a
-    /// reset server: everything goes into the class's combat stats (shield and agility-based defense do
-    /// the tanking there), vitality only receives a token share until the bot's personal
-    /// <see cref="GetVitalityTarget"/> is reached (enforce via <see cref="SplitPoints"/> capacities).</item>
-    /// <item><b>Classic meta</b> (no reset feature) - the builds of community stat guides for classic
-    /// servers, where point pools are small and vitality is a plain percentage of the build.</item>
-    /// </list>
+    /// How a bot invests its stat points, per class and per bot - the builds of community stat guides for
+    /// classic servers, where vitality is a plain percentage of the build.
     /// Where a class has two established builds (knight agility/PK, gladiator warrior/mage, elf
     /// archer/supporter), each bot picks one deterministically from its character name, so the
     /// population is diverse but every bot keeps the same build across sessions and re-invests
-    /// consistently after each reset. The first entry is always the build's primary stat - it absorbs
+    /// consistently. The first entry is always the build's primary stat - it absorbs
     /// rounding remainders and overflow from capped stats.
     /// </summary>
     /// <param name="characterClass">The character class.</param>
     /// <param name="characterName">The character name; decides the build variant for two-build classes.</param>
-    /// <param name="resetMeta">Whether the reset-server meta profile applies.</param>
-    public static IReadOnlyList<(AttributeDefinition Stat, int Weight)> GetStatWeights(CharacterClass characterClass, string characterName, bool resetMeta)
+    public static IReadOnlyList<(AttributeDefinition Stat, int Weight)> GetStatWeights(CharacterClass characterClass, string characterName)
     {
         // Stable across processes (string.GetHashCode is randomized per run, which would re-spec
         // the bot on every server restart).
@@ -126,33 +111,6 @@ internal static class BotProgression
         var agi = Stats.BaseAgility;
         var ene = Stats.BaseEnergy;
         var cmd = Stats.BaseLeadership;
-
-        if (resetMeta)
-        {
-            const int v = ResetMetaVitalityWeight;
-            return characterClass.Number switch
-            {
-                DarkKnightNumber or BladeKnightNumber or BladeMasterNumber => variant == 0
-                    ? new[] { (str, 59), (agi, 39), (ene, 2), (vit, v) }
-                    : new[] { (str, 52), (agi, 35), (ene, 13), (vit, v) },
-                DarkWizardNumber or SoulMasterNumber or GrandMasterNumber =>
-                    new[] { (ene, 49), (agi, 47), (str, 4), (vit, v) },
-                FairyElfNumber or MuseElfNumber or HighElfNumber =>
-                    new[] { (agi, 67), (ene, 27), (str, 6), (vit, v) },
-                MagicGladiatorNumber or DuelMasterNumber => variant == 0
-                    ? new[] { (str, 57), (agi, 26), (ene, 17), (vit, v) }
-                    : new[] { (ene, 66), (agi, 18), (str, 16), (vit, v) },
-                DarkLordNumber or LordEmperorNumber =>
-                    new[] { (str, 54), (cmd, 23), (agi, 18), (ene, 5), (vit, v) },
-                SummonerNumber or BloodySummonerNumber or DimensionMasterNumber =>
-                    new[] { (ene, 70), (agi, 18), (str, 12), (vit, v) },
-                RageFighterNumber or FistMasterNumber =>
-                    new[] { (str, 64), (agi, 18), (ene, 18), (vit, v) },
-                _ when GetMainDamageStat(characterClass) == str =>
-                    new[] { (str, 60), (agi, 35), (vit, v) },
-                _ => new[] { (GetMainDamageStat(characterClass), 65), (agi, 30), (vit, v) },
-            };
-        }
 
         return characterClass.Number switch
         {
@@ -178,25 +136,10 @@ internal static class BotProgression
     }
 
     /// <summary>
-    /// The bot's personal vitality target on reset-meta servers: how many points it invests into
-    /// vitality over its whole career (100..500, rolled deterministically from the character name,
-    /// so the population gets a natural spread from glassy to sturdy and every bot keeps its roll
-    /// across restarts and resets). The endgame players such servers breed leave vitality almost
-    /// untouched - shield and agility-based defense tank instead - so the target is intentionally low.
-    /// </summary>
-    /// <param name="characterName">The character name.</param>
-    public static int GetVitalityTarget(string characterName)
-    {
-        var sum = characterName.Aggregate(0, (acc, c) => acc + c);
-        return 100 + ((sum * 7919) % 401);
-    }
-
-    /// <summary>
     /// Splits the given points proportionally to the class's stat weights, returning whole-point
     /// amounts which sum up to <paramref name="points"/> - unless capacities cut it short. The
     /// optional <paramref name="capacityOf"/> callback limits how many points a stat may still take
-    /// (its <see cref="AttributeDefinition.MaximumValue"/> on fun servers, the vitality target on
-    /// reset-meta servers); a filled stat drops out of the split and its share flows to the remaining
+    /// (its <see cref="AttributeDefinition.MaximumValue"/> on fun servers); a filled stat drops out of the split and its share flows to the remaining
     /// stats over subsequent rounds. When every stat is full, the rest of the points stay unassigned,
     /// like for a maxed-out human character.
     /// </summary>
@@ -384,13 +327,12 @@ internal static class BotProgression
     /// them archers (the elves) keep their bow in every build - it is the only weapon they can wield.
     /// Used both for the starter gear (<see cref="BotGenerator"/>) and for later upgrades
     /// (<see cref="BotEquipmentHandler"/>), so an elf never swaps its bow for a random axe it happens to
-    /// be qualified for (which would also displace its arrows).
+    /// be qualified for.
     /// </summary>
     /// <param name="characterClass">The character class.</param>
     /// <param name="characterName">The character name; decides the build variant, see <see cref="GetStatWeights"/>.</param>
-    /// <param name="resetMeta">Whether the reset-server meta profile applies.</param>
     /// <param name="itemGroup">The item group of the weapon.</param>
-    public static bool IsPreferredWeaponGroup(CharacterClass characterClass, string characterName, bool resetMeta, byte itemGroup)
+    public static bool IsPreferredWeaponGroup(CharacterClass characterClass, string characterName, byte itemGroup)
     {
         const byte maxMeleeGroup = 3;
         const byte bowGroup = 4;
@@ -410,7 +352,7 @@ internal static class BotProgression
 
         // The build's primary stat (the first weight, see GetStatWeights) tells a caster from a fighter;
         // the class fallback covers classes without an energy build of their own.
-        var primaryStat = GetStatWeights(characterClass, characterName, resetMeta)[0].Stat;
+        var primaryStat = GetStatWeights(characterClass, characterName)[0].Stat;
         if (primaryStat == Stats.BaseEnergy || energy > strength)
         {
             return itemGroup == staffGroup;

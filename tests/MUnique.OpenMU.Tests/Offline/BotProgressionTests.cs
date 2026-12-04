@@ -62,18 +62,4 @@ public class BotProgressionTests
         Assert.That(result.Values.Sum(), Is.EqualTo(50));
         Assert.That(result.Values, Is.All.EqualTo(25));
     }
-
-    /// <summary>
-    /// Tests that the vitality target roll stays within 100..500 and is stable for the same name.
-    /// </summary>
-    [Test]
-    public void GetVitalityTarget_IsStableAndWithinRange()
-    {
-        foreach (var name in new[] { "Kaeoris", "Milynara", "Hallin", "Oriwen", "X" })
-        {
-            var target = BotProgression.GetVitalityTarget(name);
-            Assert.That(target, Is.InRange(100, 500), name);
-            Assert.That(BotProgression.GetVitalityTarget(name), Is.EqualTo(target), name);
-        }
-    }
 }

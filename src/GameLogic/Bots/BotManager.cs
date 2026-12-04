@@ -226,11 +226,10 @@ public sealed class BotManager
         const int maxLevelGap = 12;
         const int partiedSharePercent = 60;
 
-        // Matched by the reset-aware effective level (see BotResetHandler.GetEffectiveLevel), so on a
-        // reset server a freshly reset veteran groups with its peers instead of with real newbies.
+        // Matched by the effective level (see BotLevel.GetEffectiveLevel).
         var candidates = this._bots.Values
             .Where(b => b.Party is null && b.Attributes is not null)
-            .OrderBy(BotResetHandler.GetEffectiveLevel)
+            .OrderBy(BotLevel.GetEffectiveLevel)
             .ToList();
 
         var index = 0;
@@ -243,13 +242,13 @@ public sealed class BotManager
             }
 
             var leader = candidates[index];
-            var leaderLevel = BotResetHandler.GetEffectiveLevel(leader);
+            var leaderLevel = BotLevel.GetEffectiveLevel(leader);
             var targetSize = Rand.NextInt(minPartySize, maxPartySize + 1);
             var members = new List<BotPlayer> { leader };
             var next = index + 1;
             while (next < candidates.Count
                    && members.Count < targetSize
-                   && BotResetHandler.GetEffectiveLevel(candidates[next]) - leaderLevel <= maxLevelGap)
+                   && BotLevel.GetEffectiveLevel(candidates[next]) - leaderLevel <= maxLevelGap)
             {
                 members.Add(candidates[next]);
                 next++;
