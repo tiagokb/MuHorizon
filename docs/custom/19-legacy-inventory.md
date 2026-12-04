@@ -13,24 +13,24 @@ para este documento. A coluna **Destino** é recomendação.
 
 | # | Sistema | Hoje | Destino | Por quê |
 |---|---|---|---|---|
-| I1 | Nível +0 a +15 (joias e mixes +10 a +15) | Funciona | Redesenhar (itens) | Base reconhecível; o risco de perder o item precisa de decisão |
-| I2 | Luck, skill da arma, opção | Funciona | Redesenhar (itens) | Decidir se as "opções" viram uma camada só |
-| I3 | Excellent | Ativo no drop e nos bônus | Redesenhar (itens) | Conceito forte; bônus em % pesam no PvP |
-| I4 | Ancient (sets) | Ativo | Redesenhar (itens) | A ideia de conjunto serve |
+| I1 | Nível +0 a +15 (joias e mixes +10 a +15) | Funciona | Decidido (doc 21): +0 a +15, falha só gasta material | Base reconhecível; o risco de perder o item precisa de decisão |
+| I2 | Luck, skill da arma, opção | Funciona | Decidido (doc 21): vira afixo; skill da arma sai | Decidir se as "opções" viram uma camada só |
+| I3 | Excellent | Ativo no drop e nos bônus | Decidido (doc 21): vira afixo de valor fixo | Conceito forte; bônus em % pesam no PvP |
+| I4 | Ancient (sets) | Ativo | Decidido (doc 21): bônus de conjunto | A ideia de conjunto serve |
 | I5 | Sockets e seeds | 51 itens com socket, 4 receitas; nosso cliente manda sempre slot 0 | **Removido** | Sistema fracassado |
 | I6 | Opção 380 (guardian) | Motor e receita | **Removido** | Sistema fracassado |
 | I7 | Harmony e refino | Joia e 3 receitas | **Removido** | Mais uma camada de opção; a sessão de itens cria a nossa |
-| I8 | Asas (3 níveis) | Funciona | Redesenhar (itens, monetização) | Identidade do MU; separar poder de visual |
+| I8 | Asas (3 níveis) | Funciona | Decidido (doc 21): slot de poder; visual vira skin | Identidade do MU; separar poder de visual |
 | I9 | Durabilidade e reparo | Desgaste desligado (0 nos três campos de durabilidade do `GameConfiguration`); sem reparo no cliente | Redesenhar (economia) | Possível sink de zen |
 | I10 | Flechas (munição) | Consome | **Removido** | Burocracia que não combina com MOBA; mexe no equipamento da Elf |
 | I11 | Poções (vida, mana, shield, complexas) | Funciona | Redesenhar (economia, PvP) | Uso em PvP e cooldown |
 | I12 | Frutas | Lógica existe, cliente não mostra resultado | **Removido** | Poder permanente por consumível |
 | I13 | Poções de cerco e álcool | Lógica existe | **Removido** | Sem conteúdo |
-| I14 | Caixas (Box of Luck/Kundun) | Dropam itens | Redesenhar (itens) | De onde vêm os itens |
+| I14 | Caixas (Box of Luck/Kundun) | Dropam itens | Decidido (doc 21): recompensa de conteúdo, tabela visível | De onde vêm os itens |
 | I15 | Juntar/separar joias (Lahap) | Sem cliente | Redesenhar (economia) | Depende de a joia ser moeda |
-| I16 | Orbes/scrolls de skill | Funciona | Redesenhar (itens) | Aprender por item × por nível |
+| I16 | Orbes/scrolls de skill | Funciona | Decidido (doc 21): sai; skills por nível e Missions | Aprender por item × por nível |
 | I17 | Anéis de transformação | Atributo e visual | Redesenhar (monetização) | Candidato ao sistema de skins |
-| I18 | Requisito de atributo por item | Funciona | Redesenhar (itens) | Amarra a build |
+| I18 | Requisito de atributo por item | Funciona | Decidido (doc 21): sai; fica nível e classe | Amarra a build |
 | I19 | Itens de estação (Cherry Blossom, lucky item/coin) | Receita do Cherry Blossom; o resto só no cliente legado | **Removido** | Conteúdo morto |
 | I20 | Baú: guardar e tirar | Funciona | Manter | — |
 | I21 | Baú: senha | Sem cliente | **Removido** | Segurança é da conta |
@@ -43,12 +43,12 @@ para este documento. A coluna **Destino** é recomendação.
 | # | Sistema | Hoje | Destino | Por quê |
 |---|---|---|---|---|
 | C1 | Motor de receitas | Funciona, dados no banco | Manter | Genérico |
-| C2 | +10 a +15, armas do caos, asas | No banco | Redesenhar (itens) | Segue I1 e I8 |
+| C2 | +10 a +15, armas do caos, asas | No banco | Decidido (doc 21): segue I1 | Segue I1 e I8 |
 | C3 | Ingressos de Devil Square e Blood Castle | No banco | Redesenhar (fim de jogo) | Depende da entrada dos eventos |
 | C4 | Illusion Temple (ingresso e Secromicon) | No banco | **Removido** | O evento não existe no server |
 | C5 | Life Stone, Bless/Soul potion, frutas | No banco | **Removido** | Segue I12, I13 |
 | C6 | Seeds, refino, restauração, 380 | Vários NPCs | **Removido** | Segue I5–I7 |
-| C7 | Dark Horse, Raven, Dinorant, Fenrir | No banco | Redesenhar (itens) | O motor de companheiros é novo; a forma de obter, não |
+| C7 | Dark Horse, Raven, Dinorant, Fenrir | No banco | Decidido (doc 21): Missions e conquistas; receitas saem | O motor de companheiros é novo; a forma de obter, não |
 | C8 | Cherry Blossom, Chaos Card | Uma receita; Chaos Card só o NPC | **Removido** | Conteúdo morto |
 
 ## 3. Personagem e progressão
