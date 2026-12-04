@@ -17,26 +17,26 @@ para este documento. A coluna **Destino** é recomendação.
 | I2 | Luck, skill da arma, opção | Funciona | Redesenhar (itens) | Decidir se as "opções" viram uma camada só |
 | I3 | Excellent | Ativo no drop e nos bônus | Redesenhar (itens) | Conceito forte; bônus em % pesam no PvP |
 | I4 | Ancient (sets) | Ativo | Redesenhar (itens) | A ideia de conjunto serve |
-| I5 | Sockets e seeds | 51 itens com socket, 4 receitas; nosso cliente manda sempre slot 0 | **Remover** | Sistema fracassado |
-| I6 | Opção 380 (guardian) | Motor e receita | **Remover** | Sistema fracassado |
-| I7 | Harmony e refino | Joia e 3 receitas | **Remover** | Mais uma camada de opção; a sessão de itens cria a nossa |
+| I5 | Sockets e seeds | 51 itens com socket, 4 receitas; nosso cliente manda sempre slot 0 | **Removido** | Sistema fracassado |
+| I6 | Opção 380 (guardian) | Motor e receita | **Removido** | Sistema fracassado |
+| I7 | Harmony e refino | Joia e 3 receitas | **Removido** | Mais uma camada de opção; a sessão de itens cria a nossa |
 | I8 | Asas (3 níveis) | Funciona | Redesenhar (itens, monetização) | Identidade do MU; separar poder de visual |
 | I9 | Durabilidade e reparo | Desgaste desligado (0 nos três campos de durabilidade do `GameConfiguration`); sem reparo no cliente | Redesenhar (economia) | Possível sink de zen |
-| I10 | Flechas (munição) | Consome | **Remover** | Burocracia que não combina com MOBA; mexe no equipamento da Elf |
+| I10 | Flechas (munição) | Consome | **Removido** | Burocracia que não combina com MOBA; mexe no equipamento da Elf |
 | I11 | Poções (vida, mana, shield, complexas) | Funciona | Redesenhar (economia, PvP) | Uso em PvP e cooldown |
-| I12 | Frutas | Lógica existe, cliente não mostra resultado | **Remover** | Poder permanente por consumível |
-| I13 | Poções de cerco e álcool | Lógica existe | **Remover** | Sem conteúdo |
+| I12 | Frutas | Lógica existe, cliente não mostra resultado | **Removido** | Poder permanente por consumível |
+| I13 | Poções de cerco e álcool | Lógica existe | **Removido** | Sem conteúdo |
 | I14 | Caixas (Box of Luck/Kundun) | Dropam itens | Redesenhar (itens) | De onde vêm os itens |
 | I15 | Juntar/separar joias (Lahap) | Sem cliente | Redesenhar (economia) | Depende de a joia ser moeda |
 | I16 | Orbes/scrolls de skill | Funciona | Redesenhar (itens) | Aprender por item × por nível |
 | I17 | Anéis de transformação | Atributo e visual | Redesenhar (monetização) | Candidato ao sistema de skins |
 | I18 | Requisito de atributo por item | Funciona | Redesenhar (itens) | Amarra a build |
-| I19 | Itens de estação (Cherry Blossom, lucky item/coin) | Receita do Cherry Blossom; o resto só no cliente legado | **Remover** | Conteúdo morto |
+| I19 | Itens de estação (Cherry Blossom, lucky item/coin) | Receita do Cherry Blossom; o resto só no cliente legado | **Removido** | Conteúdo morto |
 | I20 | Baú: guardar e tirar | Funciona | Manter | — |
-| I21 | Baú: senha | Sem cliente | **Remover** | Segurança é da conta |
+| I21 | Baú: senha | Sem cliente | **Removido** | Segurança é da conta |
 | I22 | Baú: zen | Sem cliente | Redesenhar (economia) | — |
 | I23 | Expansão de inventário e baú | Motor existe | Redesenhar (monetização) | Conveniência sem P2W |
-| I24 | Cash shop | Só enum e opcode | **Remover** | P2W; a loja de skins será nova |
+| I24 | Cash shop | Só enum e opcode | **Removido** | P2W; a loja de skins será nova |
 
 ## 2. Chaos Machine e NPCs de receita
 
@@ -45,11 +45,11 @@ para este documento. A coluna **Destino** é recomendação.
 | C1 | Motor de receitas | Funciona, dados no banco | Manter | Genérico |
 | C2 | +10 a +15, armas do caos, asas | No banco | Redesenhar (itens) | Segue I1 e I8 |
 | C3 | Ingressos de Devil Square e Blood Castle | No banco | Redesenhar (fim de jogo) | Depende da entrada dos eventos |
-| C4 | Illusion Temple (ingresso e Secromicon) | No banco | **Remover** | O evento não existe no server |
-| C5 | Life Stone, Bless/Soul potion, frutas | No banco | **Remover** | Segue I12, I13 |
-| C6 | Seeds, refino, restauração, 380 | Vários NPCs | **Remover** | Segue I5–I7 |
+| C4 | Illusion Temple (ingresso e Secromicon) | No banco | **Removido** | O evento não existe no server |
+| C5 | Life Stone, Bless/Soul potion, frutas | No banco | **Removido** | Segue I12, I13 |
+| C6 | Seeds, refino, restauração, 380 | Vários NPCs | **Removido** | Segue I5–I7 |
 | C7 | Dark Horse, Raven, Dinorant, Fenrir | No banco | Redesenhar (itens) | O motor de companheiros é novo; a forma de obter, não |
-| C8 | Cherry Blossom, Chaos Card | Uma receita; Chaos Card só o NPC | **Remover** | Conteúdo morto |
+| C8 | Cherry Blossom, Chaos Card | Uma receita; Chaos Card só o NPC | **Removido** | Conteúdo morto |
 
 ## 3. Personagem e progressão
 
@@ -58,16 +58,16 @@ para este documento. A coluna **Destino** é recomendação.
 | P1 | Classes e evoluções | 18 registros (7 classes) | Manter | Identidade; a evolução vira Mission |
 | P2 | Desbloqueio de classe por nível | Ativo (SU 1, RF 150, MG 220, DL 250) | Redesenhar (loop) | Trava a classe favorita |
 | P3 | Nível 400 e pontos de atributo | Funciona | Redesenhar (itens, PvP) | Base da build |
-| P4 | Master skill: views e comando antigos | Substituídos pela `TalentWindow` | **Remover** | O motor (`AddMasterPointAction`) fica: Talentos e bots usam |
-| P5 | Reset de personagem | Desligado | **Remover** | Contra a progressão planejada; os bots dependem (adaptar) |
+| P4 | Master skill: views e comando antigos | Substituídos pela `TalentWindow` | **Removido** | O motor (`AddMasterPointAction`) fica: Talentos e bots usam |
+| P5 | Reset de personagem | Desligado | **Removido** | Contra a progressão planejada; os bots dependem (adaptar) |
 | P6 | Reset de atributos | Desligado | Redesenhar (itens) | Junto com o reset de talentos |
 | P7 | Combo do DK | Ainda ligado às actions que o cast novo usa; conferir no jogo | Redesenhar (balanceamento) | Pode virar passiva |
 | P8 | Shield (SD) | Ativo | Redesenhar (PvP) | Segunda barra de vida só no PvP |
 | P9 | Quests de classe (grupo 0, 16 quests) | Fluxo antigo | Redesenhar → Missions | Já decidido; furos no doc 18 |
-| P10 | 483 quests de matar/coletar (grupos 15, 18, 19) | No banco, sem janela | **Remover** | Missions substitui |
+| P10 | 483 quests de matar/coletar (grupos 15, 18, 19) | No banco, sem janela | **Removido** | Missions substitui |
 | P11 | Buff da Elf Soldier | Sem cliente | Redesenhar (loop) | Ajuda a novatos |
 | P12 | Perda de exp e zen na morte | Ativa | Redesenhar (PvP, economia) | Contra o ritmo MOBA |
-| P13 | Configuração de teclas no server | Sem cliente; loadout substitui | **Remover** | Preferência de tecla é local |
+| P13 | Configuração de teclas no server | Sem cliente; loadout substitui | **Removido** | Preferência de tecla é local |
 | P14 | Emotes | Sem cliente | Manter (migrar) | Pequeno; abre skins de emote |
 | P15 | Happy hour | Ativo | Redesenhar (loop) | Formato pronto de evento temporário |
 | P16 | Skills do RF, Chain Lightning, teleportar aliado, cancelar efeito | Sem Protobuf | Redesenhar (balanceamento) | Passada de skills por classe |
@@ -77,15 +77,15 @@ para este documento. A coluna **Destino** é recomendação.
 
 | # | Sistema | Hoje | Destino | Por quê |
 |---|---|---|---|---|
-| G1 | PK (estado herói/assassino) | O método que muda o estado **não é chamado**; ainda é lido em vários lugares | **Remover** | `PvpRules` substituiu |
-| G2 | Autodefesa | Plugin ativo; só alimenta o PK e os bots | **Remover** | Segue G1 |
-| G3 | Guardas atacarem PK | Lê o estado | **Remover** | Segue G1 |
+| G1 | PK (estado herói/assassino) | O método que muda o estado **não é chamado**; ainda é lido em vários lugares | **Removido** | `PvpRules` substituiu |
+| G2 | Autodefesa | Plugin ativo; só alimenta o PK e os bots | **Removido** | Segue G1 |
+| G3 | Guardas atacarem PK | Lê o estado | **Removido** | Segue G1 |
 | G4 | Guild básica | Migrada | Manter | — |
 | G5 | Aliança e rivalidade | Sem cliente | Redesenhar (fim de jogo) | Depende do conteúdo de guild |
 | G6 | Guild war | Sem cliente | Redesenhar (fim de jogo) | Pode usar o motor do Desafio |
-| G7 | Battle Soccer | Sem cliente | **Remover** | Nicho, com código e tabela próprios |
+| G7 | Battle Soccer | Sem cliente | **Removido** | Nicho, com código e tabela próprios |
 | G8 | Castle siege | Sem lógica de evento | Redesenhar (fim de jogo) | Nasce do zero |
-| G9 | Gens | Só NPCs, enum e chat | **Remover** | Uma facção nossa seria nova |
+| G9 | Gens | Só NPCs, enum e chat | **Removido** | Uma facção nossa seria nova |
 | G10 | Configuração do duel | Usada pelo Desafio | Manter | Renomear na revisão |
 
 ## 5. Eventos, bosses e mundo
@@ -94,15 +94,15 @@ para este documento. A coluna **Destino** é recomendação.
 |---|---|---|---|---|
 | E1 | Devil Square, Blood Castle, Chaos Castle | Funcionam, congelados | Redesenhar (fim de jogo) | Doc 15 |
 | E2 | Motor de minigame | Funciona | Manter | Base dos eventos novos e do Desafio |
-| E3 | Illusion Temple, Doppelganger, Imperial, Crywolf, Kanturu e Raklion (eventos) | Mapas e restos, sem evento | **Remover** os restos | As ideias e os mapas entram na sessão de fim de jogo |
+| E3 | Illusion Temple, Doppelganger, Imperial, Crywolf, Kanturu e Raklion (eventos) | Mapas e restos, sem evento | **Removido** os restos | As ideias e os mapas entram na sessão de fim de jogo |
 | E4 | Invasões (dourada, dragão, mago) | Ativas; cliente não recebe o aviso | Redesenhar (fim de jogo) | Evento de mundo serve ao loop |
 | E5 | Bosses de mapa (Kundun, Erohim, Hell Maine, Selupan) | Spawn no mapa | Redesenhar (fim de jogo) | Boss precisa de mecânica |
 | E6 | Kalima (Lost Map, Symbol of Kundun) | Lógica existe | Redesenhar (fim de jogo) | "Chave de dungeon" é aproveitável |
 | E7 | Balgass (3ª classe) | Comandos antigos, sem cliente | Redesenhar | Segue P9 |
 | E8 | Mercadores andantes | Ativo | Redesenhar (economia) | Serve se tiver estoque especial |
-| E9 | Clima | Ativo, sem cliente | **Remover** do server | Visual: fica no cliente |
+| E9 | Clima | Ativo, sem cliente | **Removido** do server | Visual: fica no cliente |
 | E10 | Mapas | 12 terrenos no cliente; o banco tem dezenas de mapas | Redesenhar (loop) | Escolher quais o jogo terá |
-| E11 | NPCs sazonais (Golden Archer, Santa) | Sem função migrada | **Remover** | Conteúdo morto |
+| E11 | NPCs sazonais (Golden Archer, Santa) | Sem função migrada | **Removido** | Conteúdo morto |
 | E12 | Warps | Migrado | Manter | — |
 
 ## 6. Social e comandos
@@ -110,11 +110,11 @@ para este documento. A coluna **Destino** é recomendação.
 | # | Sistema | Hoje | Destino | Por quê |
 |---|---|---|---|---|
 | S1 | Chat, party, trade, amigos, cartas | Migrados | Manter | — |
-| S2 | Sala de chat (Chat Server) | O projeto já saiu; ficaram restos no FriendServer, configuração e Dapr | **Remover** | O sussurro substitui |
+| S2 | Sala de chat (Chat Server) | O projeto já saiu; ficaram restos no FriendServer, configuração e Dapr | **Removido** | O sussurro substitui |
 | S3 | Aparecer offline | Sem cliente | Manter (migrar depois) | Pequeno |
 | S4 | `/post` (anúncio pago) | Existe | Redesenhar (economia) | Possível sink |
 | S5 | Comandos de GM | Existem | Manter | Revisar na frente 3 |
-| S6 | Comandos de jogador `/add*` | Os por atributo estão desligados | **Remover** | A ficha já distribui |
+| S6 | Comandos de jogador `/add*` | Os por atributo estão desligados | **Removido** | A ficha já distribui |
 
 ## 7. Infraestrutura
 
@@ -132,7 +132,8 @@ para este documento. A coluna **Destino** é recomendação.
 
 - **Bloco A — limpeza sem efeito no jogo (aprovado, feito):** I24, P4, P10, P13, S2, S6.
 - **Bloco B — tira algo do jogo (aprovado; feito em fatias: PvP/guild, mundo, itens 1 (sockets, 380, Harmony), itens 2 (flechas, frutas, poções, Illusion Temple, Cherry Blossom, senha do baú) e reset):** I5, I6, I7, I10, I12, I13, I19, I21, C4, C5, C6, C8, P5, G1, G2, G3, G7, G9, E3, E9, E11.
-- **Bloco C — limpeza maior de código (depois):** T1.
+- **Bloco C — limpeza maior de código (feito):** T1 (heranças fundidas na S6), T2 (stack binário e Connect Server).
+- **Restos que ficam de propósito:** o revide dos bots (`BotSelfDefensePlugIn`, G2); os mapas dos eventos (E3) e a Santa Village (E11), que vão para a sessão de fim de jogo; valores de enum gravados como número no banco (`NpcWindow`: Illusion Temple, Doppelganger, Lucky Coin/Item; `MiniGameType`: Illusion Temple, Doppelganger; `QuestRewardType.GensAttribution`), que saem no próximo reset do banco porque tirá-los desloca os números seguintes.
 - **Bloco D — vai para as sessões:** todos os "Redesenhar".
 
 Remover item, opção ou skill do banco exige conferir antes o que já existe nos personagens (inventário,

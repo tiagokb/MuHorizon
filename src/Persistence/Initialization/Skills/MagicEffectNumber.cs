@@ -272,21 +272,6 @@ internal enum MagicEffectNumber : short
     Innovation = 0x4D,
 
     /// <summary>
-    /// The cherry blossom wine effect (+ 700 Mana).
-    /// </summary>
-    CherryBlossomWine = 0x4E,
-
-    /// <summary>
-    /// The cherry blossom rice cake effect (+ 700 Health).
-    /// </summary>
-    CherryBlossomRiceCake = 0x4F,
-
-    /// <summary>
-    /// The cherry blossom flower petal effect (+ 40 dmg).
-    /// </summary>
-    CherryBlossomFlowerPetal = 0x50,
-
-    /// <summary>
     /// The berserker buff effect.
     /// </summary>
     Berserker = 0x51,
@@ -351,11 +336,6 @@ internal enum MagicEffectNumber : short
     /// Internal.
     /// </remarks>
     ShieldSkill = 200,
-
-    /// <summary>
-    /// The alcohol effect number.
-    /// </summary>
-    Alcohol = 201,
 
     #endregion
 
