@@ -29,13 +29,13 @@ para este documento. A coluna **Destino** é recomendação.
 | I14 | Caixas (Box of Luck/Kundun) | Dropam itens | Decidido (doc 21): recompensa de conteúdo, tabela visível | De onde vêm os itens |
 | I15 | Juntar/separar joias (Lahap) | Sem cliente | Decidido (doc 23): continua | Depende de a joia ser moeda |
 | I16 | Orbes/scrolls de skill | Funciona | Decidido (doc 21): sai; skills por nível e Missions | Aprender por item × por nível |
-| I17 | Anéis de transformação | Atributo e visual | Redesenhar (monetização) | Candidato ao sistema de skins |
+| I17 | Anéis de transformação | Atributo e visual | **Remover** (doc 24) | Candidato ao sistema de skins |
 | I18 | Requisito de atributo por item | Funciona | Decidido (doc 21): sai; fica nível e classe | Amarra a build |
 | I19 | Itens de estação (Cherry Blossom, lucky item/coin) | Receita do Cherry Blossom; o resto só no cliente legado | **Removido** | Conteúdo morto |
 | I20 | Baú: guardar e tirar | Funciona | Manter | — |
 | I21 | Baú: senha | Sem cliente | **Removido** | Segurança é da conta |
 | I22 | Baú: zen | Sem cliente | Decidido (doc 23): zen da conta | — |
-| I23 | Expansão de inventário e baú | Motor existe | Redesenhar (monetização) | Conveniência sem P2W |
+| I23 | Expansão de inventário e baú | Motor existe | Decidido (doc 24): básica por zen, além disso conveniência de conta | Conveniência sem P2W |
 | I24 | Cash shop | Só enum e opcode | **Removido** | P2W; a loja de skins será nova |
 
 ## 2. Chaos Machine e NPCs de receita

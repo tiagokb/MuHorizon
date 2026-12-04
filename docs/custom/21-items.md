@@ -53,7 +53,7 @@ balanceamento e ficam no banco (P3).
 
 - O básico vem de **Missions** (ex.: cavalo e corvo do DL na cadeia da classe); os melhores, de **conquistas** do fim
   de jogo (boss, ranking, temporada). As receitas da Chaos Machine saem (C7).
-- Visual diferente pode virar skin. Os anéis de transformação (I17) também são candidatos a skin.
+- Visual diferente pode virar skin. Os anéis de transformação (I17) saem (doc 24).
 
 ## O que isto decide no inventário (`19-legacy-inventory.md`)
 
