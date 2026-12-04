@@ -13,12 +13,12 @@ limpa, revisa e fecha o design — para ter um norte e não refazer coisa.
    - [x] MU Helper / offline leveling (o motor `OfflinePlayer` fica: base dos dummies e Bots; renomear na revisão)
    - [x] Comandos de pet por skill (substituídos pelos modos de companheiro)
    - [x] Fluxo de quest legado (substituído pelas Missions) — **as quests de classe ainda não foram migradas**: o que elas usam fica até migrar
-   - [ ] Código binário legado: só o WebSocket cria jogadores (`ProtobufRemotePlayer`), o protocolo antigo não roda mais. Sai por área o que já está migrado; o resto fica como referência (lista na frente 1):
+   - [x] Código binário legado: só o WebSocket cria jogadores (`ProtobufRemotePlayer`), o protocolo antigo não roda mais. Sai por área o que já está migrado; o resto fica como referência (lista na frente 1):
      - [x] Mundo e skills
      - [x] Itens, baú e NPC
      - [x] Guild, party, amigos, chat e trade
      - [x] Login, personagem e eventos
-   - [ ] Por último (com destino das views abaixo decidido): `RemotePlayer`, pacotes, criptografia, Connect Server
+   - [x] Por último: `RemotePlayer`, pacotes, Connect Server (`a268c53b4`). Resta o núcleo de `Network` (Connection, pipes, criptografia), só usado pelos testes de rede
 2. **Inventário do legado** (frente 1) — junto com a limpeza.
 3. **Sessões de design** (frente 2) — uma ou duas por dia, no ritmo do usuário; decidem o destino do legado sem destino.
 4. **Revisão de código + base de performance** (frentes 3 e 4) — dá para alternar com o design.
