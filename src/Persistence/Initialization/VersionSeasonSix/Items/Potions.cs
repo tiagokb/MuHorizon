@@ -44,39 +44,14 @@ public class Potions : InitializerBase
         this.GameConfiguration.Items.Add(this.CreateSmallComplexPotion());
         this.GameConfiguration.Items.Add(this.CreateMediumComplexPotion());
         this.GameConfiguration.Items.Add(this.CreateLargeComplexPotion());
-        this.GameConfiguration.Items.Add(this.CreateAlcohol());
         this.GameConfiguration.Items.Add(this.CreateAntidotePotion());
         this.GameConfiguration.Items.Add(this.CreateTownPortalScroll());
-        this.GameConfiguration.Items.Add(this.CreateFruits());
-        this.GameConfiguration.Items.Add(this.CreateSiegePotion());
 
         this.GameConfiguration.Items.Add(this.CreateJackOLanternBlessings());
         this.GameConfiguration.Items.Add(this.CreateJackOLanternWrath());
         this.GameConfiguration.Items.Add(this.CreateJackOLanternCry());
         this.GameConfiguration.Items.Add(this.CreateJackOLanternFood());
         this.GameConfiguration.Items.Add(this.CreateJackOLanternDrink());
-
-        this.GameConfiguration.Items.Add(this.CreateCherryBlossomWine());
-        this.GameConfiguration.Items.Add(this.CreateCherryBlossomRiceCake());
-        this.GameConfiguration.Items.Add(this.CreateCherryBlossomFlowerPetal());
-    }
-
-    private ItemDefinition CreateAlcohol()
-    {
-        var alcohol = this.Context.CreateNew<ItemDefinition>();
-        alcohol.Name = "Ale";
-        alcohol.Number = 9;
-        alcohol.Group = 14;
-        alcohol.DropsFromMonsters = true;
-        alcohol.DropLevel = 15;
-        alcohol.Durability = 1;
-        alcohol.Value = 30;
-        alcohol.Width = 1;
-        alcohol.Height = 2;
-        alcohol.SetGuid(alcohol.Group, alcohol.Number);
-        alcohol.ConsumeEffect = this.GameConfiguration.MagicEffects.First(effect => effect.Number == (short)MagicEffectNumber.Alcohol);
-        this.AddItemToJewelItemDrop(alcohol);
-        return alcohol;
     }
 
     /// <summary>
@@ -380,39 +355,6 @@ public class Potions : InitializerBase
         return definition;
     }
 
-    private ItemDefinition CreateSiegePotion()
-    {
-        var definition = this.Context.CreateNew<ItemDefinition>();
-        definition.Name = "Potion of Bless;Potion of Soul";
-        definition.Number = 7;
-        definition.Group = 14;
-        definition.Durability = 10;
-        definition.MaximumItemLevel = 1;
-        definition.Value = 30;
-        definition.Width = 1;
-        definition.Height = 1;
-        definition.SetGuid(definition.Group, definition.Number);
-        return definition;
-    }
-
-    /// <summary>
-    /// Creates the fruit definition.
-    /// </summary>
-    /// <returns>The created fruit definition.</returns>
-    private ItemDefinition CreateFruits()
-    {
-        var fruits = this.Context.CreateNew<ItemDefinition>();
-        fruits.Name = "Fruits";
-        fruits.Number = 15;
-        fruits.Group = 13;
-        fruits.MaximumItemLevel = 4;
-        fruits.Durability = 1;
-        fruits.Width = 1;
-        fruits.Height = 1;
-        fruits.SetGuid(fruits.Group, fruits.Number);
-        return fruits;
-    }
-
     private ItemDefinition CreateJackOLanternBlessings()
     {
         var item = this.Context.CreateNew<ItemDefinition>();
@@ -480,48 +422,6 @@ public class Potions : InitializerBase
         item.Height = 1;
         item.SetGuid(item.Group, item.Number);
         this.CreateConsumeEffect(item, 16, MagicEffectNumber.JackOlanternDrink, TimeSpan.FromMinutes(30), (Stats.MaximumMana, 500));
-        return item;
-    }
-
-    private ItemDefinition CreateCherryBlossomWine()
-    {
-        var item = this.Context.CreateNew<ItemDefinition>();
-        item.Name = "Cherry Blossom Wine";
-        item.Number = 85;
-        item.Group = 14;
-        item.Durability = 10;
-        item.Width = 1;
-        item.Height = 2;
-        item.SetGuid(item.Group, item.Number);
-        this.CreateConsumeEffect(item, 16, MagicEffectNumber.CherryBlossomWine, TimeSpan.FromMinutes(30), (Stats.MaximumMana, 700));
-        return item;
-    }
-
-    private ItemDefinition CreateCherryBlossomRiceCake()
-    {
-        var item = this.Context.CreateNew<ItemDefinition>();
-        item.Name = "Cherry Blossom Rice Cake";
-        item.Number = 86;
-        item.Group = 14;
-        item.Durability = 10;
-        item.Width = 1;
-        item.Height = 1;
-        item.SetGuid(item.Group, item.Number);
-        this.CreateConsumeEffect(item, 16, MagicEffectNumber.CherryBlossomRiceCake, TimeSpan.FromMinutes(30), (Stats.MaximumHealth, 700));
-        return item;
-    }
-
-    private ItemDefinition CreateCherryBlossomFlowerPetal()
-    {
-        var item = this.Context.CreateNew<ItemDefinition>();
-        item.Name = "Cherry Blossom Flower Petal";
-        item.Number = 87;
-        item.Group = 14;
-        item.Durability = 10;
-        item.Width = 1;
-        item.Height = 1;
-        item.SetGuid(item.Group, item.Number);
-        this.CreateConsumeEffect(item, 16, MagicEffectNumber.CherryBlossomFlowerPetal, TimeSpan.FromMinutes(30), (Stats.BaseDamageBonus, 40));
         return item;
     }
 

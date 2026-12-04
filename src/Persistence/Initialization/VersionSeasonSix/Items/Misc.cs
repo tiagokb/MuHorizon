@@ -25,8 +25,6 @@ public class Misc : InitializerBase
     /// <inheritdoc />
     public override void Initialize()
     {
-        this.CreateLifeStone();
-        this.CreateGoldenCherryBlossomBranch();
         this.CreateLostMap();
         this.CreateSymbolOfKundun();
     }
@@ -84,32 +82,5 @@ public class Misc : InitializerBase
             this.GameConfiguration.DropItemGroups.Add(dropItemGroup);
             BaseMapInitializer.RegisterDefaultDropItemGroup(dropItemGroup);
         }
-    }
-
-    private void CreateLifeStone()
-    {
-        var itemDefinition = this.Context.CreateNew<ItemDefinition>();
-        itemDefinition.Name = "Life Stone";
-        itemDefinition.Number = 11;
-        itemDefinition.Group = 13;
-        itemDefinition.DropLevel = 75;
-        itemDefinition.Durability = 1;
-        itemDefinition.Width = 1;
-        itemDefinition.Height = 1;
-        itemDefinition.SetGuid(itemDefinition.Group, itemDefinition.Number);
-        this.GameConfiguration.Items.Add(itemDefinition);
-    }
-
-    private void CreateGoldenCherryBlossomBranch()
-    {
-        var itemDefinition = this.Context.CreateNew<ItemDefinition>();
-        itemDefinition.Name = "Golden Cherry Blossom Branch";
-        itemDefinition.Number = 90;
-        itemDefinition.Group = 14;
-        itemDefinition.Durability = 255;
-        itemDefinition.Width = 1;
-        itemDefinition.Height = 2;
-        itemDefinition.SetGuid(itemDefinition.Group, itemDefinition.Number);
-        this.GameConfiguration.Items.Add(itemDefinition);
     }
 }

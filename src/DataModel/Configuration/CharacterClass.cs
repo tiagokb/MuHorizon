@@ -67,11 +67,6 @@ public partial class CharacterClass
     public int LevelWarpRequirementReductionPercent { get; set; }
 
     /// <summary>
-    /// Gets or sets the fruit calculation strategy.
-    /// </summary>
-    public FruitCalculationStrategy FruitCalculation { get; set; }
-
-    /// <summary>
     /// Gets or sets the stat attributes.
     /// </summary>
     [MemberOfAggregate]

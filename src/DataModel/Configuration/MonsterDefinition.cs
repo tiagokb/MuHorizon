@@ -76,15 +76,7 @@ public enum NpcWindow
     /// </summary>
     IllusionTemple,
 
-    /// <summary>
-    /// The chaos card combination window.
-    /// </summary>
-    ChaosCardCombination,
 
-    /// <summary>
-    /// The cherry blossom branches assembly window.
-    /// </summary>
-    CherryBlossomBranchesAssembly,
 
     /// <summary>
     /// The stat reinitializer window.

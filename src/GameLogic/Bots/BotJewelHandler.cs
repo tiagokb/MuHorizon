@@ -116,8 +116,7 @@ internal static class BotJewelHandler
 
         var backpack = inventory.Items.Where(i => i.ItemSlot > InventoryConstants.LastEquippableItemSlotIndex).ToList();
         var equipped = inventory.Items
-            .Where(i => i.ItemSlot <= InventoryConstants.LastEquippableItemSlotIndex
-                        && i.Definition?.IsAmmunition == false)
+            .Where(i => i.ItemSlot <= InventoryConstants.LastEquippableItemSlotIndex)
             .ToList();
 
         var blessStock = backpack.Where(i => IsJewel(i, ItemConstants.JewelOfBless)).ToList();
@@ -192,7 +191,7 @@ internal static class BotJewelHandler
         var levelBefore = target.Level;
         try
         {
-            await ConsumeAction.HandleConsumeRequestAsync(player, jewelSlot, freeSlot, FruitUsage.Undefined).ConfigureAwait(false);
+            await ConsumeAction.HandleConsumeRequestAsync(player, jewelSlot, freeSlot).ConfigureAwait(false);
         }
         finally
         {

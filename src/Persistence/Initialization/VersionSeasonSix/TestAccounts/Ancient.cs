@@ -89,8 +89,7 @@ internal class Ancient : AccountInitializerBase
         character.LevelUpPoints -= 1400; // for the added strength, agility and energy
         character.LevelUpPoints += 110; // after level 220, one point more
 
-        character.Inventory!.Items.Add(this.CreateArrows(0));
-        character.Inventory.Items.Add(this.CreateFullAncient(InventoryConstants.RightHandSlot, ItemGroups.Bows, 5, 13, "Gywen")); // Gywen Silver Bow+13+16+S+L
+        character.Inventory!.Items.Add(this.CreateFullAncient(InventoryConstants.RightHandSlot, ItemGroups.Bows, 5, 13, "Gywen")); // Gywen Silver Bow+13+16+S+L
         character.Inventory.Items.Add(this.CreateFullAncient(InventoryConstants.ArmorSlot, ItemGroups.Armor, 14, 13, "Aruan")); // Gywen Armor+13+16+L
         character.Inventory.Items.Add(this.CreateFullAncient(InventoryConstants.HelmSlot, ItemGroups.Helm, 14, 13, "Aruan")); // Aruan Helm+13+16+L
         character.Inventory.Items.Add(this.CreateFullAncient(InventoryConstants.PantsSlot, ItemGroups.Pants, 14, 13, "Aruan")); // Aruan Pants+13+16+L

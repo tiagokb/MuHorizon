@@ -11,6 +11,7 @@ using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.Persistence.Initialization.CharacterClasses;
 using MUnique.OpenMU.Persistence.Initialization.Items;
+using MUnique.OpenMU.Persistence.Initialization.Skills;
 
 /// <summary>
 /// Initializer for an account with level 400 characters.
@@ -60,7 +61,7 @@ internal class Level400 : AccountInitializerBase
         character.Inventory.Items.Add(this.CreateArmorItem(InventoryConstants.BootsSlot, 33, 11, null, 15, 4, true));
         character.Inventory.Items.Add(this.CreateFullOptionJewellery(InventoryConstants.PendantSlot, 13)); // Exc Pendant of Fire
         character.Inventory.Items.Add(this.CreateWings(InventoryConstants.WingsSlot, 40, 15)); // Cape of Emperor +15
-        character.Inventory.Items.Add(this.CreateHorse(InventoryConstants.PetSlot));
+        character.Inventory.Items.Add(this.CreateHorse(InventoryConstants.MountSlot));
 
         this.AddDarkLordItems(character.Inventory);
         this.AddTestJewelsAndPotions(character.Inventory);
@@ -89,7 +90,7 @@ internal class Level400 : AccountInitializerBase
         character.Inventory.Items.Add(this.CreateArmorItem(InventoryConstants.BootsSlot, 29, 11, null, 15, 4, true));
         character.Inventory.Items.Add(this.CreateFullOptionJewellery(InventoryConstants.PendantSlot, 13)); // Exc Pendant of Fire
         character.Inventory.Items.Add(this.CreateWings(InventoryConstants.WingsSlot, 36, 15)); // Wing of Storm +15
-        character.Inventory.Items.Add(this.CreateFenrir(InventoryConstants.PetSlot, ItemOptionTypes.GoldFenrir));
+        character.Inventory.Items.Add(this.CreateFenrir(InventoryConstants.MountSlot, ItemOptionTypes.GoldFenrir));
 
         this.AddDarkKnightItems(character.Inventory);
         this.AddTestJewelsAndPotions(character.Inventory);
@@ -116,7 +117,7 @@ internal class Level400 : AccountInitializerBase
         character.Inventory.Items.Add(this.CreateArmorItem(InventoryConstants.BootsSlot, 32, 11, null, 15, 4, true));
         character.Inventory.Items.Add(this.CreateFullOptionJewellery(InventoryConstants.PendantSlot, 13)); // Exc Pendant of Fire
         character.Inventory.Items.Add(this.CreateWings(InventoryConstants.WingsSlot, 39, 15)); // Wing of Ruin +15
-        character.Inventory.Items.Add(this.CreateFenrir(InventoryConstants.PetSlot, ItemOptionTypes.GoldFenrir));
+        character.Inventory.Items.Add(this.CreateFenrir(InventoryConstants.MountSlot, ItemOptionTypes.GoldFenrir));
 
         this.AddTestJewelsAndPotions(character.Inventory);
         this.AddPets(character.Inventory);
@@ -136,18 +137,21 @@ internal class Level400 : AccountInitializerBase
         character.MasterLevelUpPoints = 100; // To test master skill tree
 
         character.Inventory!.Items.Add(this.CreateWeapon(InventoryConstants.RightHandSlot, (int)ItemGroups.Bows, 20, 13, 4, true, true, Stats.ExcellentDamageChance));
-        character.Inventory.Items.Add(this.CreateArrows(0));
         character.Inventory.Items.Add(this.CreateArmorItem(InventoryConstants.ArmorSlot, 31, 8, null, 15, 4, true));
         character.Inventory.Items.Add(this.CreateArmorItem(InventoryConstants.HelmSlot, 31, 7, null, 15, 4, true));
         character.Inventory.Items.Add(this.CreateArmorItem(InventoryConstants.PantsSlot, 31, 9, null, 15, 4, true));
         character.Inventory.Items.Add(this.CreateArmorItem(InventoryConstants.GlovesSlot, 31, 10, null, 15, 4, true));
         character.Inventory.Items.Add(this.CreateArmorItem(InventoryConstants.BootsSlot, 31, 11, null, 15, 4, true));
         character.Inventory.Items.Add(this.CreateWings(InventoryConstants.WingsSlot, 38, 15)); // Wing of Illusion +15
-        character.Inventory.Items.Add(this.CreateFenrir(InventoryConstants.PetSlot, ItemOptionTypes.BlueFenrir));
+        character.Inventory.Items.Add(this.CreateFenrir(InventoryConstants.MountSlot, ItemOptionTypes.BlueFenrir));
         character.Inventory.Items.Add(this.CreateOrb(67, 8)); // Healing Orb
         character.Inventory.Items.Add(this.CreateOrb(75, 9)); // Defense Orb
         character.Inventory.Items.Add(this.CreateOrb(68, 10)); // Damage Orb
         this.AddElfItems(character.Inventory);
+
+        var infinityArrow = this.Context.CreateNew<SkillEntry>();
+        infinityArrow.Skill = this.GameConfiguration.Skills.First(s => s.Number == (short)SkillNumber.InfinityArrow);
+        character.LearnedSkills.Add(infinityArrow);
         return character;
     }
 
@@ -172,9 +176,82 @@ internal class Level400 : AccountInitializerBase
         character.Inventory.Items.Add(this.CreateArmorItem(InventoryConstants.GlovesSlot, 30, 10, null, 15, 4, true));
         character.Inventory.Items.Add(this.CreateArmorItem(InventoryConstants.BootsSlot, 30, 11, null, 15, 4, true));
         character.Inventory.Items.Add(this.CreateWings(InventoryConstants.WingsSlot, 37, 15)); // Wing of Eternal +15
-        character.Inventory.Items.Add(this.CreateFenrir(InventoryConstants.PetSlot, ItemOptionTypes.BlackFenrir));
+        character.Inventory.Items.Add(this.CreateFenrir(InventoryConstants.MountSlot, ItemOptionTypes.BlackFenrir));
         this.AddTestJewelsAndPotions(character.Inventory);
 
         return character;
+    }
+
+    /// <summary>
+    /// Fills the vault with one of each item definition, as many as fit, for testing.
+    /// Small items and consumables (jewels, potions, orbs, scrolls) go first.
+    /// </summary>
+    /// <param name="account">The account.</param>
+    protected override void AddVaultItems(Account account)
+    {
+        const int columns = 8;
+        const int rows = 15;
+        var vault = account.Vault ??= this.Context.CreateNew<ItemStorage>();
+        var occupied = new bool[columns, rows];
+        int[] groupOrder = [14, 12, 15, 13];
+        var definitions = this.GameConfiguration.Items
+            .Where(d => d.Width > 0 && d.Height > 0)
+            .OrderBy(d => d.Width * d.Height)
+            .ThenBy(d => Array.IndexOf(groupOrder, (int)d.Group) is var index and >= 0 ? index : groupOrder.Length)
+            .ThenBy(d => d.Group)
+            .ThenBy(d => d.Number);
+        foreach (var definition in definitions)
+        {
+            if (FindFreeSlot(definition.Width, definition.Height) is not { } slot)
+            {
+                continue;
+            }
+
+            var item = this.Context.CreateNew<Item>();
+            item.Definition = definition;
+            item.Durability = definition.Durability;
+            item.ItemSlot = (byte)slot;
+            vault.Items.Add(item);
+        }
+
+        int? FindFreeSlot(int width, int height)
+        {
+            for (var y = 0; y + height <= rows; y++)
+            {
+                for (var x = 0; x + width <= columns; x++)
+                {
+                    if (IsFree(x, y, width, height))
+                    {
+                        for (var dx = 0; dx < width; dx++)
+                        {
+                            for (var dy = 0; dy < height; dy++)
+                            {
+                                occupied[x + dx, y + dy] = true;
+                            }
+                        }
+
+                        return (y * columns) + x;
+                    }
+                }
+            }
+
+            return null;
+        }
+
+        bool IsFree(int x, int y, int width, int height)
+        {
+            for (var dx = 0; dx < width; dx++)
+            {
+                for (var dy = 0; dy < height; dy++)
+                {
+                    if (occupied[x + dx, y + dy])
+                    {
+                        return false;
+                    }
+                }
+            }
+
+            return true;
+        }
     }
 }

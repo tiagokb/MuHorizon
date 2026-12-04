@@ -21,8 +21,7 @@ public class ItemConsumeAction
     /// <param name="player">The player.</param>
     /// <param name="inventorySlot">The inventory slot.</param>
     /// <param name="inventoryTargetSlot">The inventory target slot.</param>
-    /// <param name="fruitUsage">The fruit usage.</param>
-    public async ValueTask HandleConsumeRequestAsync(Player player, byte inventorySlot, byte inventoryTargetSlot, FruitUsage fruitUsage)
+    public async ValueTask HandleConsumeRequestAsync(Player player, byte inventorySlot, byte inventoryTargetSlot)
     {
         var item = player.Inventory?.GetItem(inventorySlot);
         if (item?.Definition is null)
@@ -63,7 +62,7 @@ public class ItemConsumeAction
             }
         }
 
-        if (!await consumeHandler.ConsumeItemAsync(player, item, targetItem, fruitUsage).ConfigureAwait(false))
+        if (!await consumeHandler.ConsumeItemAsync(player, item, targetItem).ConfigureAwait(false))
         {
             await player.InvokeViewPlugInAsync<IRequestedItemConsumptionFailedPlugIn>(p => p.RequestedItemConsumptionFailedAsync()).ConfigureAwait(false);
             return;

@@ -24,7 +24,6 @@ internal interface IItemConsumeHandlerPlugIn : IStrategyPlugIn<ItemIdentifier>
     /// <param name="player">The player which is consuming.</param>
     /// <param name="item">The item which gets consumed.</param>
     /// <param name="targetItem">The item which is the target of the consumption (e.g. upgrade target of a jewel).</param>
-    /// <param name="fruitUsage">In case the item is a fruit, this parameter defines how the fruit should be used.</param>
     /// <returns>The success of the consumption.</returns>
-    ValueTask<bool> ConsumeItemAsync(Player player, Item item, Item? targetItem, FruitUsage fruitUsage);
+    ValueTask<bool> ConsumeItemAsync(Player player, Item item, Item? targetItem);
 }

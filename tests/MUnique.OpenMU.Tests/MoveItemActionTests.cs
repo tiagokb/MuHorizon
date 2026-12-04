@@ -104,27 +104,6 @@ public class MoveItemActionTests
     }
 
     /// <summary>
-    /// Verifies that a failed vault to inventory move keeps the item in the vault.
-    /// </summary>
-    [Test]
-    public async ValueTask FailedVaultToInventoryMoveKeepsItemInVaultAsync()
-    {
-        var player = await CreateTestPlayerAsync().ConfigureAwait(false);
-        var vaultStorage = CreateVaultStorage();
-        player.Vault = vaultStorage;
-        player.IsVaultLocked = true;
-
-        var source = CreateItem(CreateDefinition(), 1);
-        await vaultStorage.AddItemAsync(0, source).ConfigureAwait(false);
-
-        var action = new MoveItemAction();
-        await action.MoveItemAsync(player, 0, Storages.Vault, 20, Storages.Inventory).ConfigureAwait(false);
-
-        Assert.That(vaultStorage.GetItem(0), Is.SameAs(source));
-        Assert.That(player.Inventory!.GetItem(20), Is.Null);
-    }
-
-    /// <summary>
     /// Verifies that a move to a slot outside grid bounds is rejected without mutation.
     /// </summary>
     [Test]

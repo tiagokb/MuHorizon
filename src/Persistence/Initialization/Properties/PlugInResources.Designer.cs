@@ -61,24 +61,6 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Adds arrows to a created fairy elf character..
-        /// </summary>
-        public static string AddArrowsForFairyElf_Description {
-            get {
-                return ResourceManager.GetString("AddArrowsForFairyElf_Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to AddArrowsForFairyElf.
-        /// </summary>
-        public static string AddArrowsForFairyElf_Name {
-            get {
-                return ResourceManager.GetString("AddArrowsForFairyElf_Name", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Adds the Charge skill to a created rage fighter character..
         /// </summary>
         public static string AddChargeForRageFighter_Description {

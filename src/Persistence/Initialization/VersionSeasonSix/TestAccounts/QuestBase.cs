@@ -115,7 +115,6 @@ internal class QuestBase : AccountInitializerBase
         character.LevelUpPoints -= 800; // for the added strength and agility
 
         character.Inventory!.Items.Add(this.CreateWeapon(1, (int)ItemGroups.Bows, 6, 13, 4, true, true));
-        character.Inventory.Items.Add(this.CreateArrows(0));
         character.Inventory.Items.Add(this.CreateArmorItem(InventoryConstants.ArmorSlot, 12, 8, null, 15, 4, true));
         character.Inventory.Items.Add(this.CreateArmorItem(InventoryConstants.HelmSlot, 12, 7, null, 15, 4, true));
         character.Inventory.Items.Add(this.CreateArmorItem(InventoryConstants.PantsSlot, 12, 9, null, 15, 4, true));

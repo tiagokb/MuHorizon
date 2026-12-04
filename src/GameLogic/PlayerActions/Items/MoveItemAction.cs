@@ -194,8 +194,6 @@ public class MoveItemAction
             case Storages.Trade:
             case Storages.ChaosMachine:
             case Storages.PetTrainer:
-            case Storages.ChaosCardMaster:
-            case Storages.CherryBlossomSpirit:
                 if (player.TemporaryStorage is not null)
                 {
                     result = new StorageInfo(player.TemporaryStorage, TemporaryStorageRows, 0, TemporaryStorageSize);
@@ -219,14 +217,6 @@ public class MoveItemAction
     {
         if (toStorage is null || fromStorage is null)
         {
-            return Movement.None;
-        }
-
-        if (fromStorage.Storage == player.Vault
-            && toStorage.Storage == player.Inventory
-            && player.IsVaultLocked)
-        {
-            await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.TheVaultIsLocked)).ConfigureAwait(false);
             return Movement.None;
         }
 
@@ -390,8 +380,6 @@ public class MoveItemAction
             Storages.Trade => state == PlayerState.TradeOpened,
             Storages.ChaosMachine => state == PlayerState.NpcDialogOpened && openedWindow == NpcWindow.ChaosMachine,
             Storages.PetTrainer => state == PlayerState.NpcDialogOpened && openedWindow == NpcWindow.PetTrainer,
-            Storages.ChaosCardMaster => state == PlayerState.NpcDialogOpened && openedWindow == NpcWindow.ChaosCardCombination,
-            Storages.CherryBlossomSpirit => state == PlayerState.NpcDialogOpened && openedWindow == NpcWindow.CherryBlossomBranchesAssembly,
             _ => false,
         };
     }

@@ -116,12 +116,6 @@
   <data name="DataInitialization_Description" xml:space="preserve">
     <value>Provides initial data for Season 6 Episode 3.</value>
   </data>
-  <data name="AddArrowsForFairyElf_Name" xml:space="preserve">
-    <value>AddArrowsForFairyElf</value>
-  </data>
-  <data name="AddArrowsForFairyElf_Description" xml:space="preserve">
-    <value>Adds arrows to a created fairy elf character.</value>
-  </data>
   <data name="AddChargeForRageFighter_Name" xml:space="preserve">
     <value>AddChargeForRageFighter</value>
   </data>

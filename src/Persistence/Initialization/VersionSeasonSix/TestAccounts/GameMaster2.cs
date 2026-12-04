@@ -71,7 +71,7 @@ internal class GameMaster2 : AccountInitializerBase
         character.Inventory.Items.Add(this.CreateFullOptionJewellery(InventoryConstants.Ring2Slot, 9)); // Exc Ring of Poison
         character.Inventory.Items.Add(this.CreateWings(InventoryConstants.WingsSlot, 43, 15)); // Wing of Dimension+15
 
-        character.Inventory.Items.Add(this.CreateFenrir(InventoryConstants.PetSlot, ItemOptionTypes.GoldFenrir));
+        character.Inventory.Items.Add(this.CreateFenrir(InventoryConstants.MountSlot, ItemOptionTypes.GoldFenrir));
 
         this.AddTestJewelsAndPotions(character.Inventory);
 
@@ -102,7 +102,7 @@ internal class GameMaster2 : AccountInitializerBase
         character.Inventory.Items.Add(this.CreateFullOptionJewellery(InventoryConstants.Ring2Slot, 9)); // Ring of Poison
         character.Inventory.Items.Add(this.CreateWings(InventoryConstants.WingsSlot, 50, 15)); // Cape of Overrule +15
 
-        character.Inventory.Items.Add(this.CreateFenrir(InventoryConstants.PetSlot, ItemOptionTypes.GoldFenrir));
+        character.Inventory.Items.Add(this.CreateFenrir(InventoryConstants.MountSlot, ItemOptionTypes.GoldFenrir));
 
         this.AddTestJewelsAndPotions(character.Inventory);
 

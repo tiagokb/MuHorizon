@@ -59,8 +59,6 @@ public class CharInfoChatCommandPlugIn : ChatCommandPlugInBase<CharInfoChatComma
             .AppendLine($"Master Lv Up Points: {character.MasterLevelUpPoints}")
             .AppendLine($"Location: {character.CurrentMap?.Name}({character.PositionX}, {character.PositionY})")
             .AppendLine($"Status: {Enum.GetName(character.CharacterStatus)}")
-            .AppendLine($"Used Fruit Points: {character.UsedFruitPoints}")
-            .AppendLine($"Used Neg Fruit Points: {character.UsedNegFruitPoints}")
             .AppendLine($"Inventory Extensions: {character.InventoryExtensions}");
 
         return stringBuilder.ToString();

@@ -166,12 +166,6 @@ internal static class BotEquipmentHandler
         foreach (var slot in GetTargetSlots(definition))
         {
             var equipped = inventory.GetItem(slot);
-            if (equipped?.Definition?.IsAmmunition == true)
-            {
-                // Never displace the ammunition (an archer's arrows) - the bow would stop working.
-                continue;
-            }
-
             var removed = new List<Item>(2);
             if (equipped is not null)
             {
@@ -239,7 +233,6 @@ internal static class BotEquipmentHandler
     private static bool IsWearableCandidate(Player player, ItemDefinition definition, CharacterClass characterClass)
     {
         if (definition.ItemSlot is not { ItemSlots.Count: > 0 }
-            || definition.IsAmmunition
             || !definition.QualifiedCharacters.Contains(characterClass))
         {
             return false;

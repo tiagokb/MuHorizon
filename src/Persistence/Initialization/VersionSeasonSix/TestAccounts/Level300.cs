@@ -43,7 +43,7 @@ internal class Level300 : AccountInitializerBase
         character.Inventory.Items.Add(this.CreateArmorItem(InventoryConstants.GlovesSlot, 26, 10, Stats.MaximumMana, 13, 4, true)); // Exc Ada Gloves+13+16+L
         character.Inventory.Items.Add(this.CreateArmorItem(InventoryConstants.BootsSlot, 26, 11, Stats.DamageReflection, 13, 4, true)); // Exc Ada Boots+13+16+L
         character.Inventory.Items.Add(this.CreateWings(InventoryConstants.WingsSlot, 30, 13, 13)); // Cape +13
-        character.Inventory.Items.Add(this.CreateHorse(InventoryConstants.PetSlot));
+        character.Inventory.Items.Add(this.CreateHorse(InventoryConstants.MountSlot));
 
         this.AddDarkLordItems(character.Inventory);
         this.AddTestJewelsAndPotions(character.Inventory);
@@ -69,7 +69,7 @@ internal class Level300 : AccountInitializerBase
         character.Inventory.Items.Add(this.CreateArmorItem(InventoryConstants.GlovesSlot, 6, 10, Stats.MaximumMana, 13, 4, true)); // Exc Scale Gloves+13+16+L
         character.Inventory.Items.Add(this.CreateArmorItem(InventoryConstants.BootsSlot, 6, 11, Stats.DamageReflection, 13, 4, true)); // Exc Scale Boots+13+16+L
         character.Inventory.Items.Add(this.CreateWings(InventoryConstants.WingsSlot, 5, 13)); // Dragon Wings +13
-        character.Inventory.Items.Add(this.CreateFenrir(InventoryConstants.PetSlot));
+        character.Inventory.Items.Add(this.CreateFenrir(InventoryConstants.MountSlot));
 
         this.AddDarkKnightItems(character.Inventory);
         this.AddTestJewelsAndPotions(character.Inventory);
@@ -93,7 +93,7 @@ internal class Level300 : AccountInitializerBase
         character.Inventory.Items.Add(this.CreateArmorItem(InventoryConstants.GlovesSlot, 12, 10, null, 15, 4, true));
         character.Inventory.Items.Add(this.CreateArmorItem(InventoryConstants.BootsSlot, 12, 11, null, 15, 4, true));
         character.Inventory.Items.Add(this.CreateWings(InventoryConstants.WingsSlot, 3, 13)); // Wings of Spirits +13
-        character.Inventory.Items.Add(this.CreateFenrir(InventoryConstants.PetSlot, ItemOptionTypes.BlueFenrir));
+        character.Inventory.Items.Add(this.CreateFenrir(InventoryConstants.MountSlot, ItemOptionTypes.BlueFenrir));
 
         character.Inventory.Items.Add(this.CreateOrb(67, 8)); // Healing Orb
         character.Inventory.Items.Add(this.CreateOrb(75, 9)); // Defense Orb
@@ -119,7 +119,7 @@ internal class Level300 : AccountInitializerBase
         character.Inventory.Items.Add(this.CreateArmorItem(InventoryConstants.GlovesSlot, 7, 10, null, 15, 4, true));
         character.Inventory.Items.Add(this.CreateArmorItem(InventoryConstants.BootsSlot, 7, 11, null, 15, 4, true));
         character.Inventory.Items.Add(this.CreateWings(InventoryConstants.WingsSlot, 4, 13)); // Wings of Soul +13
-        character.Inventory.Items.Add(this.CreateFenrir(InventoryConstants.PetSlot, ItemOptionTypes.BlackFenrir));
+        character.Inventory.Items.Add(this.CreateFenrir(InventoryConstants.MountSlot, ItemOptionTypes.BlackFenrir));
         this.AddTestJewelsAndPotions(character.Inventory);
         return character;
     }

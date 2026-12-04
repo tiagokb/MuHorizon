@@ -134,16 +134,6 @@ public class Character
     public CharacterPose Pose { get; set; }
 
     /// <summary>
-    /// Gets or sets the used fruit points.
-    /// </summary>
-    public int UsedFruitPoints { get; set; }
-
-    /// <summary>
-    /// Gets or sets the used negative fruit points.
-    /// </summary>
-    public int UsedNegFruitPoints { get; set; }
-
-    /// <summary>
     /// Gets or sets the number of inventory extensions.
     /// </summary>
     public int InventoryExtensions { get; set; }

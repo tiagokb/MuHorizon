@@ -131,7 +131,7 @@ para este documento. A coluna **Destino** é recomendação.
 ## 8. Decisões
 
 - **Bloco A — limpeza sem efeito no jogo (aprovado, feito):** I24, P4, P10, P13, S2, S6.
-- **Bloco B — tira algo do jogo (aprovado; em fatias: PvP/guild, mundo e itens 1 (sockets, 380, Harmony) feitos; faltam itens 2 (flechas, frutas, poções, Illusion Temple, Cherry Blossom, senha do baú), reset):** I5, I6, I7, I10, I12, I13, I19, I21, C4, C5, C6, C8, P5, G1, G2, G3, G7, G9, E3, E9, E11.
+- **Bloco B — tira algo do jogo (aprovado; em fatias: PvP/guild, mundo, itens 1 (sockets, 380, Harmony) e itens 2 (flechas, frutas, poções, Illusion Temple, Cherry Blossom, senha do baú) feitos; falta reset):** I5, I6, I7, I10, I12, I13, I19, I21, C4, C5, C6, C8, P5, G1, G2, G3, G7, G9, E3, E9, E11.
 - **Bloco C — limpeza maior de código (depois):** T1.
 - **Bloco D — vai para as sessões:** todos os "Redesenhar".
 

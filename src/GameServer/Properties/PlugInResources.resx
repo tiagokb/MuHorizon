@@ -723,12 +723,6 @@
   <data name="CharacterFocusedPlugIn_Description" xml:space="preserve">
     <value>The default implementation of the ICharacterFocusedPlugIn which is forwarding everything to the game client with specific data packets.</value>
   </data>
-  <data name="FruitConsumptionResultPlugIn_Name" xml:space="preserve">
-    <value>CharacterFocusedPlugIn</value>
-  </data>
-  <data name="FruitConsumptionResultPlugIn_Description" xml:space="preserve">
-    <value>The default implementation of the IFruitConsumptionResponsePlugIn which is forwarding everything to the game client with specific data packets.</value>
-  </data>
   <data name="MasterSkillLevelChangedPlugIn_Name" xml:space="preserve">
     <value>Master Skill Level Changed</value>
   </data>
@@ -1593,12 +1587,6 @@
   <data name="CloseVaultPlugIn_Description" xml:space="preserve">
     <value>The default implementation of the ICloseVaultPlugIn which is forwarding everything to the game client with specific data packets.</value>
   </data>
-  <data name="ShowVaultLockChangeResponsePlugIn_Name" xml:space="preserve">
-    <value>Show Vault Lock Change Response</value>
-  </data>
-  <data name="ShowVaultLockChangeResponsePlugIn_Description" xml:space="preserve">
-    <value>The default implementation of the IShowVaultLockChangeResponse which is forwarding everything to the game client with specific data packets.</value>
-  </data>
   <data name="ShowVaultPlugIn_Name" xml:space="preserve">
     <value>Show Vault</value>
   </data>
@@ -2132,30 +2120,6 @@
   </data>
   <data name="QuestStateSetLegacyRequestHandlerPlugIn_Description" xml:space="preserve">
     <value>Packet handler for the quest state set request for the legacy quest system (0xA2 identifier).</value>
-  </data>
-  <data name="RemoveVaultPinPlugIn_Name" xml:space="preserve">
-    <value>Vault Lock - Remove Pin</value>
-  </data>
-  <data name="RemoveVaultPinPlugIn_Description" xml:space="preserve">
-    <value>Packet handler for vault pin remove packets (0x83, 0x02 identifier).</value>
-  </data>
-  <data name="SetVaultPinPlugIn_Name" xml:space="preserve">
-    <value>Vault Lock - Set Pin</value>
-  </data>
-  <data name="SetVaultPinPlugIn_Description" xml:space="preserve">
-    <value>Packet handler for vault pin set packets (0x83, 0x01 identifier).</value>
-  </data>
-  <data name="UnlockVaultPlugIn_Name" xml:space="preserve">
-    <value>Vault Lock - Unlock</value>
-  </data>
-  <data name="UnlockVaultPlugIn_Description" xml:space="preserve">
-    <value>Packet handler for vault unlock packets (0x83, 0x00 identifier).</value>
-  </data>
-  <data name="VaultLockGroupPlugIn_Name" xml:space="preserve">
-    <value>Vault Lock Packet Handler</value>
-  </data>
-  <data name="VaultLockGroupPlugIn_Description" xml:space="preserve">
-    <value>Packet handler for vault lock packets (0x83 identifier).</value>
   </data>
   <data name="AppearanceChangedExtendedPlugIn_Name" xml:space="preserve">
     <value>Appearance Changed Extended</value>

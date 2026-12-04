@@ -15,7 +15,7 @@ using MUnique.OpenMU.Persistence;
 public abstract class ItemModifyConsumeHandlerPlugIn : BaseConsumeHandlerPlugIn
 {
     /// <inheritdoc/>
-    public override async ValueTask<bool> ConsumeItemAsync(Player player, Item item, Item? targetItem, FruitUsage fruitUsage)
+    public override async ValueTask<bool> ConsumeItemAsync(Player player, Item item, Item? targetItem)
     {
         if (player.PlayerState.CurrentState != PlayerState.EnteredWorld)
         {

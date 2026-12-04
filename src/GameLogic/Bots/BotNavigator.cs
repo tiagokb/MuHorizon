@@ -1137,57 +1137,6 @@ internal sealed class BotNavigator : AsyncDisposable
     {
         await this.EnsurePotionStackAsync(HealPotionNumber).ConfigureAwait(false);
         await this.EnsurePotionStackAsync(ManaPotionNumber).ConfigureAwait(false);
-        await this.EnsureAmmunitionAsync().ConfigureAwait(false);
-    }
-
-    /// <summary>
-    /// Keeps an archer's ammunition topped up. With the starter bow the offline attack path does not
-    /// consume arrows, but an upgraded bow can carry an ammunition consumption rate - without this the
-    /// bot would eventually shoot its quiver empty and its bow skills would stop working.
-    /// </summary>
-    private async ValueTask EnsureAmmunitionAsync()
-    {
-        if (this._player.Inventory is not { } inventory)
-        {
-            return;
-        }
-
-        if (inventory.EquippedAmmunitionItem is { } ammo)
-        {
-            if (ammo.Durability < HealPotionRefillBelow && ammo.Definition is { } ammoDefinition)
-            {
-                ammo.Durability = Math.Max((byte)1, ammoDefinition.Durability);
-            }
-
-            return;
-        }
-
-        // Ammo ran out completely (an empty stack gets destroyed): if a bow is equipped, put a fresh
-        // stack of arrows into the other hand.
-        var bow = inventory.EquippedItems.FirstOrDefault(i =>
-            i.Definition is { Group: 4, IsAmmunition: false });
-        if (bow is null)
-        {
-            return;
-        }
-
-        var arrows = this._player.GameContext.Configuration.Items
-            .FirstOrDefault(d => d.Group == 4 && d.Number == 15);
-        if (arrows is null)
-        {
-            return;
-        }
-
-        var item = this._player.PersistenceContext.CreateNew<Item>();
-        item.Definition = arrows;
-        item.Durability = Math.Max((byte)1, arrows.Durability);
-        var targetSlot = bow.ItemSlot == InventoryConstants.RightHandSlot
-            ? InventoryConstants.LeftHandSlot
-            : InventoryConstants.RightHandSlot;
-        if (!await inventory.AddItemAsync(targetSlot, item).ConfigureAwait(false))
-        {
-            await this._player.PersistenceContext.DeleteAsync(item).ConfigureAwait(false);
-        }
     }
 
     private async ValueTask EnsurePotionStackAsync(int potionNumber)

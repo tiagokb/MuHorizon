@@ -277,7 +277,7 @@ internal sealed class ProtobufPacketDispatcher
                     ? (byte)envelope.UseItem.TargetSlot
                     : useSlot;
                 await ItemConsumeAction.HandleConsumeRequestAsync(
-                    _player, useSlot, targetSlot, FruitUsage.Undefined).ConfigureAwait(false);
+                    _player, useSlot, targetSlot).ConfigureAwait(false);
                 break;
 
             case ClientEnvelope.PayloadOneofCase.DropItem:

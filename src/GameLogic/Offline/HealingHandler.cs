@@ -171,7 +171,7 @@ public sealed class HealingHandler
             if (potion is not null)
             {
                 await ConsumeAction.HandleConsumeRequestAsync(
-                    this._player, potion.ItemSlot, potion.ItemSlot, FruitUsage.Undefined).ConfigureAwait(false);
+                    this._player, potion.ItemSlot, potion.ItemSlot).ConfigureAwait(false);
                 return;
             }
         }

@@ -35,10 +35,8 @@ internal class Devias : Version095d.Maps.Devias
         yield return this.CreateMonsterSpawn(31, this.NpcDictionary[406], 181, 35, Direction.SouthEast);
         yield return this.CreateMonsterSpawn(34, this.NpcDictionary[256], 193, 13, Direction.SouthEast);
         yield return this.CreateMonsterSpawn(36, this.NpcDictionary[257], 219, 76, Direction.SouthEast);
-        yield return this.CreateMonsterSpawn(37, this.NpcDictionary[566], 204, 61, Direction.SouthEast);
         yield return this.CreateMonsterSpawn(39, this.NpcDictionary[229], 197, 48, Direction.SouthEast, SpawnTrigger.Wandering); // Marlon
         yield return this.CreateMonsterSpawn(40, this.NpcDictionary[233], 217, 29, Direction.SouthEast);
         yield return this.CreateMonsterSpawn(41, this.NpcDictionary[233], 217, 20, Direction.SouthEast);
-        yield return this.CreateMonsterSpawn(42, this.NpcDictionary[568], 225, 52, Direction.South, SpawnTrigger.Wandering); // Wandering Merchant Zyro
     }
 }

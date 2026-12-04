@@ -37,14 +37,6 @@ public class InfiniteArrowEffectInitializer : InitializerBase
         magicEffect.Duration = this.Context.CreateNew<PowerUpDefinitionValue>();
         magicEffect.Duration.ConstantValue.Value = 600;
 
-        // Multiply usage rate with 0, so no arrows are consumed anymore.
-        var reduceAmmonitionUsage = this.Context.CreateNew<PowerUpDefinition>();
-        magicEffect.PowerUpDefinitions.Add(reduceAmmonitionUsage);
-        reduceAmmonitionUsage.TargetAttribute = Stats.AmmunitionConsumptionRate.GetPersistent(this.GameConfiguration);
-        reduceAmmonitionUsage.Boost = this.Context.CreateNew<PowerUpDefinitionValue>();
-        reduceAmmonitionUsage.Boost.ConstantValue.Value = 0f;
-        reduceAmmonitionUsage.Boost.ConstantValue.AggregateType = AggregateType.Multiplicate;
-
         // Placeholder for the Infinity Arrow Strengthener master skill
         var damageIncreaseByMasterSkill = this.Context.CreateNew<PowerUpDefinition>();
         magicEffect.PowerUpDefinitions.Add(damageIncreaseByMasterSkill);

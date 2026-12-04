@@ -473,21 +473,17 @@ internal sealed class BotGenerator
         bool IsPreferredWeapon(ItemDefinition definition)
             => BotProgression.IsPreferredWeaponGroup(characterClass, character.Name, resetMeta, (byte)definition.Group);
 
-        // Ammunition shares the bow group (Bolt/Arrows have DropLevel 0), so without this filter every
-        // archer would get a bolt stack as its "weapon" and end up punching with its fists.
         var weapon = this._gameContext.Configuration.Items
-                .Where(d => IsPreferredWeapon(d) && !d.IsAmmunition && d.QualifiedCharacters.Contains(characterClass))
+                .Where(d => IsPreferredWeapon(d) && d.QualifiedCharacters.Contains(characterClass))
                 .MinBy(d => d.DropLevel)
             ?? this._gameContext.Configuration.Items
-                .Where(d => d.Group <= StaffGroup && !d.IsAmmunition && d.QualifiedCharacters.Contains(characterClass))
+                .Where(d => d.Group <= StaffGroup && d.QualifiedCharacters.Contains(characterClass))
                 .MinBy(d => d.DropLevel);
         if (weapon is not null)
         {
             if (weapon.Group == BowGroup)
             {
-                // Bows need ammunition; the arrows go into the left hand.
                 this.AddEquippedItem(context, inventory, characterClass, InventoryConstants.RightHandSlot, weapon);
-                this.AddAmmunition(context, inventory);
             }
             else
             {
@@ -569,21 +565,6 @@ internal sealed class BotGenerator
         item.Level = StarterItemLevel;
         item.Durability = definition.Durability;
         item.ItemSlot = slot;
-        inventory.Items.Add(item);
-    }
-
-    private void AddAmmunition(IPlayerContext context, ItemStorage inventory)
-    {
-        var arrows = this._gameContext.Configuration.Items.FirstOrDefault(d => d.Group == 4 && d.Number == 15);
-        if (arrows is null)
-        {
-            return;
-        }
-
-        var item = context.CreateNew<Item>();
-        item.Definition = arrows;
-        item.Durability = 255;
-        item.ItemSlot = InventoryConstants.LeftHandSlot;
         inventory.Items.Add(item);
     }
 }

@@ -63,7 +63,6 @@ internal class LowLevel : AccountInitializerBase
         character.Attributes.First(a => a.Definition == Stats.BaseAgility).Value += 30;
 
         character.Inventory!.Items.Add(this.CreateShortBow(1));
-        character.Inventory.Items.Add(this.CreateArrows(0));
         character.Inventory.Items.Add(this.CreateArmorItem(InventoryConstants.ArmorSlot, 10, 8)); // Vine Armor
         character.Inventory.Items.Add(this.CreateArmorItem(InventoryConstants.HelmSlot, 10, 7)); // Vine Helm
         character.Inventory.Items.Add(this.CreateArmorItem(InventoryConstants.PantsSlot, 10, 9)); // Vine Pants

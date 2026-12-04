@@ -26,9 +26,9 @@ public class TownPortalScrollConsumeHandlerPlugIn : BaseConsumeHandlerPlugIn
     public override ItemIdentifier Key => ItemConstants.TownPortalScroll;
 
     /// <inheritdoc />
-    public override async ValueTask<bool> ConsumeItemAsync(Player player, Item item, Item? targetItem, FruitUsage fruitUsage)
+    public override async ValueTask<bool> ConsumeItemAsync(Player player, Item item, Item? targetItem)
     {
-        if (await base.ConsumeItemAsync(player, item, targetItem, fruitUsage).ConfigureAwait(false))
+        if (await base.ConsumeItemAsync(player, item, targetItem).ConfigureAwait(false))
         {
             var targetMapDef = player.CurrentMap!.Definition.SafezoneMap ?? player.SelectedCharacter!.CharacterClass!.HomeMap;
             if (targetMapDef is { }

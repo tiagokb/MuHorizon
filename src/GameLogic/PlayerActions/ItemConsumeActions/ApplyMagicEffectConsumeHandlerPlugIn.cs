@@ -16,14 +16,14 @@ public class ApplyMagicEffectConsumeHandlerPlugIn : BaseConsumeHandlerPlugIn
     public override ItemIdentifier Key => new(0xFF, 0xFF);
 
     /// <inheritdoc />
-    public override async ValueTask<bool> ConsumeItemAsync(Player player, Item item, Item? targetItem, FruitUsage fruitUsage)
+    public override async ValueTask<bool> ConsumeItemAsync(Player player, Item item, Item? targetItem)
     {
         if (item.Definition?.ConsumeEffect is not { } effectDefinition)
         {
             return false;
         }
 
-        return await this.ConsumeItemAsyncCore(player, item, targetItem, fruitUsage, effectDefinition).ConfigureAwait(false);
+        return await this.ConsumeItemAsyncCore(player, item, targetItem, effectDefinition).ConfigureAwait(false);
     }
 
     /// <summary>
@@ -34,12 +34,11 @@ public class ApplyMagicEffectConsumeHandlerPlugIn : BaseConsumeHandlerPlugIn
     /// <param name="player">The player which is consuming.</param>
     /// <param name="item">The item which gets consumed.</param>
     /// <param name="targetItem">The item which is the target of the consumption (e.g. upgrade target of a jewel).</param>
-    /// <param name="fruitUsage">In case the item is a fruit, this parameter defines how the fruit should be used.</param>
     /// <param name="effectDefinition">The effect definition.</param>
     /// <returns>
     /// The success of the consumption.
     /// </returns>
-    protected async ValueTask<bool> ConsumeItemAsyncCore(Player player, Item item, Item? targetItem, FruitUsage fruitUsage, MagicEffectDefinition effectDefinition)
+    protected async ValueTask<bool> ConsumeItemAsyncCore(Player player, Item item, Item? targetItem, MagicEffectDefinition effectDefinition)
     {
         if (!effectDefinition.PowerUpDefinitions.Any()
             || effectDefinition.Duration?.ConstantValue.Value is not { } durationInSeconds)
@@ -61,7 +60,7 @@ public class ApplyMagicEffectConsumeHandlerPlugIn : BaseConsumeHandlerPlugIn
             return false;
         }
 
-        if (!await base.ConsumeItemAsync(player, item, targetItem, fruitUsage).ConfigureAwait(false))
+        if (!await base.ConsumeItemAsync(player, item, targetItem).ConfigureAwait(false))
         {
             return false;
         }

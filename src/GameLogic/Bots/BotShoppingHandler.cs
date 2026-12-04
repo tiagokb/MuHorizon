@@ -213,7 +213,7 @@ internal static class BotShoppingHandler
             return false;
         }
 
-        if (definition.Group >= 12 || definition.IsAmmunition)
+        if (definition.Group >= 12)
         {
             return false; // potions, jewels, scrolls, event items etc.
         }

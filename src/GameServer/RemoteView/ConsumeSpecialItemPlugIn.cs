@@ -28,25 +28,9 @@ public class ConsumeSpecialItemPlugIn : IConsumeSpecialItemPlugIn
     public ConsumeSpecialItemPlugIn(RemotePlayer player) => this._player = player;
 
     /// <inheritdoc />
-    public async ValueTask ConsumeSpecialItemAsync(Item item, ushort effectTimeInSeconds)
+    public ValueTask ConsumeSpecialItemAsync(Item item, ushort effectTimeInSeconds)
     {
-        if (item.Definition is null)
-        {
-            return;
-        }
-
-        var itemIdentifier = new ItemIdentifier(item.Definition.Number, item.Definition.Group);
-        if (itemIdentifier == ItemConstants.Alcohol)
-        {
-            await this._player.Connection.SendConsumeItemWithEffectAsync(ConsumeItemWithEffect.ConsumedItemType.Ale, effectTimeInSeconds).ConfigureAwait(false);
-        }
-        else if (itemIdentifier == ItemConstants.SiegePotion && item.Level == 1)
-        {
-            await this._player.Connection.SendConsumeItemWithEffectAsync(ConsumeItemWithEffect.ConsumedItemType.PotionOfSoul, effectTimeInSeconds).ConfigureAwait(false);
-        }
-        else
-        {
-            // do nothing
-        }
+        // No consumable with a client-side effect is left.
+        return ValueTask.CompletedTask;
     }
 }

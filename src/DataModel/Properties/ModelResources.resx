@@ -511,18 +511,6 @@
   <data name="Character_Pose_Description" xml:space="preserve">
     <value></value>
   </data>
-  <data name="Character_UsedFruitPoints_Caption" xml:space="preserve">
-    <value>Used Fruit Points</value>
-  </data>
-  <data name="Character_UsedFruitPoints_Description" xml:space="preserve">
-    <value></value>
-  </data>
-  <data name="Character_UsedNegFruitPoints_Caption" xml:space="preserve">
-    <value>Used Neg Fruit Points</value>
-  </data>
-  <data name="Character_UsedNegFruitPoints_Description" xml:space="preserve">
-    <value></value>
-  </data>
   <data name="Character_InventoryExtensions_Caption" xml:space="preserve">
     <value>Inventory Extensions</value>
   </data>
@@ -644,12 +632,6 @@
     <value>Level Warp Requirement Reduction Percent</value>
   </data>
   <data name="CharacterClass_LevelWarpRequirementReductionPercent_Description" xml:space="preserve">
-    <value></value>
-  </data>
-  <data name="CharacterClass_FruitCalculation_Caption" xml:space="preserve">
-    <value>Fruit Calculation</value>
-  </data>
-  <data name="CharacterClass_FruitCalculation_Description" xml:space="preserve">
     <value></value>
   </data>
   <data name="CharacterClass_StatAttributes_Caption" xml:space="preserve">
@@ -1343,30 +1325,6 @@
     <value>Is Spawn Gate</value>
   </data>
   <data name="ExitGate_IsSpawnGate_Description" xml:space="preserve">
-    <value></value>
-  </data>
-  <data name="FruitCalculationStrategy_TypeCaption" xml:space="preserve">
-    <value>Fruit Calculation Strategy</value>
-  </data>
-  <data name="FruitCalculationStrategy_TypeDescription" xml:space="preserve">
-    <value></value>
-  </data>
-  <data name="FruitCalculationStrategy_Default_Caption" xml:space="preserve">
-    <value>Default</value>
-  </data>
-  <data name="FruitCalculationStrategy_Default_Description" xml:space="preserve">
-    <value></value>
-  </data>
-  <data name="FruitCalculationStrategy_MagicGladiator_Caption" xml:space="preserve">
-    <value>Magic Gladiator</value>
-  </data>
-  <data name="FruitCalculationStrategy_MagicGladiator_Description" xml:space="preserve">
-    <value></value>
-  </data>
-  <data name="FruitCalculationStrategy_DarkLord_Caption" xml:space="preserve">
-    <value>Dark Lord</value>
-  </data>
-  <data name="FruitCalculationStrategy_DarkLord_Description" xml:space="preserve">
     <value></value>
   </data>
   <data name="GameClientDefinition_TypeCaption" xml:space="preserve">

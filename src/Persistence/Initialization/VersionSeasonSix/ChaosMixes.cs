@@ -36,10 +36,7 @@ public class ChaosMixes : InitializerBase
     {
         var chaosGoblin = this.GameConfiguration.Monsters.First(m => m.NpcWindow == NpcWindow.ChaosMachine);
         chaosGoblin.ItemCraftings.Add(this.ChaosWeaponCrafting());
-        chaosGoblin.ItemCraftings.Add(this.FruitCrafting());
         chaosGoblin.ItemCraftings.Add(this.DinorantCrafting());
-        chaosGoblin.ItemCraftings.Add(this.PotionOfBlessCrafting());
-        chaosGoblin.ItemCraftings.Add(this.PotionOfSoulCrafting());
         chaosGoblin.ItemCraftings.Add(this.ItemLevelUpgradeCrafting(3, 10));
         chaosGoblin.ItemCraftings.Add(this.ItemLevelUpgradeCrafting(4, 11));
         chaosGoblin.ItemCraftings.Add(this.ItemLevelUpgradeCrafting(22, 12));
@@ -48,7 +45,6 @@ public class ChaosMixes : InitializerBase
         chaosGoblin.ItemCraftings.Add(this.ItemLevelUpgradeCrafting(50, 15));
         chaosGoblin.ItemCraftings.Add(this.BloodCastleTicketCrafting());
         chaosGoblin.ItemCraftings.Add(this.DevilSquareTicketCrafting());
-        chaosGoblin.ItemCraftings.Add(this.IllusionTempleTicketCrafting());
         chaosGoblin.ItemCraftings.Add(this.SmallShieldPotionCrafting());
         chaosGoblin.ItemCraftings.Add(this.MediumShieldPotionCrafting());
         chaosGoblin.ItemCraftings.Add(this.LargeShieldPotionCrafting());
@@ -61,14 +57,10 @@ public class ChaosMixes : InitializerBase
         chaosGoblin.ItemCraftings.Add(this.SecondWingsCrafting());
         chaosGoblin.ItemCraftings.Add(this.ThirdWingsStage1Crafting());
         chaosGoblin.ItemCraftings.Add(this.ThirdWingsStage2Crafting());
-        chaosGoblin.ItemCraftings.Add(this.SecromiconCrafting());
 
         var petTrainer = this.GameConfiguration.Monsters.Single(m => m.NpcWindow == NpcWindow.PetTrainer);
         petTrainer.ItemCraftings.Add(this.DarkHorseCrafting());
         petTrainer.ItemCraftings.Add(this.DarkRavenCrafting());
-
-        var cherryBlossomSpirit = this.GameConfiguration.Monsters.Single(m => m.NpcWindow == NpcWindow.CherryBlossomBranchesAssembly);
-        cherryBlossomSpirit.ItemCraftings.Add(this.CherryBlossomEventCrafting());
     }
 
     private ItemCrafting ItemLevelUpgradeCrafting(byte craftingNumber, byte targetLevel)
@@ -604,101 +596,6 @@ public class ChaosMixes : InitializerBase
         return crafting;
     }
 
-    private ItemCrafting FruitCrafting()
-    {
-        var fruitCrafting = this.Context.CreateNew<ItemCrafting>();
-        fruitCrafting.Name = "Fruits";
-        fruitCrafting.Number = 6;
-        var craftingSettings = this.Context.CreateNew<SimpleCraftingSettings>();
-        fruitCrafting.SimpleCraftingSettings = craftingSettings;
-        craftingSettings.Money = 3_000_000;
-        craftingSettings.SuccessPercent = 90;
-
-        // Requirements:
-        var chaos = this.Context.CreateNew<ItemCraftingRequiredItem>();
-        chaos.MinimumAmount = 1;
-        chaos.MaximumAmount = 1;
-        chaos.SuccessResult = MixResult.Disappear;
-        chaos.FailResult = MixResult.Disappear;
-        chaos.PossibleItems.Add(this.GameConfiguration.Items.First(i => i.Name == "Jewel of Chaos"));
-        craftingSettings.RequiredItems.Add(chaos);
-
-        var creation = this.Context.CreateNew<ItemCraftingRequiredItem>();
-        creation.MinimumAmount = 1;
-        creation.MaximumAmount = 1;
-        creation.SuccessResult = MixResult.Disappear;
-        creation.FailResult = MixResult.Disappear;
-        creation.PossibleItems.Add(this.GameConfiguration.Items.First(i => i.Name == "Jewel of Creation"));
-        craftingSettings.RequiredItems.Add(creation);
-
-        // Result:
-        var fruit = this.Context.CreateNew<ItemCraftingResultItem>();
-        fruit.ItemDefinition = this.GameConfiguration.Items.First(i => i.Name == "Fruits");
-        craftingSettings.ResultItems.Add(fruit);
-
-        return fruitCrafting;
-    }
-
-    private ItemCrafting PotionOfBlessCrafting()
-    {
-        var potionCrafting = this.Context.CreateNew<ItemCrafting>();
-        potionCrafting.Name = "Potion of Bless";
-        potionCrafting.Number = 15;
-        var craftingSettings = this.Context.CreateNew<SimpleCraftingSettings>();
-        potionCrafting.SimpleCraftingSettings = craftingSettings;
-        craftingSettings.Money = 100_000;
-        craftingSettings.SuccessPercent = 100;
-        craftingSettings.MultipleAllowed = true;
-
-        // Requirements:
-        var bless = this.Context.CreateNew<ItemCraftingRequiredItem>();
-        bless.MinimumAmount = 1;
-        bless.Reference = 1;
-        bless.SuccessResult = MixResult.Disappear;
-        bless.FailResult = MixResult.Disappear;
-        bless.PossibleItems.Add(this.GameConfiguration.Items.First(i => i.Name == "Jewel of Bless"));
-        craftingSettings.RequiredItems.Add(bless);
-
-        // Result:
-        var potion = this.Context.CreateNew<ItemCraftingResultItem>();
-        potion.ItemDefinition = this.GameConfiguration.Items.First(i => i.Number == ItemConstants.SiegePotion.Number && i.Group == ItemConstants.SiegePotion.Group);
-        potion.Durability = 10;
-        craftingSettings.ResultItems.Add(potion);
-
-        return potionCrafting;
-    }
-
-    private ItemCrafting PotionOfSoulCrafting()
-    {
-        var potionCrafting = this.Context.CreateNew<ItemCrafting>();
-        potionCrafting.Name = "Potion of Soul";
-        potionCrafting.Number = 16;
-        var craftingSettings = this.Context.CreateNew<SimpleCraftingSettings>();
-        potionCrafting.SimpleCraftingSettings = craftingSettings;
-        craftingSettings.Money = 50_000;
-        craftingSettings.SuccessPercent = 100;
-        craftingSettings.MultipleAllowed = true;
-
-        // Requirements:
-        var soul = this.Context.CreateNew<ItemCraftingRequiredItem>();
-        soul.MinimumAmount = 1;
-        soul.Reference = 1;
-        soul.SuccessResult = MixResult.Disappear;
-        soul.FailResult = MixResult.Disappear;
-        soul.PossibleItems.Add(this.GameConfiguration.Items.First(i => i.Name == "Jewel of Soul"));
-        craftingSettings.RequiredItems.Add(soul);
-
-        // Result:
-        var potion = this.Context.CreateNew<ItemCraftingResultItem>();
-        potion.ItemDefinition = this.GameConfiguration.Items.First(i => i.Number == ItemConstants.SiegePotion.Number && i.Group == ItemConstants.SiegePotion.Group);
-        potion.Durability = 10;
-        potion.RandomMinimumLevel = 1;
-        potion.RandomMaximumLevel = 1;
-        craftingSettings.ResultItems.Add(potion);
-
-        return potionCrafting;
-    }
-
     private ItemCrafting DinorantCrafting()
     {
         var crafting = this.Context.CreateNew<ItemCrafting>();
@@ -752,15 +649,6 @@ public class ChaosMixes : InitializerBase
         crafting.Name = "Devil's Square Ticket";
         crafting.Number = 2;
         crafting.ItemCraftingHandlerClassName = typeof(DevilSquareTicketCrafting).FullName!;
-        return crafting;
-    }
-
-    private ItemCrafting IllusionTempleTicketCrafting()
-    {
-        var crafting = this.Context.CreateNew<ItemCrafting>();
-        crafting.Name = "Illusion Temple Ticket";
-        crafting.Number = 37;
-        crafting.ItemCraftingHandlerClassName = typeof(IllusionTempleTicketCrafting).FullName!;
         return crafting;
     }
 
@@ -1068,67 +956,6 @@ public class ChaosMixes : InitializerBase
         crafting.Name = "Fenrir Upgrade (Stage 4)";
         crafting.Number = 28;
         crafting.ItemCraftingHandlerClassName = typeof(FenrirUpgradeCrafting).FullName!;
-        return crafting;
-    }
-
-    private ItemCrafting CherryBlossomEventCrafting()
-    {
-        var crafting = this.Context.CreateNew<ItemCrafting>();
-        crafting.Name = "Cherry Blossom Event Mix";
-        crafting.Number = 41;
-        var craftingSettings = this.Context.CreateNew<SimpleCraftingSettings>();
-        crafting.SimpleCraftingSettings = craftingSettings;
-        craftingSettings.SuccessPercent = 100;
-
-        var branches = this.Context.CreateNew<ItemCraftingRequiredItem>();
-        branches.MinimumAmount = 255;
-        branches.MaximumAmount = 255;
-        branches.PossibleItems.Add(this.GameConfiguration.Items.First(i => i.Name == "Golden Cherry Blossom Branch"));
-        craftingSettings.RequiredItems.Add(branches);
-
-        craftingSettings.ResultItemMaxExcOptionCount = 1;
-        craftingSettings.ResultItemExcellentOptionChance = 100;
-        craftingSettings.ResultItemSelect = ResultItemSelection.Any;
-        for (int group = 7; group < 12; group++)
-        {
-            for (int number = 0; number < 16; number++)
-            {
-                if (this.GameConfiguration.Items.FirstOrDefault(item => item.Group == group && item.Number == number) is { } itemDefinition)
-                {
-                    var randomExcellentItem = this.Context.CreateNew<ItemCraftingResultItem>();
-                    randomExcellentItem.ItemDefinition = itemDefinition;
-                    craftingSettings.ResultItems.Add(randomExcellentItem);
-                }
-            }
-        }
-
-        return crafting;
-    }
-
-    private ItemCrafting SecromiconCrafting()
-    {
-        var crafting = this.Context.CreateNew<ItemCrafting>();
-        crafting.Name = "Complete Secromicon";
-        crafting.Number = 46;
-        var craftingSettings = this.Context.CreateNew<SimpleCraftingSettings>();
-        crafting.SimpleCraftingSettings = craftingSettings;
-        craftingSettings.SuccessPercent = 100;
-        craftingSettings.Money = 1_000_000;
-
-        for (int i = 0; i < 6; i++)
-        {
-            var fragment = this.Context.CreateNew<ItemCraftingRequiredItem>();
-            fragment.MinimumAmount = 1;
-            fragment.MaximumAmount = 1;
-            fragment.PossibleItems.Add(this.GameConfiguration.Items.First(item => item.Group == 14 && item.Number == 103 + i));
-            craftingSettings.RequiredItems.Add(fragment);
-        }
-
-        // Result:
-        var completeSecromicon = this.Context.CreateNew<ItemCraftingResultItem>();
-        completeSecromicon.ItemDefinition = this.GameConfiguration.Items.First(item => item.Group == 14 && item.Number == 109);
-        craftingSettings.ResultItems.Add(completeSecromicon);
-
         return crafting;
     }
 }

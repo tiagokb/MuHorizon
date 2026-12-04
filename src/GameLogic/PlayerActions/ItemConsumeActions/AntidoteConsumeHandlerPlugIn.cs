@@ -23,9 +23,9 @@ public class AntidoteConsumeHandlerPlugIn : BaseConsumeHandlerPlugIn
     public override ItemIdentifier Key => ItemConstants.Antidote;
 
     /// <inheritdoc />
-    public override async ValueTask<bool> ConsumeItemAsync(Player player, Item item, Item? targetItem, FruitUsage fruitUsage)
+    public override async ValueTask<bool> ConsumeItemAsync(Player player, Item item, Item? targetItem)
     {
-        if (await base.ConsumeItemAsync(player, item, targetItem, fruitUsage).ConfigureAwait(false))
+        if (await base.ConsumeItemAsync(player, item, targetItem).ConfigureAwait(false))
         {
             if (player.MagicEffectList.ActiveEffects.TryGetValue(PoisonEffectNumber, out var effect))
             {

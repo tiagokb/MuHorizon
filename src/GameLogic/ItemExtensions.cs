@@ -148,8 +148,7 @@ public static class ItemExtensions
 
         return (toSlot == InventoryConstants.LeftHandSlot
                 && itemDefinition.Width >= 2
-                && rightHandItemDefinition is not null
-                && !rightHandItemDefinition.IsAmmunition)
+                && rightHandItemDefinition is not null)
                || (toSlot == InventoryConstants.RightHandSlot
                    && IsOneHandedOrShield(itemDefinition)
                    && inventory.GetItem(InventoryConstants.LeftHandSlot)?.Definition?.Width >= 2);
@@ -246,14 +245,12 @@ public static class ItemExtensions
         var right = storage.GetItem(InventoryConstants.RightHandSlot);
         var pendant = storage.GetItem(InventoryConstants.PendantSlot);
 
-        if ((left?.Definition?.IsAmmunition ?? false)
-            || left?.Definition?.Group == ShieldItemGroup)
+        if (left?.Definition?.Group == ShieldItemGroup)
         {
             left = null;
         }
 
-        if ((right?.Definition?.IsAmmunition ?? false)
-            || right?.Definition?.Group == ShieldItemGroup)
+        if (right?.Definition?.Group == ShieldItemGroup)
         {
             right = null;
         }

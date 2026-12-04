@@ -341,7 +341,7 @@ internal abstract class AccountInitializerBase : InitializerBase
     /// <param name="inventory">The inventory.</param>
     protected void AddTestJewelsAndPotions(ItemStorage inventory)
     {
-        inventory.Items.Add(this.CreateJewelOfBless(12));
+        inventory.Items.Add(this.CreateJewelOfBless(43));
         inventory.Items.Add(this.CreateJewelOfBless(13));
         inventory.Items.Add(this.CreateJewelOfBless(14));
         inventory.Items.Add(this.CreateJewelOfBless(15));
@@ -372,7 +372,6 @@ internal abstract class AccountInitializerBase : InitializerBase
         inventory.Items.Add(this.CreateManaPotion(40, 0));
         inventory.Items.Add(this.CreateManaPotion(41, 1));
         inventory.Items.Add(this.CreateManaPotion(42, 2));
-        inventory.Items.Add(this.CreateAlcohol(43));
         inventory.Items.Add(this.CreateShieldPotion(44, 0));
         inventory.Items.Add(this.CreateShieldPotion(45, 1));
         inventory.Items.Add(this.CreateShieldPotion(46, 2));
@@ -384,7 +383,7 @@ internal abstract class AccountInitializerBase : InitializerBase
     /// <param name="inventory">The inventory.</param>
     protected void AddElfItems(ItemStorage inventory)
     {
-        inventory.Items.Add(this.CreateJewelOfBless(12));
+        inventory.Items.Add(this.CreateJewelOfBless(45));
         inventory.Items.Add(this.CreateJewelOfBless(13));
         inventory.Items.Add(this.CreateJewelOfBless(14));
         inventory.Items.Add(this.CreateJewelOfBless(15));
@@ -655,20 +654,6 @@ internal abstract class AccountInitializerBase : InitializerBase
     }
 
     /// <summary>
-    /// Creates the arrows.
-    /// </summary>
-    /// <param name="itemSlot">The item slot.</param>
-    /// <returns>The created arrows.</returns>
-    protected Item CreateArrows(byte itemSlot)
-    {
-        var arrows = this.Context.CreateNew<Item>();
-        arrows.Definition = this.GameConfiguration.Items.FirstOrDefault(def => def.Group == 4 && def.Number == 15); // short bow
-        arrows.Durability = 255;
-        arrows.ItemSlot = itemSlot;
-        return arrows;
-    }
-
-    /// <summary>
     /// Creates an ancient set item with full maxed options.
     /// </summary>
     /// <param name="itemSlot">The item slot.</param>
@@ -712,15 +697,6 @@ internal abstract class AccountInitializerBase : InitializerBase
         ancient.ItemSetGroups.Add(itemOfSet);
 
         return ancient;
-    }
-
-    private Item CreateAlcohol(byte itemSlot)
-    {
-        var potion = this.Context.CreateNew<Item>();
-        potion.Definition = this.GameConfiguration.Items.FirstOrDefault(def => def.Group == 14 && def.Number == 9);
-        potion.Durability = 1;
-        potion.ItemSlot = itemSlot;
-        return potion;
     }
 
     private Item CreateManaPotion(byte itemSlot, byte size)
@@ -792,7 +768,11 @@ internal abstract class AccountInitializerBase : InitializerBase
         return ticket;
     }
 
-    private void AddVaultItems(Account account)
+    /// <summary>
+    /// Adds the items of the account vault.
+    /// </summary>
+    /// <param name="account">The account.</param>
+    protected virtual void AddVaultItems(Account account)
     {
         var vault = account.Vault ??= this.Context.CreateNew<ItemStorage>();
         vault.Items.Add(this.CreateBloodCastleTicket(0, 8));

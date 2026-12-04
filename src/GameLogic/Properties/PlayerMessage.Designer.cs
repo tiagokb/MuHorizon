@@ -1519,15 +1519,6 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The vault is locked..
-        /// </summary>
-        public static string TheVaultIsLocked {
-            get {
-                return ResourceManager.GetString("TheVaultIsLocked", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Trade partner not found..
         /// </summary>
         public static string TradePartnerNotFound {

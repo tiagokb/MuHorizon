@@ -43,15 +43,7 @@ public enum Storages
     /// </summary>
     PetTrainer,
 
-    /// <summary>
-    /// The storage of the chaos card master dialog.
-    /// </summary>
-    ChaosCardMaster,
 
-    /// <summary>
-    /// The storage of the cherry blossom spirit dialog.
-    /// </summary>
-    CherryBlossomSpirit,
 }
 
 /// <summary>
@@ -175,9 +167,4 @@ public interface IInventoryStorage : IStorage
     /// Gets all items which are in the wearable slots.
     /// </summary>
     IEnumerable<Item> EquippedItems { get; }
-
-    /// <summary>
-    /// Gets equipped ammunition item.
-    /// </summary>
-    Item? EquippedAmmunitionItem { get; }
 }

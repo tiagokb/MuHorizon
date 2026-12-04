@@ -76,10 +76,6 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                     b.Property<Guid?>("VaultId")
                         .HasColumnType("uuid");
 
-                    b.Property<string>("VaultPassword")
-                        .IsRequired()
-                        .HasColumnType("text");
-
                     b.HasKey("Id");
 
                     b.HasIndex("LoginName")
@@ -402,12 +398,6 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                     b.Property<string>("StoreName")
                         .HasColumnType("text");
 
-                    b.Property<int>("UsedFruitPoints")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("UsedNegFruitPoints")
-                        .HasColumnType("integer");
-
                     b.HasKey("Id");
 
                     b.HasIndex("AccountId");
@@ -439,9 +429,6 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
 
                     b.Property<byte>("CreationAllowedFlag")
                         .HasColumnType("smallint");
-
-                    b.Property<int>("FruitCalculation")
-                        .HasColumnType("integer");
 
                     b.Property<Guid?>("GameConfigurationId")
                         .HasColumnType("uuid");
@@ -1588,9 +1575,6 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
 
                     b.Property<byte>("Height")
                         .HasColumnType("smallint");
-
-                    b.Property<bool>("IsAmmunition")
-                        .HasColumnType("boolean");
 
                     b.Property<bool>("IsBoundToCharacter")
                         .HasColumnType("boolean");

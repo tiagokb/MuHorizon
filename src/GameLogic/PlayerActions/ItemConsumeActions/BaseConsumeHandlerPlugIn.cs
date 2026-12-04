@@ -15,7 +15,7 @@ public abstract class BaseConsumeHandlerPlugIn : IItemConsumeHandlerPlugIn
     public abstract ItemIdentifier Key { get; }
 
     /// <inheritdoc/>
-    public virtual async ValueTask<bool> ConsumeItemAsync(Player player, Item item, Item? targetItem, FruitUsage fruitUsage)
+    public virtual async ValueTask<bool> ConsumeItemAsync(Player player, Item item, Item? targetItem)
     {
         if (!this.CheckPreconditions(player, item))
         {

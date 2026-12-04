@@ -33,11 +33,6 @@ public class UpdateVaultStatePlugIn : IUpdateVaultStatePlugIn
 
     private VaultProtectionInformation.VaultProtectionState GetVaultState()
     {
-        return this._player.IsVaultLocked switch
-        {
-            true => VaultProtectionInformation.VaultProtectionState.Locked,
-            false when string.IsNullOrWhiteSpace(this._player.Account?.VaultPassword) => VaultProtectionInformation.VaultProtectionState.Unprotected,
-            _ => VaultProtectionInformation.VaultProtectionState.Unlocked,
-        };
+        return VaultProtectionInformation.VaultProtectionState.Unprotected;
     }
 }

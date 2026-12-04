@@ -19,7 +19,7 @@ public class LearnablesConsumeHandlerPlugIn : BaseConsumeHandlerPlugIn
     public override ItemIdentifier Key => ItemConstants.AllScrolls;
 
     /// <inheritdoc/>
-    public override async ValueTask<bool> ConsumeItemAsync(Player player, Item item, Item? targetItem, FruitUsage fruitUsage)
+    public override async ValueTask<bool> ConsumeItemAsync(Player player, Item item, Item? targetItem)
     {
         var skill = this.GetLearnableSkill(item, player.GameContext.Configuration);
 
@@ -28,7 +28,7 @@ public class LearnablesConsumeHandlerPlugIn : BaseConsumeHandlerPlugIn
             return false;
         }
 
-        if (!await base.ConsumeItemAsync(player, item, targetItem, fruitUsage).ConfigureAwait(false))
+        if (!await base.ConsumeItemAsync(player, item, targetItem).ConfigureAwait(false))
         {
             return false;
         }

@@ -29,9 +29,9 @@ public abstract class RecoverConsumeHandlerPlugIn : BaseConsumeHandlerPlugIn, IS
     protected abstract AttributeDefinition MaximumAttribute { get; }
 
     /// <inheritdoc/>
-    public override async ValueTask<bool> ConsumeItemAsync(Player player, Item item, Item? targetItem, FruitUsage fruitUsage)
+    public override async ValueTask<bool> ConsumeItemAsync(Player player, Item item, Item? targetItem)
     {
-        if (await base.ConsumeItemAsync(player, item, targetItem, fruitUsage).ConfigureAwait(false))
+        if (await base.ConsumeItemAsync(player, item, targetItem).ConfigureAwait(false))
         {
             await this.RecoverAsync(player, item).ConfigureAwait(false);
             return true;

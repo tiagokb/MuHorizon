@@ -480,9 +480,6 @@
   <data name="InventoryNotEnoughSpace" xml:space="preserve">
     <value>Inventory got not enough space.</value>
   </data>
-  <data name="TheVaultIsLocked" xml:space="preserve">
-    <value>The vault is locked.</value>
-  </data>
   <data name="CantEquipItemDuringEvent" xml:space="preserve">
     <value>You can't equip this item during the event.</value>
   </data>

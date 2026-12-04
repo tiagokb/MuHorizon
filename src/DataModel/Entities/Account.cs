@@ -107,12 +107,6 @@ public class Account
     public short TimeZone { get; set; }
 
     /// <summary>
-    /// Gets or sets the vault password.
-    /// </summary>
-    [HiddenAtCreation]
-    public string VaultPassword { get; set; } = string.Empty;
-
-    /// <summary>
     /// Gets or sets the vault.
     /// </summary>
     [MemberOfAggregate]

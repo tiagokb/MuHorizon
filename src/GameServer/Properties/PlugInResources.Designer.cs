@@ -1681,24 +1681,6 @@ namespace MUnique.OpenMU.GameServer.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The default implementation of the IFruitConsumptionResponsePlugIn which is forwarding everything to the game client with specific data packets..
-        /// </summary>
-        public static string FruitConsumptionResultPlugIn_Description {
-            get {
-                return ResourceManager.GetString("FruitConsumptionResultPlugIn_Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to CharacterFocusedPlugIn.
-        /// </summary>
-        public static string FruitConsumptionResultPlugIn_Name {
-            get {
-                return ResourceManager.GetString("FruitConsumptionResultPlugIn_Name", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Handler for guild create packets..
         /// </summary>
         public static string GuildCreateHandlerPlugIn_Description {
@@ -3895,24 +3877,6 @@ namespace MUnique.OpenMU.GameServer.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Packet handler for vault pin remove packets (0x83, 0x02 identifier)..
-        /// </summary>
-        public static string RemoveVaultPinPlugIn_Description {
-            get {
-                return ResourceManager.GetString("RemoveVaultPinPlugIn_Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Vault Lock - Remove Pin.
-        /// </summary>
-        public static string RemoveVaultPinPlugIn_Name {
-            get {
-                return ResourceManager.GetString("RemoveVaultPinPlugIn_Name", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to The extended implementation of the IRequestedItemConsumptionFailedPlugIn which is forwarding everything to the game client with specific data packets..
         /// </summary>
         public static string RequestedItemConsumptionFailedExtendedPlugIn_Description {
@@ -4071,24 +4035,6 @@ namespace MUnique.OpenMU.GameServer.Properties {
         public static string SetTradeMoneyPlugIn_Name {
             get {
                 return ResourceManager.GetString("SetTradeMoneyPlugIn_Name", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Packet handler for vault pin set packets (0x83, 0x01 identifier)..
-        /// </summary>
-        public static string SetVaultPinPlugIn_Description {
-            get {
-                return ResourceManager.GetString("SetVaultPinPlugIn_Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Vault Lock - Set Pin.
-        /// </summary>
-        public static string SetVaultPinPlugIn_Name {
-            get {
-                return ResourceManager.GetString("SetVaultPinPlugIn_Name", resourceCulture);
             }
         }
         
@@ -5227,24 +5173,6 @@ namespace MUnique.OpenMU.GameServer.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The default implementation of the IShowVaultLockChangeResponse which is forwarding everything to the game client with specific data packets..
-        /// </summary>
-        public static string ShowVaultLockChangeResponsePlugIn_Description {
-            get {
-                return ResourceManager.GetString("ShowVaultLockChangeResponsePlugIn_Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Show Vault Lock Change Response.
-        /// </summary>
-        public static string ShowVaultLockChangeResponsePlugIn_Name {
-            get {
-                return ResourceManager.GetString("ShowVaultLockChangeResponsePlugIn_Name", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to The default implementation of the IShowVaultPlugIn which is forwarding everything to the game client with specific data packets..
         /// </summary>
         public static string ShowVaultPlugIn_Description {
@@ -5677,24 +5605,6 @@ namespace MUnique.OpenMU.GameServer.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Packet handler for vault unlock packets (0x83, 0x00 identifier)..
-        /// </summary>
-        public static string UnlockVaultPlugIn_Description {
-            get {
-                return ResourceManager.GetString("UnlockVaultPlugIn_Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Vault Lock - Unlock.
-        /// </summary>
-        public static string UnlockVaultPlugIn_Name {
-            get {
-                return ResourceManager.GetString("UnlockVaultPlugIn_Name", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to The extended implementation of the IUpdateCharacterBaseStatsPlugIn which is forwarding everything to the game client with specific data packets..
         /// </summary>
         public static string UpdateCharacterBaseStatsExtendedPlugIn_Description {
@@ -6087,24 +5997,6 @@ namespace MUnique.OpenMU.GameServer.Properties {
         public static string VaultCloseHandlerPlugIn_Name {
             get {
                 return ResourceManager.GetString("VaultCloseHandlerPlugIn_Name", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Packet handler for vault lock packets (0x83 identifier)..
-        /// </summary>
-        public static string VaultLockGroupPlugIn_Description {
-            get {
-                return ResourceManager.GetString("VaultLockGroupPlugIn_Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Vault Lock Packet Handler.
-        /// </summary>
-        public static string VaultLockGroupPlugIn_Name {
-            get {
-                return ResourceManager.GetString("VaultLockGroupPlugIn_Name", resourceCulture);
             }
         }
         

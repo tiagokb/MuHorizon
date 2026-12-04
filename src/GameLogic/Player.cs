@@ -424,7 +424,6 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
                 if (this._account is { } account)
                 {
                     this._accountLoggingScope = this.Logger.BeginScope("Account: {Name}", this._account.LoginName);
-                    this.IsVaultLocked = !string.IsNullOrWhiteSpace(this._account.VaultPassword);
                     this.Culture = CultureInfo.GetCultures(CultureTypes.AllCultures)
                         .FirstOrDefault(cu => cu.TwoLetterISOLanguageName == account.LanguageIsoCode
                                               || cu.ThreeLetterISOLanguageName == account.LanguageIsoCode)
@@ -599,11 +598,6 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
     /// Gets or sets the vault.
     /// </summary>
     public IStorage? Vault { get; set; }
-
-    /// <summary>
-    /// Gets or sets a value indicating whether the vault of the player is currently locked by a pin.
-    /// </summary>
-    public bool IsVaultLocked { get; set; }
 
     /// <inheritdoc/>
     public BackupItemStorage? BackupInventory { get; set; }
@@ -850,11 +844,6 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
         }
 
         var hitInfo = await attacker.CalculateDamageAsync(this, skill, isCombo, damageFactor).ConfigureAwait(false);
-
-        if (skill?.Skill is not { } attackSkill || attackSkill.DamageType != DamageType.Fenrir)
-        {
-            attacker.ApplyAmmunitionConsumption(hitInfo);
-        }
 
         if (hitInfo is { HealthDamage: 0, ShieldDamage: 0 })
         {
@@ -1729,9 +1718,7 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
             return false;
         }
 
-        var addExtraManaCost = this.Attributes![Stats.AmmunitionConsumptionRate] == 0
-            && skill.SkillType is SkillType.DirectHit or SkillType.AreaSkillAutomaticHits;
-        if (skill.ConsumeRequirements.FirstOrDefault(r => this.GetRequiredValue(r, addExtraManaCost) > this.Attributes![r.Attribute]) is { } lacking)
+        if (skill.ConsumeRequirements.FirstOrDefault(r => this.GetRequiredValue(r) > this.Attributes![r.Attribute]) is { } lacking)
         {
             await this.ShowBlueMessageAsync($"Not enough {lacking.Attribute?.Designation} for {skill.Name}.").ConfigureAwait(false);
             return false;
@@ -1739,7 +1726,7 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
 
         foreach (var requirement in skill.ConsumeRequirements)
         {
-            this.Attributes![requirement.Attribute] -= this.GetRequiredValue(requirement, addExtraManaCost);
+            this.Attributes![requirement.Attribute] -= this.GetRequiredValue(requirement);
         }
 
         // A summon's cooldown starts when the summon is gone (see SummonDiedAsync).
@@ -2834,10 +2821,6 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
         this.Attributes.AttributeValueChanged += this.OnAttributeValueChanged;
         this.Attributes.GetOrCreateAttribute(Stats.TransformationSkin).ValueChanged += this.OnTransformationSkinChanged;
 
-        var ammoAttribute = this.Attributes.GetOrCreateAttribute(Stats.AmmunitionAmount);
-        this.Attributes[Stats.AmmunitionAmount] = (float)(this.Inventory?.EquippedAmmunitionItem?.Durability ?? 0);
-        ammoAttribute.ValueChanged += this.OnAmmunitionAmountChanged;
-
         await this.ClientReadyAfterMapChangeAsync().ConfigureAwait(false);
 
         await this.InvokeViewPlugInAsync<IUpdateRotationPlugIn>(p => p.UpdateRotationAsync()).ConfigureAwait(false);
@@ -2939,32 +2922,6 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
             }
 
             return false;
-        }
-    }
-
-    [System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "VSTHRD100:Avoid async void methods", Justification = "Catching all Exceptions.")]
-    private async void OnAmmunitionAmountChanged(object? sender, EventArgs args)
-    {
-        try
-        {
-            var value = Math.Max((byte)this.Attributes![Stats.AmmunitionAmount], (byte)0);
-            if (this.Inventory?.EquippedAmmunitionItem is { } ammoItem
-                && (int)ammoItem.Durability != value)
-            {
-                ammoItem.Durability = value;
-                if (ammoItem.Durability == 0)
-                {
-                    await this.DestroyInventoryItemAsync(ammoItem).ConfigureAwait(false);
-                }
-                else
-                {
-                    await this.InvokeViewPlugInAsync<IItemDurabilityChangedPlugIn>(p => p.ItemDurabilityChangedAsync(ammoItem, false)).ConfigureAwait(false);
-                }
-            }
-        }
-        catch (Exception ex)
-        {
-            this.Logger.LogError(ex, nameof(this.OnAmmunitionAmountChanged));
         }
     }
 

@@ -169,24 +169,6 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Plugin which handles the alcohol consumption..
-        /// </summary>
-        public static string AlcoholConsumeHandlerPlugIn_Description {
-            get {
-                return ResourceManager.GetString("AlcoholConsumeHandlerPlugIn_Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Alcohol Consume Handler.
-        /// </summary>
-        public static string AlcoholConsumeHandlerPlugIn_Name {
-            get {
-                return ResourceManager.GetString("AlcoholConsumeHandlerPlugIn_Name", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Plugin which handles the antidote consumption..
         /// </summary>
         public static string AntidoteConsumeHandlerPlugIn_Description {
@@ -642,24 +624,6 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         public static string ForceWaveStrengSkillAction_Name {
             get {
                 return ResourceManager.GetString("ForceWaveStrengSkillAction_Name", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Plugin which handles the fruit consumption..
-        /// </summary>
-        public static string FruitConsumeHandlerPlugIn_Description {
-            get {
-                return ResourceManager.GetString("FruitConsumeHandlerPlugIn_Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Fruit Consume Handler.
-        /// </summary>
-        public static string FruitConsumeHandlerPlugIn_Name {
-            get {
-                return ResourceManager.GetString("FruitConsumeHandlerPlugIn_Name", resourceCulture);
             }
         }
         
@@ -2498,24 +2462,6 @@ namespace MUnique.OpenMU.GameLogic.Properties {
         public static string ShowXmasFireworksEffectChatCommandPlugIn_Name {
             get {
                 return ResourceManager.GetString("ShowXmasFireworksEffectChatCommandPlugIn_Name", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Plugin which handles the siege potion consumption..
-        /// </summary>
-        public static string SiegePotionConsumeHandlerPlugIn_Description {
-            get {
-                return ResourceManager.GetString("SiegePotionConsumeHandlerPlugIn_Description", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Siege Potion Consume Handler.
-        /// </summary>
-        public static string SiegePotionConsumeHandlerPlugIn_Name {
-            get {
-                return ResourceManager.GetString("SiegePotionConsumeHandlerPlugIn_Name", resourceCulture);
             }
         }
         

@@ -15,16 +15,6 @@ public class ItemConstants
     public static ItemIdentifier SummonOrb => new(11, 12);
 
     /// <summary>
-    /// Gets the identifier for the fruits.
-    /// </summary>
-    public static ItemIdentifier Fruits => new(15, 13);
-
-    /// <summary>
-    /// Gets the identifier for the alcohol.
-    /// </summary>
-    public static ItemIdentifier Alcohol => new(9, 14);
-
-    /// <summary>
     /// Gets the identifier for the apple.
     /// </summary>
     public static ItemIdentifier Apple => new(0, 14);
@@ -58,11 +48,6 @@ public class ItemConstants
     /// Gets the identifier for the large mana potion.
     /// </summary>
     public static ItemIdentifier LargeManaPotion => new(6, 14);
-
-    /// <summary>
-    /// Gets the identifier for the siege potion.
-    /// </summary>
-    public static ItemIdentifier SiegePotion => new(7, 14);
 
     /// <summary>
     /// Gets the identifier for the antidote.

@@ -49,13 +49,7 @@ internal partial class NpcInitialization
             this.ItemHelper.CreatePotion(7, 8, 1, 0),    // Antidote +0 x1
             this.ItemHelper.CreatePotion(15, 8, 3, 0),    // Antidote +0 x3
 
-            this.ItemHelper.CreateWeapon(24, ItemGroups.Bows, 7, 0, 0, false, false, null), // Bolt
-            this.ItemHelper.CreateWeapon(25, ItemGroups.Bows, 7, 1, 0, false, false, null), // Bolt +1
-            this.ItemHelper.CreateWeapon(26, ItemGroups.Bows, 7, 2, 0, false, false, null), // Bolt +2
 
-            this.ItemHelper.CreateWeapon(27, ItemGroups.Bows, 15, 0, 0, false, false, null), // Arrow
-            this.ItemHelper.CreateWeapon(28, ItemGroups.Bows, 15, 1, 0, false, false, null), // Arrow +1
-            this.ItemHelper.CreateWeapon(29, ItemGroups.Bows, 15, 2, 0, false, false, null), // Arrow +2
 
             //// TODO: insert Archer and Spearman
 
@@ -263,13 +257,7 @@ internal partial class NpcInitialization
             this.ItemHelper.CreateItem(86, 29, 13, 1, 0), // Armor of Guardsman
             this.ItemHelper.CreateItem(96, 10, 14, 1, 0), // Town Portal Scroll
 
-            this.ItemHelper.CreateWeapon(97, ItemGroups.Bows, 7, 0, 0, false, false, null), // Bolt
-            this.ItemHelper.CreateWeapon(98, ItemGroups.Bows, 7, 1, 0, false, false, null), // Bolt +1
-            this.ItemHelper.CreateWeapon(99, ItemGroups.Bows, 7, 2, 0, false, false, null), // Bolt +2
 
-            this.ItemHelper.CreateWeapon(100, ItemGroups.Bows, 15, 0, 0, false, false, null), // Arrow
-            this.ItemHelper.CreateWeapon(101, ItemGroups.Bows, 15, 1, 0, false, false, null), // Arrow +1
-            this.ItemHelper.CreateWeapon(102, ItemGroups.Bows, 15, 2, 0, false, false, null), // Arrow +2
         };
 
         var storage = this.CreateMerchantStore(itemList);
@@ -322,13 +310,7 @@ internal partial class NpcInitialization
             this.ItemHelper.CreateItem(42, 29, 13, 1, 0), // Armor of Guardsman
             this.ItemHelper.CreateItem(44, 10, 14, 1, 0), // Town Portal Scroll
 
-            this.ItemHelper.CreateWeapon(45, ItemGroups.Bows, 7, 0, 0, false, false, null), // Bolt
-            this.ItemHelper.CreateWeapon(46, ItemGroups.Bows, 7, 1, 0, false, false, null), // Bolt +1
-            this.ItemHelper.CreateWeapon(47, ItemGroups.Bows, 7, 2, 0, false, false, null), // Bolt +2
 
-            this.ItemHelper.CreateWeapon(53, ItemGroups.Bows, 15, 0, 0, false, false, null), // Arrow
-            this.ItemHelper.CreateWeapon(54, ItemGroups.Bows, 15, 1, 0, false, false, null), // Arrow +1
-            this.ItemHelper.CreateWeapon(55, ItemGroups.Bows, 15, 2, 0, false, false, null), // Arrow +2
 
             this.ItemHelper.CreateWeapon(56, ItemGroups.Staff, 4, 3, 1, true, false, null), // Gordon Staff +3+Luck+4
             this.ItemHelper.CreateWeapon(58, ItemGroups.Staff, 5, 3, 1, true, false, null), // Legendary Staff +3+Luck+4
@@ -450,19 +432,6 @@ internal partial class NpcInitialization
             this.ItemHelper.CreateItem(44, 18, 14, 1, 5), // Devils key + 5
             this.ItemHelper.CreateItem(45, 18, 14, 1, 6), // Devils key + 6
             this.ItemHelper.CreateItem(46, 18, 14, 1, 7), // Devils key + 7
-
-            this.ItemHelper.CreateItem(48, 50, 13, 1, 1), // Illusion Sorcerer Covenant
-            this.ItemHelper.CreateItem(49, 50, 13, 1, 2), // Illusion Sorcerer Covenant
-            this.ItemHelper.CreateItem(50, 50, 13, 1, 3), // Illusion Sorcerer Covenant
-            this.ItemHelper.CreateItem(51, 50, 13, 1, 4), // Illusion Sorcerer Covenant
-            this.ItemHelper.CreateItem(52, 50, 13, 1, 5), // Illusion Sorcerer Covenant
-
-            this.ItemHelper.CreateItem(53, 49, 13, 1, 1), // Old Scroll
-            this.ItemHelper.CreateItem(54, 49, 13, 1, 2), // Old Scroll
-            this.ItemHelper.CreateItem(55, 49, 13, 1, 3), // Old Scroll
-            this.ItemHelper.CreateItem(61, 49, 13, 1, 4), // Old Scroll
-            this.ItemHelper.CreateItem(62, 49, 13, 1, 5), // Old Scroll
-            this.ItemHelper.CreatePotion(64, 9, 1, 0), // Ale
             this.ItemHelper.CreateItem(65, 29, 13, 1, 0), // Armor of Guardsman
         };
 
@@ -476,7 +445,6 @@ internal partial class NpcInitialization
     {
         List<Item> itemList = new()
         {
-            this.ItemHelper.CreatePotion(0, 9, 1, 0), // Ale
             this.ItemHelper.CreateItem(1, 10, 14, 1, 0), // Town Portal Scroll
             this.ItemHelper.CreateItem(2, 16, 13, 1, 1), // Scroll of Archangel + 1
             this.ItemHelper.CreateItem(3, 16, 13, 1, 2), // Scroll of Archangel + 2

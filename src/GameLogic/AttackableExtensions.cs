@@ -509,25 +509,6 @@ public static class AttackableExtensions
     }
 
     /// <summary>
-    /// Applies the ammunition consumption.
-    /// </summary>
-    /// <param name="attacker">The attacker.</param>
-    /// <param name="hitInfo">The hit information.</param>
-    public static void ApplyAmmunitionConsumption(this IAttacker attacker, HitInfo hitInfo)
-    {
-        if (!hitInfo.Attributes.HasFlag(DamageAttributes.Reflected) && attacker.Attributes[Stats.AmmunitionConsumptionRate] > 0.0)
-        {
-            // Every hit needs ammo, missed or not
-            if (attacker.Attributes[Stats.AmmunitionAmount] < attacker.Attributes[Stats.AmmunitionConsumptionRate])
-            {
-                return;
-            }
-
-            attacker.Attributes[Stats.AmmunitionAmount] -= attacker.Attributes[Stats.AmmunitionConsumptionRate];
-        }
-    }
-
-    /// <summary>
     /// Checks if the target can be attacked by the player, based on the target restrictions of the skill.
     /// </summary>
     /// <param name="target">The target.</param>
@@ -583,9 +564,8 @@ public static class AttackableExtensions
     /// </summary>
     /// <param name="attacker">The attacker.</param>
     /// <param name="attributeRequirement">The attribute requirement, e.g. of a skill.</param>
-    /// <param name="addExtraManaCost">If set to <c>true</c>, <see cref="Stats.SkillExtraManaCost"/> applies.</param>
     /// <returns>The required value.</returns>
-    public static int GetRequiredValue(this IAttacker attacker, AttributeRequirement attributeRequirement, bool addExtraManaCost = false)
+    public static int GetRequiredValue(this IAttacker attacker, AttributeRequirement attributeRequirement)
     {
         var modifier = 1.0f;
         if (ReductionModifiers.TryGetValue(
@@ -595,13 +575,7 @@ public static class AttackableExtensions
             modifier -= attacker.Attributes[reductionAttribute];
         }
 
-        var extraCost = 0;
-        if (addExtraManaCost && attributeRequirement.Attribute == Stats.CurrentMana)
-        {
-            extraCost = (int)attacker.Attributes[Stats.SkillExtraManaCost];
-        }
-
-        return (int)((attributeRequirement.MinimumValue + extraCost) * modifier);
+        return (int)(attributeRequirement.MinimumValue * modifier);
     }
 
     /// <summary>

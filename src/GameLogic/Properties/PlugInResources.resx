@@ -213,12 +213,6 @@
   <data name="UpdateDuelScorePlugIn_Description" xml:space="preserve">
     <value>This plugin increases the score of the duel, when a kill occurred.</value>
   </data>
-  <data name="AlcoholConsumeHandlerPlugIn_Name" xml:space="preserve">
-    <value>Alcohol Consume Handler</value>
-  </data>
-  <data name="AlcoholConsumeHandlerPlugIn_Description" xml:space="preserve">
-    <value>Plugin which handles the alcohol consumption.</value>
-  </data>
   <data name="AntidoteConsumeHandlerPlugIn_Name" xml:space="preserve">
     <value>Antidote Consume Handler</value>
   </data>
@@ -236,12 +230,6 @@
   </data>
   <data name="BlessJewelConsumeHandlerPlugIn_Description" xml:space="preserve">
     <value>Plugin which handles the jewel of bless consumption.</value>
-  </data>
-  <data name="FruitConsumeHandlerPlugIn_Name" xml:space="preserve">
-    <value>Fruit Consume Handler</value>
-  </data>
-  <data name="FruitConsumeHandlerPlugIn_Description" xml:space="preserve">
-    <value>Plugin which handles the fruit consumption.</value>
   </data>
   <data name="HarmonyJewelConsumeHandlerPlugIn_Name" xml:space="preserve">
     <value>Harmony Jewel Consume Handler</value>
@@ -314,12 +302,6 @@
   </data>
   <data name="MediumShieldPotionConsumeHandlerPlugIn_Description" xml:space="preserve">
     <value>Plugin which handles the medium shield potion consumption.</value>
-  </data>
-  <data name="SiegePotionConsumeHandlerPlugIn_Name" xml:space="preserve">
-    <value>Siege Potion Consume Handler</value>
-  </data>
-  <data name="SiegePotionConsumeHandlerPlugIn_Description" xml:space="preserve">
-    <value>Plugin which handles the siege potion consumption.</value>
   </data>
   <data name="SmallComplexPotionConsumeHandlerPlugIn_Name" xml:space="preserve">
     <value>Small Complex Potion Consume Handler</value>

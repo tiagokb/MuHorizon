@@ -38,7 +38,6 @@ internal class BoxOfLuck : InitializerBase
         this.CreateChristmasStar();
         this.CreateChristmasFirecracker();
         this.CreateFireCracker();
-        this.CreateCherryBlossomBox();
         this.CreateGameMasterPresentBox();
     }
 
@@ -1238,23 +1237,6 @@ internal class BoxOfLuck : InitializerBase
     }
 
     // Season 3
-    private void CreateCherryBlossomBox()
-    {
-        var box = this.CreateBox("Cherry Blossom Play-Box", 14, 84);
-        var playBox = this.Context.CreateNew<ItemDropItemGroup>();
-        playBox.ItemType = SpecialItemType.RandomItem;
-        playBox.SourceItemLevel = 0;
-        playBox.Chance = 1.0;
-        playBox.Description = "Cherry Blossom Play-Box";
-        playBox.DropEffect = ItemDropEffect.Swirl;
-        box.DropItems.Add(playBox);
-
-        this.AddDropItem(playBox, 14, 85); // Cherry Blossom Wine
-        this.AddDropItem(playBox, 14, 86); // Cherry Blossom Rice Cake
-        this.AddDropItem(playBox, 14, 87); // Cherry Blossom Flower Petal
-        this.AddDropItem(playBox, 14, 90); // Golden Cherry Blossom Branch
-    }
-
     // season 4
     private void CreateChristmasFirecracker()
     {

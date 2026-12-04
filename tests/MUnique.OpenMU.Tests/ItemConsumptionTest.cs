@@ -48,7 +48,7 @@ public class ItemConsumptionTest
         await player.Inventory.AddItemAsync(ItemSlot, bless).ConfigureAwait(false);
         bless.Durability = 1;
 
-        var consumed = await consumeHandler.ConsumeItemAsync(player, bless, upgradeableItem, FruitUsage.Undefined).ConfigureAwait(false);
+        var consumed = await consumeHandler.ConsumeItemAsync(player, bless, upgradeableItem).ConfigureAwait(false);
 
         Assert.That(consumed, Is.EqualTo(consumptionExpectation));
         Assert.That(upgradeableItem.Level, consumed ? Is.EqualTo(itemLevel + 1) : Is.EqualTo(itemLevel));
@@ -101,7 +101,7 @@ public class ItemConsumptionTest
         await player.Inventory.AddItemAsync(ItemSlot, soul).ConfigureAwait(false);
         soul.Durability = 1;
 
-        var consumed = await consumeHandler.ConsumeItemAsync(player, soul, upgradeableItem, FruitUsage.Undefined).ConfigureAwait(false);
+        var consumed = await consumeHandler.ConsumeItemAsync(player, soul, upgradeableItem).ConfigureAwait(false);
 
         Assert.That(consumed, Is.EqualTo(consumptionExpectation));
         Assert.That(upgradeableItem.Level, Is.EqualTo(expectedItemLevel));
@@ -132,7 +132,7 @@ public class ItemConsumptionTest
             await player.Inventory.AddItemAsync(ItemSlot, item).ConfigureAwait(false);
             item.Durability = 1;
 
-            jolConsumed = await consumeHandler.ConsumeItemAsync(player, item, upgradeableItem, FruitUsage.Undefined).ConfigureAwait(false);
+            jolConsumed = await consumeHandler.ConsumeItemAsync(player, item, upgradeableItem).ConfigureAwait(false);
         }
 
         Assert.That(jolConsumed, Is.EqualTo(consumptionExpectation));
@@ -165,7 +165,7 @@ public class ItemConsumptionTest
             await player.Inventory.AddItemAsync(ItemSlot, jol1).ConfigureAwait(false);
             jol1.Durability = 1;
 
-            await consumeHandler.ConsumeItemAsync(player, jol1, upgradeableItem, FruitUsage.Undefined).ConfigureAwait(false);
+            await consumeHandler.ConsumeItemAsync(player, jol1, upgradeableItem).ConfigureAwait(false);
         }
 
         Assert.That(upgradeableItem.ItemOptions.Count, Is.EqualTo(1));
@@ -175,7 +175,7 @@ public class ItemConsumptionTest
         var jol2 = this.GetItem();
         await player.Inventory.AddItemAsync(ItemSlot, jol2).ConfigureAwait(false);
         jol2.Durability = 1;
-        var jolConsumed = await consumeHandler.ConsumeItemAsync(player, jol2, upgradeableItem, FruitUsage.Undefined).ConfigureAwait(false);
+        var jolConsumed = await consumeHandler.ConsumeItemAsync(player, jol2, upgradeableItem).ConfigureAwait(false);
 
         Assert.That(jolConsumed, Is.True);
         Assert.That(upgradeableItem.ItemOptions.Count, Is.EqualTo(0));
@@ -200,7 +200,7 @@ public class ItemConsumptionTest
         var item = this.GetItem();
         await player.Inventory!.AddItemAsync(ItemSlot, item).ConfigureAwait(false);
         var consumeHandler = new LargeShieldPotionConsumeHandlerPlugIn();
-        var success = await consumeHandler.ConsumeItemAsync(player, item, null, FruitUsage.Undefined).ConfigureAwait(false);
+        var success = await consumeHandler.ConsumeItemAsync(player, item, null).ConfigureAwait(false);
         Assert.That(success, Is.True);
         Assert.That(player.Attributes!.GetValueOfAttribute(Stats.CurrentShield), Is.GreaterThan(0.0f));
     }
@@ -211,12 +211,12 @@ public class ItemConsumptionTest
     [Test]
     public async ValueTask FailByWrongPlayerStateAsync()
     {
-        var consumeHandler = new AlcoholConsumeHandlerPlugIn();
+        var consumeHandler = new ApplyMagicEffectConsumeHandlerPlugIn();
         var player = await this.GetPlayerAsync().ConfigureAwait(false);
         await player.PlayerState.TryAdvanceToAsync(PlayerState.TradeRequested).ConfigureAwait(false);
         var item = this.GetItem();
         await player.Inventory!.AddItemAsync(ItemSlot, item).ConfigureAwait(false);
-        var success = await consumeHandler.ConsumeItemAsync(player, item, null, FruitUsage.Undefined).ConfigureAwait(false);
+        var success = await consumeHandler.ConsumeItemAsync(player, item, null).ConfigureAwait(false);
         Assert.That(success, Is.False);
     }
 
@@ -231,7 +231,7 @@ public class ItemConsumptionTest
         var item = this.GetItem();
         await player.Inventory!.AddItemAsync(ItemSlot, item).ConfigureAwait(false);
         item.Durability = 3;
-        var success = await consumeHandler.ConsumeItemAsync(player, item, null, FruitUsage.Undefined).ConfigureAwait(false);
+        var success = await consumeHandler.ConsumeItemAsync(player, item, null).ConfigureAwait(false);
         Assert.That(success, Is.True);
         Assert.That(item.Durability, Is.EqualTo(2));
         Assert.That(player.Inventory.Items.Any(), Is.True);
@@ -248,61 +248,10 @@ public class ItemConsumptionTest
         var player = await this.GetPlayerAsync().ConfigureAwait(false);
         var item = this.GetItem();
         await player.Inventory!.AddItemAsync(ItemSlot, item).ConfigureAwait(false);
-        var success = await consumeHandler.ConsumeItemAsync(player, item, null, FruitUsage.Undefined).ConfigureAwait(false);
+        var success = await consumeHandler.ConsumeItemAsync(player, item, null).ConfigureAwait(false);
         Assert.That(success, Is.True);
         Assert.That(item.Durability, Is.EqualTo(0));
         Assert.That(player.Inventory.Items.Any(), Is.True);
-    }
-
-    /// <summary>
-    /// Tests if the consumption of the alcohol fails when the item has no durability anymore.
-    /// </summary>
-    [Test]
-    public async ValueTask DrinkAlcoholFailAsync()
-    {
-        var consumeHandler = new AlcoholConsumeHandlerPlugIn();
-        var player = await this.GetPlayerAsync().ConfigureAwait(false);
-        var item = this.GetItem();
-        item.Durability = 0;
-        var success = await consumeHandler.ConsumeItemAsync(player, item, null, FruitUsage.Undefined).ConfigureAwait(false);
-
-        Assert.That(success, Is.False);
-        Mock.Get(player.ViewPlugIns.GetPlugIn<IConsumeSpecialItemPlugIn>()!).Verify(view => view!.ConsumeSpecialItemAsync(item, 80), Times.Never);
-    }
-
-    /// <summary>
-    /// Tests if the consumption of alcohol works and is forwarded to the player view.
-    /// </summary>
-    [Test]
-    public async ValueTask DrinkAlcoholSuccessAsync()
-    {
-        var consumeHandler = new AlcoholConsumeHandlerPlugIn();
-        var player = await this.GetPlayerAsync().ConfigureAwait(false);
-        var item = this.GetItem();
-        item.Definition!.ConsumeEffect = new Persistence.BasicModel.MagicEffectDefinition
-        {
-            Duration = new Persistence.BasicModel.PowerUpDefinitionValue
-            {
-                ConstantValue = { Value = 80 }
-            },
-            PowerUpDefinitions =
-            {
-                new Persistence.BasicModel.PowerUpDefinition
-                {
-                    TargetAttribute = Stats.AttackSpeedAny,
-                    Boost = new Persistence.BasicModel.PowerUpDefinitionValue
-                    {
-                        ConstantValue = { Value = 20 }
-                    }
-                }
-            }
-        };
-
-        await player.Inventory!.AddItemAsync(ItemSlot, item).ConfigureAwait(false);
-        var success = await consumeHandler.ConsumeItemAsync(player, item, null, FruitUsage.Undefined).ConfigureAwait(false);
-
-        Assert.That(success, Is.True);
-        Mock.Get(player.ViewPlugIns.GetPlugIn<IConsumeSpecialItemPlugIn>()!).Verify(view => view!.ConsumeSpecialItemAsync(item, 80), Times.Once);
     }
 
     /// <summary>
@@ -317,7 +266,7 @@ public class ItemConsumptionTest
         var consumeHandler = new LargeHealthPotionConsumeHandlerPlugIn();
         consumeHandler.Configuration = consumeHandler.CreateDefaultConfig() as RecoverConsumeHandlerConfiguration;
         consumeHandler.Configuration!.RecoverSteps.Clear(); // When there are no steps, we recover all immediately.
-        var success = await consumeHandler.ConsumeItemAsync(player, item, null, FruitUsage.Undefined).ConfigureAwait(false);
+        var success = await consumeHandler.ConsumeItemAsync(player, item, null).ConfigureAwait(false);
         Assert.That(success, Is.True);
         Assert.That(player.Attributes!.GetValueOfAttribute(Stats.CurrentHealth), Is.GreaterThan(0.0f));
     }
@@ -332,7 +281,7 @@ public class ItemConsumptionTest
         var item = this.GetItem();
         await player.Inventory!.AddItemAsync(ItemSlot, item).ConfigureAwait(false);
         var consumeHandler = new LargeManaPotionConsumeHandler();
-        var success = await consumeHandler.ConsumeItemAsync(player, item, null, FruitUsage.Undefined).ConfigureAwait(false);
+        var success = await consumeHandler.ConsumeItemAsync(player, item, null).ConfigureAwait(false);
         Assert.That(success, Is.True);
         Assert.That(player.Attributes!.GetValueOfAttribute(Stats.CurrentMana), Is.GreaterThan(0.0f));
     }

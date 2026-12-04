@@ -71,25 +71,6 @@ public class InventoryStorage : Storage, IInventoryStorage
         }
     }
 
-    /// <inheritdoc/>
-    public Item? EquippedAmmunitionItem
-    {
-        get
-        {
-            if (this.ItemArray[LeftHandSlot] is { } leftItem && (leftItem.Definition?.IsAmmunition ?? false))
-            {
-                return leftItem;
-            }
-
-            if (this.ItemArray[RightHandSlot] is { } rightItem && (rightItem.Definition?.IsAmmunition ?? false))
-            {
-                return rightItem;
-            }
-
-            return null;
-        }
-    }
-
     /// <inheritdoc />
     /// <remarks>Additionally we need to make a temporary item persistent with the context of the player.</remarks>
     public override async ValueTask<bool> AddItemAsync(byte slot, Item item)
@@ -167,12 +148,6 @@ public class InventoryStorage : Storage, IInventoryStorage
         {
             var factory = this._gameContext.ItemPowerUpFactory;
             this._player.Attributes.ItemPowerUps.Add(item, factory.GetPowerUps(item, this._player.Attributes).ToList());
-
-            // reset player equipped ammunition amount
-            if (this.EquippedAmmunitionItem is { } ammoItem)
-            {
-                this._player.Attributes[Stats.AmmunitionAmount] = (float)ammoItem.Durability;
-            }
         }
     }
 

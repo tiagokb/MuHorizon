@@ -101,32 +101,6 @@ public class ItemPriceCalculatorTest
     }
 
     /// <summary>
-    /// Tests if the bolt price is calculated correctly.
-    /// </summary>
-    /// <param name="level">The level.</param>
-    /// <param name="price">The price.</param>
-    [TestCase(0, 100)]
-    [TestCase(1, 1400)]
-    [TestCase(2, 2200)]
-    public void Bolts(byte level, int price)
-    {
-        this.CheckPrice(7, 0, 255, 1, 1, 4, 0, level, price);
-    }
-
-    /// <summary>
-    /// Tests if the arrow price is calculated correctly.
-    /// </summary>
-    /// <param name="level">The level.</param>
-    /// <param name="price">The price.</param>
-    [TestCase(0, 70)]
-    [TestCase(1, 1200)]
-    [TestCase(2, 2000)]
-    public void Arrows(byte level, int price)
-    {
-        this.CheckPrice(15, 0, 255, 1, 1, 4, 0, level, price);
-    }
-
-    /// <summary>
     /// Tests if the price of the fireball scroll is calculated as 300.
     /// </summary>
     [Test]

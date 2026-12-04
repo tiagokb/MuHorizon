@@ -178,16 +178,6 @@ internal partial class NpcInitialization : Version095d.NpcInitialization
 
         {
             var def = this.Context.CreateNew<MonsterDefinition>();
-            def.Number = 375;
-            def.Designation = "Chaos Card Master";
-            def.ObjectKind = NpcObjectKind.PassiveNpc;
-            def.NpcWindow = NpcWindow.ChaosCardCombination;
-            this.GameConfiguration.Monsters.Add(def);
-            def.SetGuid(def.Number);
-        }
-
-        {
-            var def = this.Context.CreateNew<MonsterDefinition>();
             def.Number = 376;
             def.Designation = "Pamela the Supplier";
             def.NpcWindow = NpcWindow.Merchant;
@@ -543,25 +533,6 @@ internal partial class NpcInitialization : Version095d.NpcInitialization
 
         {
             var def = this.Context.CreateNew<MonsterDefinition>();
-            def.Number = 450;
-            def.Designation = "Cherry Blossom Spirit";
-            def.NpcWindow = NpcWindow.CherryBlossomBranchesAssembly;
-            def.ObjectKind = NpcObjectKind.PassiveNpc;
-            this.GameConfiguration.Monsters.Add(def);
-            def.SetGuid(def.Number);
-        }
-
-        {
-            var def = this.Context.CreateNew<MonsterDefinition>();
-            def.Number = 451;
-            def.Designation = "Cherry Blossom Tree";
-            def.ObjectKind = NpcObjectKind.PassiveNpc;
-            this.GameConfiguration.Monsters.Add(def);
-            def.SetGuid(def.Number);
-        }
-
-        {
-            var def = this.Context.CreateNew<MonsterDefinition>();
             def.Number = 476;
             def.Designation = "Cursed Santa";
             def.ObjectKind = NpcObjectKind.PassiveNpc;
@@ -611,16 +582,6 @@ internal partial class NpcInitialization : Version095d.NpcInitialization
             var def = this.Context.CreateNew<MonsterDefinition>();
             def.Number = 542;
             def.Designation = "Golden Compensation Box";
-            def.ObjectKind = NpcObjectKind.PassiveNpc;
-            this.GameConfiguration.Monsters.Add(def);
-            def.SetGuid(def.Number);
-        }
-
-        {
-            var def = this.Context.CreateNew<MonsterDefinition>();
-            def.Number = 566;
-            def.Designation = "Mercenary Guild Felicia";
-            def.NpcWindow = NpcWindow.NpcDialog;
             def.ObjectKind = NpcObjectKind.PassiveNpc;
             this.GameConfiguration.Monsters.Add(def);
             def.SetGuid(def.Number);
@@ -801,16 +762,6 @@ internal partial class NpcInitialization : Version095d.NpcInitialization
             def.Number = 547;
             def.Designation = "Market Union Member Julia";
             def.NpcWindow = NpcWindow.JuliaWarpMarketServer;
-            def.ObjectKind = NpcObjectKind.PassiveNpc;
-            def.SetGuid(def.Number);
-            this.GameConfiguration.Monsters.Add(def);
-        }
-
-        {
-            var def = this.Context.CreateNew<MonsterDefinition>();
-            def.Number = 568;
-            def.Designation = "Wandering Merchant Zyro";
-            def.NpcWindow = NpcWindow.NpcDialog;
             def.ObjectKind = NpcObjectKind.PassiveNpc;
             def.SetGuid(def.Number);
             this.GameConfiguration.Monsters.Add(def);

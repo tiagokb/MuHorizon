@@ -53,46 +53,6 @@ public class ItemPriceCalculator
 
     private static readonly IDictionary<int, Func<Item, long>> SpecialItemDictionary = new Dictionary<int, Func<Item, long>>
     {
-        {
-            (int)SpecialItems.Arrow, item =>
-            {
-                int gold = 0;
-                int baseprice = item.Level switch
-                {
-                    1 => 1200,
-                    2 => 2000,
-                    3 => 2800,
-                    _ => 70,
-                };
-
-                if (item.Durability > 0)
-                {
-                    gold = baseprice * item.Durability() / item.Definition?.Durability ?? 1;
-                }
-
-                return gold;
-            }
-        },
-        {
-            (int)SpecialItems.Bolt, item =>
-            {
-                int gold = 0;
-                int baseprice = item.Level switch
-                {
-                    1 => 1400,
-                    2 => 2200,
-                    3 => 3000,
-                    _ => 100,
-                };
-
-                if (item.Durability > 0)
-                {
-                    gold = baseprice * item.Durability() / item.Definition?.Durability ?? 1;
-                }
-
-                return gold;
-            }
-        },
         { (int)SpecialItems.Bless, _ => 9000000 },
         { (int)SpecialItems.Soul, _ => 6000000 },
         { (int)SpecialItems.Chaos, _ => 810000 },
@@ -103,10 +63,7 @@ public class ItemPriceCalculator
         { (int)SpecialItems.PackedChaos, item => (item.Level + 1) * 810000 * 10 },
         { (int)SpecialItems.PackedLife, item => (item.Level + 1) * 45000000 * 10 },
         { (int)SpecialItems.PackedCreation, item => (item.Level + 1) * 36000000 * 10 },
-        { (int)SpecialItems.Fruits, _ => 33000000 },
         { (int)SpecialItems.LochFeather, item => item.Level == 1 ? 7500000 : 180000 },
-        { (int)SpecialItems.SiegePotion, item => item.Durability() * (item.Level == 0 ? 900000 : 450000) },
-        { (int)SpecialItems.OrderGuardianLifeStone, item => item.Level == 1 ? 2400000 : 1000000 },
         { (int)SpecialItems.ContractSummon, item => item.Level == 0 ? 1500000 : item.Level == 1 ? 1200000 : 0 },
         { (int)SpecialItems.SplinterOfArmor, item => item.Durability() * 150 },
         { (int)SpecialItems.BlessOfGuardian, item => item.Durability() * 300 },
@@ -150,7 +107,6 @@ public class ItemPriceCalculator
         { (int)SpecialItems.DevilInvitation, item => item.Level is 1 ? 60000 : item.Level == 2 ? 84000 : (item.Level - 1) * 60000 },    // +7 sell price on S6E3 client is 60k (same as +4). Bug?
         { (int)SpecialItems.RemedyOfLove, _ => 900 },
         { (int)SpecialItems.Rena, item => item.Level == 3 ? item.Durability() * 3900 : 9000 },
-        { (int)SpecialItems.Ale, _ => 750 },
         { (int)SpecialItems.InvisibleCloak, item => item.Level == 1 ? 150000 : 600000 + ((item.Level - 1) * 60000) },
         {
             (int)SpecialItems.ScrollOfArchangel, item => item.Level == 1 ? 10000 :
@@ -172,8 +128,6 @@ public class ItemPriceCalculator
                 item.Level == 7 ? 1000000 :
                 item.Level == 8 ? 1200000 : 10000
         },
-        { (int)SpecialItems.OldScroll, item => item.Level == 1 ? 500000 : (item.Level + 1) * 200000 },
-        { (int)SpecialItems.IllusionSorcererCovenant, item => item.Level == 1 ? 500000 : (item.Level + 1) * 200000 },
         { (int)SpecialItems.ScrollOfBlood, item => item.Level == 1 ? 500000 : (item.Level + 1) * 200000 },
         { (int)SpecialItems.FlameOfCondor, _ => 3000000 },
         { (int)SpecialItems.FeatherOfCondor, _ => 3000000 },
@@ -191,25 +145,12 @@ public class ItemPriceCalculator
         { (int)SpecialItems.GemOfSecret, item => item.Level == 0 ? 60000 : 0 },
         { (int)SpecialItems.SuspiciousScrapOfPaper, item => 30000 * item.Durability() },
         { (int)SpecialItems.GaionsOrder, item => 30000 * item.Durability() },
-        { (int)SpecialItems.FirstSecromiconFragment, item => 30000 * item.Durability() },
-        { (int)SpecialItems.SecondSecromiconFragment, item => 30000 * item.Durability() },
-        { (int)SpecialItems.ThirdSecromiconFragment, item => 30000 * item.Durability() },
-        { (int)SpecialItems.FourthSecromiconFragment, item => 30000 * item.Durability() },
-        { (int)SpecialItems.FifthSecromiconFragment, item => 30000 * item.Durability() },
-        { (int)SpecialItems.SixthSecromiconFragment, item => 30000 * item.Durability() },
-        { (int)SpecialItems.CompleteSecromicon, item => 30000 * item.Durability() },
         { (int)SpecialItems.ChristmasStar, _ => 200000 },
         { (int)SpecialItems.Firecracker, _ => 200000 },
-        { (int)SpecialItems.CherryBlossomWine, item => 300 * item.Durability() },
-        { (int)SpecialItems.CherryBlossomRiceCake, item => 300 * item.Durability() },
-        { (int)SpecialItems.CherryBlossomFlowerPetal, item => 300 * item.Durability() },
-        { (int)SpecialItems.GoldenCherryBlossomBranch, item => 300 * item.Durability() },
     };
 
     private enum SpecialItems
     {
-        Arrow = 0xF04, // getId(4, 15),
-        Bolt = 0x704, // getId(4, 7),
         Bless = 0xD0E, // getId(14,13),
         Soul = 0xE0E, // getId(14,14),
         Chaos = 0xF0C, // getId(12,15),
@@ -220,12 +161,9 @@ public class ItemPriceCalculator
         PackedChaos = 0x8D0C,
         PackedLife = 0x880C,
         PackedCreation = 0x890C,
-        Fruits = 0xF0D, // getId(13,15),
         LochFeather = 0xE0D, // getId(13,14),
         LargeHealPotion = 0x030E,
         LargeManaPotion = 0x060E,
-        SiegePotion = 0x70E, // getId(14,7),
-        OrderGuardianLifeStone = 0xB0D, // getId(13,11),
         ContractSummon = 0x70D, // getId(13,7),
         SplinterOfArmor = 0x200D, // getId(13,32),
         BlessOfGuardian = 0x210D, // getId(13,33),
@@ -245,7 +183,6 @@ public class ItemPriceCalculator
         DevilInvitation = 0x130E, // getId(14,19),
         RemedyOfLove = 0x140E, // getId(14,20),
         Rena = 0x150E, // getId(14,21),
-        Ale = 0x90E, // getId(14,9),
         InvisibleCloak = 0x120D, // getId(13,18),
         ScrollOfArchangel = 0x100D, // getId(13, 16),
         BloodBone = 0x110D, // getId(13,17),
@@ -261,26 +198,13 @@ public class ItemPriceCalculator
         Halloween5 = 0x310E, // getId(14, 49),
         Halloween6 = 0x320E, // getId(14, 50),
         GemOfSecret = 0x1A0C, // getId(12,26),
-        OldScroll = 0x310D,
-        IllusionSorcererCovenant = 0x320D,
         ScrollOfBlood = 0x330D,
         FlameOfCondor = 0x340D,
         FeatherOfCondor = 0x350D,
         SuspiciousScrapOfPaper = 0x650E,
         GaionsOrder = 0x660E,
-        FirstSecromiconFragment = 0x670E,
-        SecondSecromiconFragment = 0x680E,
-        ThirdSecromiconFragment = 0x690E,
-        FourthSecromiconFragment = 0x6A0E,
-        FifthSecromiconFragment = 0x6B0E,
-        SixthSecromiconFragment = 0x6C0E,
-        CompleteSecromicon = 0x6D0E,
         ChristmasStar = 0x330E,
         Firecracker = 0x3F0E,
-        CherryBlossomWine = 0x550E,
-        CherryBlossomRiceCake = 0x560E,
-        CherryBlossomFlowerPetal = 0x570E,
-        GoldenCherryBlossomBranch = 0x5A0E,
     }
 
     /// <summary>
