@@ -21,20 +21,20 @@ para este documento. A coluna **Destino** é recomendação.
 | I6 | Opção 380 (guardian) | Motor e receita | **Removido** | Sistema fracassado |
 | I7 | Harmony e refino | Joia e 3 receitas | **Removido** | Mais uma camada de opção; a sessão de itens cria a nossa |
 | I8 | Asas (3 níveis) | Funciona | Decidido (doc 21): slot de poder; visual vira skin | Identidade do MU; separar poder de visual |
-| I9 | Durabilidade e reparo | Desgaste desligado (0 nos três campos de durabilidade do `GameConfiguration`); sem reparo no cliente | Redesenhar (economia) | Possível sink de zen |
+| I9 | Durabilidade e reparo | Desgaste desligado (0 nos três campos de durabilidade do `GameConfiguration`); sem reparo no cliente | Decidido (doc 23): desgaste leve, reparo barato | Possível sink de zen |
 | I10 | Flechas (munição) | Consome | **Removido** | Burocracia que não combina com MOBA; mexe no equipamento da Elf |
-| I11 | Poções (vida, mana, shield, complexas) | Funciona | Decidido (doc 22) no PvP: cooldown no mundo, proibidas na arena; resto é economia | Uso em PvP e cooldown |
+| I11 | Poções (vida, mana, shield, complexas) | Funciona | Decidido (doc 22) no PvP: cooldown no mundo, proibidas na arena; NPC barato (doc 23) | Uso em PvP e cooldown |
 | I12 | Frutas | Lógica existe, cliente não mostra resultado | **Removido** | Poder permanente por consumível |
 | I13 | Poções de cerco e álcool | Lógica existe | **Removido** | Sem conteúdo |
 | I14 | Caixas (Box of Luck/Kundun) | Dropam itens | Decidido (doc 21): recompensa de conteúdo, tabela visível | De onde vêm os itens |
-| I15 | Juntar/separar joias (Lahap) | Sem cliente | Redesenhar (economia) | Depende de a joia ser moeda |
+| I15 | Juntar/separar joias (Lahap) | Sem cliente | Decidido (doc 23): continua | Depende de a joia ser moeda |
 | I16 | Orbes/scrolls de skill | Funciona | Decidido (doc 21): sai; skills por nível e Missions | Aprender por item × por nível |
 | I17 | Anéis de transformação | Atributo e visual | Redesenhar (monetização) | Candidato ao sistema de skins |
 | I18 | Requisito de atributo por item | Funciona | Decidido (doc 21): sai; fica nível e classe | Amarra a build |
 | I19 | Itens de estação (Cherry Blossom, lucky item/coin) | Receita do Cherry Blossom; o resto só no cliente legado | **Removido** | Conteúdo morto |
 | I20 | Baú: guardar e tirar | Funciona | Manter | — |
 | I21 | Baú: senha | Sem cliente | **Removido** | Segurança é da conta |
-| I22 | Baú: zen | Sem cliente | Redesenhar (economia) | — |
+| I22 | Baú: zen | Sem cliente | Decidido (doc 23): zen da conta | — |
 | I23 | Expansão de inventário e baú | Motor existe | Redesenhar (monetização) | Conveniência sem P2W |
 | I24 | Cash shop | Só enum e opcode | **Removido** | P2W; a loja de skins será nova |
 
@@ -99,7 +99,7 @@ para este documento. A coluna **Destino** é recomendação.
 | E5 | Bosses de mapa (Kundun, Erohim, Hell Maine, Selupan) | Spawn no mapa | Redesenhar (fim de jogo) | Boss precisa de mecânica |
 | E6 | Kalima (Lost Map, Symbol of Kundun) | Lógica existe | Redesenhar (fim de jogo) | "Chave de dungeon" é aproveitável |
 | E7 | Balgass (3ª classe) | Comandos antigos, sem cliente | Redesenhar | Segue P9 |
-| E8 | Mercadores andantes | Ativo | Redesenhar (economia) | Serve se tiver estoque especial |
+| E8 | Mercadores andantes | Ativo | Decidido (doc 23): estoque raro rotativo | Serve se tiver estoque especial |
 | E9 | Clima | Ativo, sem cliente | **Removido** do server | Visual: fica no cliente |
 | E10 | Mapas | 12 terrenos no cliente; o banco tem dezenas de mapas | Redesenhar (loop) | Escolher quais o jogo terá |
 | E11 | NPCs sazonais (Golden Archer, Santa) | Sem função migrada | **Removido** | Conteúdo morto |
@@ -112,7 +112,7 @@ para este documento. A coluna **Destino** é recomendação.
 | S1 | Chat, party, trade, amigos, cartas | Migrados | Manter | — |
 | S2 | Sala de chat (Chat Server) | O projeto já saiu; ficaram restos no FriendServer, configuração e Dapr | **Removido** | O sussurro substitui |
 | S3 | Aparecer offline | Sem cliente | Manter (migrar depois) | Pequeno |
-| S4 | `/post` (anúncio pago) | Existe | Redesenhar (economia) | Possível sink |
+| S4 | `/post` (anúncio pago) | Existe | Decidido (doc 23): conveniência paga | Possível sink |
 | S5 | Comandos de GM | Existem | Manter | Revisar na frente 3 |
 | S6 | Comandos de jogador `/add*` | Os por atributo estão desligados | **Removido** | A ficha já distribui |
 

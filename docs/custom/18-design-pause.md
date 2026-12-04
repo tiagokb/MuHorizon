@@ -57,7 +57,7 @@ Cada sessão fecha decisões num doc (ou seção). Pauta inicial e perguntas:
 - ✅ **Loop do jogador** (`20-player-loop.md`) — o que faz alguém logar; rotina do dia (ex.: diárias → evento → arena), da semana, da temporada. Como os sistemas se ligam e o que cada um dá de recompensa.
 - ✅ **Progressão e itens** (`21-items.md`) — o que substitui sockets / 380 / exc; como um item se diferencia (nível, opções, conjunto, algo novo); de onde vêm os itens.
 - ✅ **PvP × PvE** (`22-pvp-pve.md`) — como quem só gosta de PvP se diverte e constrói o personagem? Item de PvP só dropa no PvE? Ideia a discutir: o ranked normaliza atributos (vale habilidade, não equipamento) e dá moeda própria para equipamento PvP; o PvE dá drop; os dois caminhos chegam ao mesmo poder por rotas diferentes.
-- **Economia** — de onde vem o zen, para onde vai (sinks: taxa do mercado, reparo...); o que tem valor de troca.
+- ✅ **Economia** (`23-economy.md`) — de onde vem o zen, para onde vai (sinks: taxa do mercado, reparo...); o que tem valor de troca.
 - **Monetização** — sem P2W: skins, passe de temporada, conveniência — o que é aceitável.
   - **Sistema de skins**: o MU não tem. Visual separado do item equipado (transmog); skins de arma, armadura, montaria, pet; skins como recompensa (ranked, eventos, temporada).
 - **Fim de jogo** — papel de bosses, eventos (decisões em aberto do `15-events-rework.md`), guild (castle siege, facção) e ranked no loop.
