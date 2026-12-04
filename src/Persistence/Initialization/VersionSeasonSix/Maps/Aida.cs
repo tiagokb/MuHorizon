@@ -40,13 +40,6 @@ internal class Aida : BaseMapInitializer
     protected override string MapName => Name;
 
     /// <inheritdoc/>
-    protected override IEnumerable<MonsterSpawnArea> CreateNpcSpawns()
-    {
-        yield return this.CreateMonsterSpawn(1, this.NpcDictionary[369], 078, 013, Direction.SouthEast); // Osbourne
-        yield return this.CreateMonsterSpawn(2, this.NpcDictionary[370], 086, 014, Direction.SouthWest); // Jerridon
-    }
-
-    /// <inheritdoc/>
     protected override IEnumerable<MonsterSpawnArea> CreateMonsterSpawns()
     {
         yield return this.CreateMonsterSpawn(10, this.NpcDictionary[304], 88, 73); // Witch Queen

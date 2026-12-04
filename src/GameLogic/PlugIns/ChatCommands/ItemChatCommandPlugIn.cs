@@ -73,7 +73,6 @@ public class ItemChatCommandPlugIn : ChatCommandPlugInBase<ItemChatCommandArgs>
         item.Durability = item.IsStackable() ? 1 : item.Definition.Durability;
         item.HasSkill = item.Definition.Skill != null && arguments.Skill;
         item.Level = arguments.Level;
-        item.SocketCount = item.Definition.MaximumSockets;
 
         AddOption(item, arguments);
         AddLuckOption(item, arguments);

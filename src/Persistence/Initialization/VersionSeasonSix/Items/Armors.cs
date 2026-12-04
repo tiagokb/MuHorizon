@@ -55,10 +55,6 @@ public class Armors : ArmorInitializerBase
         this.CreateShield(14, 1, 0, 2, 3, "Legendary Shield", 48, 7, 48, 50, 0, 90, 25, 0, 0, 0, 1, 0, 1, 1, 0, 0, 0);
         this.CreateShield(15, 1, 0, 2, 3, "Grand Soul Shield", 74, 12, 55, 55, 0, 70, 23, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0);
         this.CreateShield(16, 1, 0, 2, 2, "Elemental Shield", 66, 11, 28, 51, 0, 30, 60, 30, 0, 0, 0, 0, 2, 0, 0, 0, 0);
-        this.CreateShield(17, 1, 18, 2, 2, "Crimson Glory", 104, 19, 90, 51, 0, 95, 48, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0);
-        this.CreateShield(18, 1, 18, 2, 2, "Salamander Shield", 102, 20, 96, 51, 0, 80, 61, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0);
-        this.CreateShield(19, 1, 0, 2, 2, "Frost Barrier", 99, 14, 58, 51, 0, 26, 53, 26, 0, 0, 0, 0, 2, 0, 0, 0, 0);
-        this.CreateShield(20, 1, 0, 2, 2, "Guardian Shield", 106, 12, 30, 51, 0, 54, 18, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0);
         this.CreateShield(21, 1, 18, 2, 2, "Cross Shield", 70, 16, 75, 65, 0, 140, 55, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0);
 
         // Helmets:
@@ -102,12 +98,6 @@ public class Armors : ArmorInitializerBase
         this.CreateArmor(42, 2, 2, 2, "Black Rose Helm", 81, 32, 67, 0, 60, 20, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0);
         this.CreateArmor(43, 2, 2, 2, "Aura Helm", 110, 43, 75, 380, 56, 20, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0);
         this.CreateArmor(44, 2, 2, 2, "Lilium Helm", 110, 50, 80, 0, 80, 50, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0);
-        this.CreateArmor(45, 2, 2, 2, "Titan Helm", 111, 63, 86, 0, 222, 32, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0);
-        this.CreateArmor(46, 2, 2, 2, "Brave Helm", 107, 51, 86, 0, 74, 162, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0);
-        this.CreateArmor(49, 2, 2, 2, "Seraphim Helm", 111, 50, 86, 0, 55, 197, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0);
-        this.CreateArmor(50, 2, 2, 2, "Faith Helm", 104, 44, 86, 0, 32, 29, 138, 0, 0, 0, 0, 1, 0, 0, 0, 0);
-        this.CreateArmor(51, 2, 2, 2, "Paewang Mask", 111, 44, 86, 0, 105, 38, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0);
-        this.CreateArmor(52, 2, 2, 2, "Hades Helm", 109, 41, 86, 0, 60, 15, 181, 0, 0, 1, 0, 0, 0, 0, 0, 0);
         this.CreateArmor(59, 2, 2, 2, "Sacred Helm", 54, 24, 52, 1, 85, 0, 0, 75, 0, 0, 0, 0, 0, 0, 0, 1);
         this.CreateArmor(60, 2, 2, 2, "Storm Hard Helm", 70, 32, 68, 1, 100, 0, 0, 90, 0, 0, 0, 0, 0, 0, 0, 1);
         this.CreateArmor(61, 2, 2, 2, "Piercing Helm", 90, 45, 82, 1, 115, 0, 0, 100, 0, 0, 0, 0, 0, 0, 0, 1);
@@ -159,14 +149,6 @@ public class Armors : ArmorInitializerBase
         this.CreateArmor(42, 3, 2, 2, "Black Rose Armor", 91, 45, 67, 0, 60, 20, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0);
         this.CreateArmor(43, 3, 2, 2, "Aura Armor", 122, 56, 75, 380, 57, 19, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0);
         this.CreateArmor(44, 3, 2, 2, "Lilium Armor", 113, 71, 84, 0, 110, 50, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0);
-        this.CreateArmor(45, 3, 2, 3, "Titan Armor", 132, 81, 86, 0, 222, 32, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0);
-        this.CreateArmor(46, 3, 2, 3, "Brave Armor", 128, 62, 86, 0, 74, 162, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0);
-        this.CreateArmor(47, 3, 2, 3, "Destory Armor", 131, 80, 86, 0, 212, 57, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0);
-        this.CreateArmor(48, 3, 2, 3, "Phantom Armor", 125, 66, 86, 0, 62, 19, 165, 0, 0, 0, 0, 0, 1, 0, 0, 0);
-        this.CreateArmor(49, 3, 2, 2, "Seraphim Armor", 129, 60, 86, 0, 55, 197, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0);
-        this.CreateArmor(50, 3, 2, 2, "Faith Armor", 122, 52, 86, 0, 32, 29, 138, 0, 0, 0, 0, 1, 0, 0, 0, 0);
-        this.CreateArmor(51, 3, 2, 3, "Paewang Armor", 132, 58, 86, 0, 105, 38, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0);
-        this.CreateArmor(52, 3, 2, 3, "Hades Armor", 129, 50, 86, 0, 60, 15, 181, 0, 0, 1, 0, 0, 0, 0, 0, 0);
         this.CreateArmor(59, 3, 2, 3, "Sacred Armor", 66, 43, 52, 1, 85, 0, 0, 75, 0, 0, 0, 0, 0, 0, 0, 1);
         this.CreateArmor(60, 3, 2, 3, "Storm Hard Armor", 82, 51, 68, 1, 100, 0, 0, 90, 0, 0, 0, 0, 0, 0, 0, 1);
         this.CreateArmor(61, 3, 2, 3, "Piercing Armor", 101, 59, 82, 1, 115, 0, 0, 100, 0, 0, 0, 0, 0, 0, 0, 1);
@@ -218,14 +200,6 @@ public class Armors : ArmorInitializerBase
         this.CreateArmor(42, 4, 2, 2, "Black Rose Pants", 86, 37, 67, 0, 60, 20, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0);
         this.CreateArmor(43, 4, 2, 2, "Aura Pants", 117, 49, 75, 380, 57, 19, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0);
         this.CreateArmor(44, 4, 2, 2, "Lilium Pants", 102, 52, 82, 0, 75, 30, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0);
-        this.CreateArmor(45, 4, 2, 2, "Titan Pants", 116, 74, 86, 0, 222, 32, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0);
-        this.CreateArmor(46, 4, 2, 2, "Brave Pants", 112, 58, 86, 0, 74, 162, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0);
-        this.CreateArmor(47, 4, 2, 2, "Destory Pants", 115, 66, 86, 0, 212, 57, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0);
-        this.CreateArmor(48, 4, 2, 2, "Phantom Pants", 113, 51, 86, 0, 62, 19, 165, 0, 0, 0, 0, 0, 1, 0, 0, 0);
-        this.CreateArmor(49, 4, 2, 2, "Seraphim Pants", 116, 53, 86, 0, 55, 197, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0);
-        this.CreateArmor(50, 4, 2, 2, "Faith Pants", 109, 46, 86, 0, 32, 29, 138, 0, 0, 0, 0, 1, 0, 0, 0, 0);
-        this.CreateArmor(51, 4, 2, 2, "Paewang Pants", 116, 46, 86, 0, 105, 38, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0);
-        this.CreateArmor(52, 4, 2, 2, "Hades Pants", 114, 44, 86, 0, 60, 15, 181, 0, 0, 1, 0, 0, 0, 0, 0, 0);
         this.CreateArmor(59, 4, 2, 2, "Sacred Pants", 62, 33, 52, 1, 85, 0, 0, 75, 0, 0, 0, 0, 0, 0, 0, 1);
         this.CreateArmor(60, 4, 2, 2, "Storm Hard Pants", 78, 41, 68, 1, 100, 0, 0, 90, 0, 0, 0, 0, 0, 0, 0, 1);
         this.CreateArmor(61, 4, 2, 2, "Piercing Pants", 95, 49, 82, 1, 115, 0, 0, 100, 0, 0, 0, 0, 0, 0, 0, 1);
@@ -277,14 +251,6 @@ public class Armors : ArmorInitializerBase
         this.CreateGloves(42, "Black Rose Gloves", 70, 26, 6, 67, 0, 50, 10, 0, 0, 0, 0, 0, 2);
         this.CreateGloves(43, "Aura Gloves", 87, 34, 6, 75, 380, 56, 20, 0, 0, 0, 0, 0, 2);
         this.CreateGloves(44, "Lilium Gloves", 82, 45, 6, 80, 0, 75, 20, 0, 0, 0, 0, 0, 2);
-        this.CreateGloves(45, "Titan Gloves", 100, 56, 7, 86, 0, 222, 32, 0, 1, 0, 0, 0, 0);
-        this.CreateGloves(46, "Brave Gloves", 97, 42, 7, 86, 0, 74, 162, 0, 1, 0, 0, 0, 0);
-        this.CreateGloves(47, "Destroy Gloves", 101, 49, 7, 86, 0, 212, 57, 0, 0, 0, 1, 0, 0);
-        this.CreateGloves(48, "Phantom Gloves", 99, 40, 7, 86, 0, 62, 19, 0, 0, 0, 1, 0, 0);
-        this.CreateGloves(49, "Seraphim Gloves", 100, 43, 7, 86, 0, 55, 197, 0, 0, 1, 0, 0, 0);
-        this.CreateGloves(50, "Faith Gloves", 95, 36, 7, 86, 0, 32, 29, 0, 0, 1, 0, 0, 0);
-        this.CreateGloves(51, "Paewang Gloves", 101, 34, 7, 86, 0, 105, 38, 0, 0, 0, 0, 1, 0);
-        this.CreateGloves(52, "Hades Gloves", 100, 31, 7, 86, 0, 60, 15, 1, 0, 0, 0, 0, 0);
 
         // Boots:
         this.CreateBoots(0, "Bronze Boots", 12, 4, 10, 34, 0, 80, 20, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0);
@@ -332,58 +298,11 @@ public class Armors : ArmorInitializerBase
         this.CreateBoots(42, "Black Rose Boots", 76, 28, 0, 67, 0, 60, 10, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0);
         this.CreateBoots(43, "Aura Boots", 95, 38, 0, 75, 380, 57, 20, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0);
         this.CreateBoots(44, "Lilium Boots", 90, 50, 0, 85, 0, 150, 30, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0);
-        this.CreateBoots(45, "Titan Boots", 96, 57, 0, 86, 0, 222, 32, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0);
-        this.CreateBoots(46, "Brave Boots", 93, 45, 0, 86, 0, 74, 162, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0);
-        this.CreateBoots(47, "Destory Boots", 97, 54, 0, 86, 0, 212, 57, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0);
-        this.CreateBoots(48, "Phantom Boots", 94, 44, 0, 86, 0, 62, 19, 165, 0, 0, 0, 0, 0, 1, 0, 0, 0);
-        this.CreateBoots(49, "Seraphim Boots", 97, 42, 0, 86, 0, 55, 197, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0);
-        this.CreateBoots(50, "Faith Boots", 92, 35, 0, 86, 0, 32, 29, 138, 0, 0, 0, 0, 1, 0, 0, 0, 0);
-        this.CreateBoots(51, "Phaewang Boots", 98, 38, 0, 86, 0, 105, 38, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0);
-        this.CreateBoots(52, "Hades Boots", 94, 34, 0, 86, 0, 60, 15, 181, 0, 0, 1, 0, 0, 0, 0, 0, 0);
         this.CreateBoots(59, "Sacred Boots", 50, 20, 0, 52, 1, 85, 0, 0, 75, 0, 0, 0, 0, 0, 0, 0, 1);
         this.CreateBoots(60, "Storm Hard Boots", 62, 28, 0, 68, 1, 100, 0, 0, 90, 0, 0, 0, 0, 0, 0, 0, 1);
         this.CreateBoots(61, "Piercing Boots", 82, 36, 0, 82, 1, 115, 0, 0, 100, 0, 0, 0, 0, 0, 0, 0, 1);
         this.CreateBoots(73, "Phoenix Soul Boots", 119, 57, 0, 88, 380, 97, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1);
 
         this.BuildSets();
-        this.AddGuardianOptionsToSets();
-    }
-
-    private void AddGuardianOptionsToSets()
-    {
-        const int dragonKnightSetIndex = 29;
-        const int sunlightSetIndex = 33;
-        for (int i = dragonKnightSetIndex; i <= sunlightSetIndex; i++)
-        {
-            this.AddGuardianOptionForArmor(i, ItemGroups.Armor);
-            this.AddGuardianOptionForArmor(i, ItemGroups.Pants);
-            this.AddGuardianOptionForArmor(i, ItemGroups.Helm);
-            this.AddGuardianOptionForArmor(i, ItemGroups.Boots);
-            this.AddGuardianOptionForArmor(i, ItemGroups.Gloves);
-        }
-
-        const int auraSetIndex = 43;
-        this.AddGuardianOptionForArmor(auraSetIndex, ItemGroups.Armor);
-        this.AddGuardianOptionForArmor(auraSetIndex, ItemGroups.Pants);
-        this.AddGuardianOptionForArmor(auraSetIndex, ItemGroups.Helm);
-        this.AddGuardianOptionForArmor(auraSetIndex, ItemGroups.Boots);
-        this.AddGuardianOptionForArmor(auraSetIndex, ItemGroups.Gloves);
-        const int phoenixSoulSetIndex = 73;
-        this.AddGuardianOptionForArmor(phoenixSoulSetIndex, ItemGroups.Armor);
-        this.AddGuardianOptionForArmor(phoenixSoulSetIndex, ItemGroups.Pants);
-        this.AddGuardianOptionForArmor(phoenixSoulSetIndex, ItemGroups.Helm);
-        this.AddGuardianOptionForArmor(phoenixSoulSetIndex, ItemGroups.Boots);
-    }
-
-    private void AddGuardianOptionForArmor(int setNumber, ItemGroups itemGroup)
-    {
-        var armor = this.GameConfiguration.Items.FirstOrDefault(item => item.Number == setNumber && item.Group == (int)itemGroup);
-        if (armor is null)
-        {
-            return;
-        }
-
-        var itemOption = this.GameConfiguration.ItemOptions.First(io => io.PossibleOptions.Any(po => po.OptionType == ItemOptionTypes.GuardianOption && po.Number == (int)itemGroup));
-        armor.PossibleItemOptions.Add(itemOption);
     }
 }

@@ -16,7 +16,7 @@ using MUnique.OpenMU.GameLogic.Views.NPC;
 public abstract class BaseItemCraftingHandler : IItemCraftingHandler
 {
     /// <inheritdoc/>
-    public async ValueTask<(CraftingResult Result, Item? Item)> DoMixAsync(Player player, byte socketSlot)
+    public async ValueTask<(CraftingResult Result, Item? Item)> DoMixAsync(Player player)
     {
         using var loggerScope = player.Logger.BeginScope(this.GetType());
         if (player.TemporaryStorage is null)
@@ -43,7 +43,7 @@ public abstract class BaseItemCraftingHandler : IItemCraftingHandler
         if (success)
         {
             player.Logger.LogInformation("Crafting succeeded with success chance: {successRate} %", successRate);
-            if (await this.DoTheMixAsync(items, player, socketSlot, successRate).ConfigureAwait(false) is { } item)
+            if (await this.DoTheMixAsync(items, player, successRate).ConfigureAwait(false) is { } item)
             {
                 player.Logger.LogInformation("Crafted item: {item}", item);
 
@@ -106,29 +106,27 @@ public abstract class BaseItemCraftingHandler : IItemCraftingHandler
     /// </summary>
     /// <param name="requiredItems">The required items.</param>
     /// <param name="player">The player.</param>
-    /// <param name="socketSlot">The slot of the socket.</param>
     /// <param name="successRate">The success rate of the combination.</param>
     /// <returns>The created or modified items.</returns>
-    protected abstract ValueTask<List<Item>> CreateOrModifyResultItemsAsync(IList<CraftingRequiredItemLink> requiredItems, Player player, byte socketSlot, byte successRate);
+    protected abstract ValueTask<List<Item>> CreateOrModifyResultItemsAsync(IList<CraftingRequiredItemLink> requiredItems, Player player, byte successRate);
 
     /// <summary>
     /// Performs the crafting with the specified items.
     /// </summary>
     /// <param name="requiredItems">The required items.</param>
     /// <param name="player">The player.</param>
-    /// <param name="socketSlot">The slot of the socket.</param>
     /// <param name="successRate">The success rate of the combination.</param>
     /// <returns>
     /// The created or modified item. If there are multiple, only the last one is returned.
     /// </returns>
-    private async ValueTask<Item?> DoTheMixAsync(IList<CraftingRequiredItemLink> requiredItems, Player player, byte socketSlot, byte successRate)
+    private async ValueTask<Item?> DoTheMixAsync(IList<CraftingRequiredItemLink> requiredItems, Player player, byte successRate)
     {
         foreach (var requiredItemLink in requiredItems)
         {
             await this.RequiredItemChangeAsync(player, requiredItemLink, true).ConfigureAwait(false);
         }
 
-        var resultItems = await this.CreateOrModifyResultItemsAsync(requiredItems, player, socketSlot, successRate).ConfigureAwait(false);
+        var resultItems = await this.CreateOrModifyResultItemsAsync(requiredItems, player, successRate).ConfigureAwait(false);
         return resultItems.LastOrDefault();
     }
 

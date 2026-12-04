@@ -194,15 +194,8 @@ public class MoveItemAction
             case Storages.Trade:
             case Storages.ChaosMachine:
             case Storages.PetTrainer:
-            case Storages.Refinery:
-            case Storages.Smelting:
-            case Storages.ItemRestore:
             case Storages.ChaosCardMaster:
             case Storages.CherryBlossomSpirit:
-            case Storages.SeedCrafting:
-            case Storages.SeedSphereCrafting:
-            case Storages.SeedMountCrafting:
-            case Storages.SeedUnmountCrafting:
                 if (player.TemporaryStorage is not null)
                 {
                     result = new StorageInfo(player.TemporaryStorage, TemporaryStorageRows, 0, TemporaryStorageSize);
@@ -397,15 +390,8 @@ public class MoveItemAction
             Storages.Trade => state == PlayerState.TradeOpened,
             Storages.ChaosMachine => state == PlayerState.NpcDialogOpened && openedWindow == NpcWindow.ChaosMachine,
             Storages.PetTrainer => state == PlayerState.NpcDialogOpened && openedWindow == NpcWindow.PetTrainer,
-            Storages.Refinery => state == PlayerState.NpcDialogOpened && openedWindow == NpcWindow.ElphisRefinery,
-            Storages.Smelting => state == PlayerState.NpcDialogOpened && openedWindow == NpcWindow.RefineStoneMaking,
-            Storages.ItemRestore => state == PlayerState.NpcDialogOpened && openedWindow == NpcWindow.RemoveJohOption,
             Storages.ChaosCardMaster => state == PlayerState.NpcDialogOpened && openedWindow == NpcWindow.ChaosCardCombination,
             Storages.CherryBlossomSpirit => state == PlayerState.NpcDialogOpened && openedWindow == NpcWindow.CherryBlossomBranchesAssembly,
-            Storages.SeedCrafting => state == PlayerState.NpcDialogOpened && openedWindow == NpcWindow.SeedMaster,
-            Storages.SeedSphereCrafting => state == PlayerState.NpcDialogOpened && openedWindow == NpcWindow.SeedMaster,
-            Storages.SeedMountCrafting => state == PlayerState.NpcDialogOpened && openedWindow == NpcWindow.SeedResearcher,
-            Storages.SeedUnmountCrafting => state == PlayerState.NpcDialogOpened && openedWindow == NpcWindow.SeedResearcher,
             _ => false,
         };
     }

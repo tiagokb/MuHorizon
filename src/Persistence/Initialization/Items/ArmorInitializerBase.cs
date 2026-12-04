@@ -408,11 +408,6 @@ public abstract class ArmorInitializerBase : InitializerBase
             armor.PossibleItemOptions.Add(excellentOption);
         }
 
-        if (this.GameConfiguration.ItemOptions.FirstOrDefault(o => o.Name == HarmonyOptions.DefenseOptionsName) is { } harmonyOptionsName)
-        {
-            armor.PossibleItemOptions.Add(harmonyOptionsName);
-        }
-
         armor.SetGuid(armor.Group, armor.Number);
         return armor;
     }

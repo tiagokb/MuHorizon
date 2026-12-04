@@ -35,8 +35,6 @@ public class DefaultDropGenerator : IDropGenerator
     private readonly IList<ItemDefinition> _ancientItems;
     private readonly IList<ItemDefinition> _droppableItems;
     private readonly IList<ItemDefinition>?[] _droppableItemsPerMonsterLevel = new IList<ItemDefinition>?[byte.MaxValue + 1];
-    private readonly IList<ItemDefinition>?[] _droppableSocketItemsPerMonsterLevel = new IList<ItemDefinition>?[byte.MaxValue + 1];
-
     private readonly byte _maxItemOptionLevelDrop;
     private readonly byte _excellentItemDropLevelDelta;
 
@@ -131,11 +129,10 @@ public class DefaultDropGenerator : IDropGenerator
     /// Gets a random item.
     /// </summary>
     /// <param name="monsterLevel">The monster level.</param>
-    /// <param name="isSocketItem">If set to <c>true</c>, it selects only socket items.</param>
     /// <returns>A random item.</returns>
-    protected Item? GenerateRandomItem(int monsterLevel, bool isSocketItem)
+    protected Item? GenerateRandomItem(int monsterLevel)
     {
-        var possible = this.GetPossibleList(monsterLevel, isSocketItem);
+        var possible = this.GetPossibleList(monsterLevel);
         var item = this.GenerateRandomItem(possible);
         if (item is null)
         {
@@ -158,11 +155,6 @@ public class DefaultDropGenerator : IDropGenerator
             !o.PossibleOptions.Any(po => object.Equals(po.OptionType, ItemOptionTypes.Excellent))))
         {
             this.ApplyOption(item, option);
-        }
-
-        if (item.Definition.MaximumSockets > 0)
-        {
-            item.SocketCount = this._randomizer.NextInt(1, item.Definition.MaximumSockets + 1);
         }
 
         if (item.CanHaveSkill())
@@ -546,8 +538,7 @@ public class DefaultDropGenerator : IDropGenerator
         {
             SpecialItemType.Ancient => this.GenerateRandomAncient(),
             SpecialItemType.Excellent => this.GenerateRandomExcellentItem(monsterLevel),
-            SpecialItemType.RandomItem => this.GenerateRandomItem(monsterLevel, false),
-            SpecialItemType.SocketItem => this.GenerateRandomItem(monsterLevel, true),
+            SpecialItemType.RandomItem => this.GenerateRandomItem(monsterLevel),
             _ => null,
         };
     }
@@ -575,19 +566,17 @@ public class DefaultDropGenerator : IDropGenerator
         return null;
     }
 
-    private IList<ItemDefinition>? GetPossibleList(int monsterLevel, bool isSocketItem = false)
+    private IList<ItemDefinition>? GetPossibleList(int monsterLevel)
     {
         if (monsterLevel is < byte.MinValue or > byte.MaxValue)
         {
             return null;
         }
 
-        var cache = isSocketItem ? this._droppableSocketItemsPerMonsterLevel : this._droppableItemsPerMonsterLevel;
-        return cache[monsterLevel]
+        return this._droppableItemsPerMonsterLevel[monsterLevel]
             ??= (from it in this._droppableItems
                  where CanDropAtMonsterLevel(it, monsterLevel)
                        && (it.DropLevel > monsterLevel - DropLevelMaxGap)
-                       && (!isSocketItem || it.MaximumSockets > 0)
                  select it).ToList();
     }
 }

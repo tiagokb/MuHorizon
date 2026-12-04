@@ -54,7 +54,6 @@ public static class GameConfigurationTestHelper
                 item.Object.Width = (byte)(i % 4 + 1);
                 item.Object.Height = (byte)(i % 4 + 1);
                 item.Object.MaximumItemLevel = 13;
-                item.Object.MaximumSockets = dropLevel > 100 ? 5 : 0;
                 item.Object.Group = (byte)(dropLevel % 16);
                 item.Object.Number = (short)(i % 256);
 

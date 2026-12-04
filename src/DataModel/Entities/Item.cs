@@ -53,11 +53,6 @@ public partial class Item
     public virtual ICollection<ItemOfItemSet> ItemSetGroups { get; protected set; } = null!;
 
     /// <summary>
-    /// Gets or sets the socket count. This limits the amount of socket options in the <see cref="ItemOptions"/>.
-    /// </summary>
-    public int SocketCount { get; set; }
-
-    /// <summary>
     /// Gets or sets the price which was set by the player for his personal store.
     /// </summary>
     public int? StorePrice { get; set; }
@@ -78,7 +73,6 @@ public partial class Item
         this.Durability = otherItem.Durability;
         this.Level = otherItem.Level;
         this.HasSkill = otherItem.HasSkill;
-        this.SocketCount = otherItem.SocketCount;
         this.PetExperience = otherItem.PetExperience;
         if (otherItem.ItemOptions != null && otherItem.ItemOptions.Any())
         {
@@ -146,11 +140,6 @@ public partial class Item
             stringBuilder.Append("+Luck");
         }
 
-        if (this.SocketCount > 0)
-        {
-            stringBuilder.Append("+").Append(this.SocketCount).Append("S");
-        }
-
         return stringBuilder.ToString();
     }
 
@@ -204,11 +193,6 @@ public partial class Item
         if (this.ItemOptions.Any(opt => opt.ItemOption?.OptionType == ItemOptionTypes.Luck))
         {
             stringBuilder.Append("+").Append(Resources.Luck);
-        }
-
-        if (this.SocketCount > 0)
-        {
-            stringBuilder.Append("+").Append(this.SocketCount).Append(Resources.SocketAbbreviation);
         }
 
         return stringBuilder.ToString();

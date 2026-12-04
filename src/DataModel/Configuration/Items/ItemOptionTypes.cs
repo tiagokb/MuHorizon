@@ -30,11 +30,6 @@ public static class ItemOptionTypes
     public static ItemOptionType Option { get; } = new() { Name = "Option", Id = new Guid("{F193F91E-86D7-4456-ADD8-A3667E731303}") };
 
     /// <summary>
-    /// Gets the harmony option type.
-    /// </summary>
-    public static ItemOptionType HarmonyOption { get; } = new() { Name = "Jewel of Harmony Option", Id = new Guid("{0CA234F0-4A0F-4FA1-8E07-CFB89C1EC94F}") };
-
-    /// <summary>
     /// Gets the ancient option type.
     /// </summary>
     public static ItemOptionType AncientOption { get; } = new() { Name = "Ancient Option", Id = new Guid("{436D820F-6D50-429D-AF63-BB0F59567DD1}"), IsVisible = true };
@@ -43,21 +38,6 @@ public static class ItemOptionTypes
     /// Gets the ancient bonus option type.
     /// </summary>
     public static ItemOptionType AncientBonus { get; } = new() { Name = "Ancient Bonus Option", Id = new Guid("{5E2C10EF-E580-48D5-A48B-0FFCD0678966}") };
-
-    /// <summary>
-    /// Gets the guardian option type.
-    /// </summary>
-    public static ItemOptionType GuardianOption { get; } = new() { Name = "Guardian Option", Id = new Guid("{4AA95715-1ED3-453D-8D1D-093B281416CA}"), Description = "This option is added by the chaos machine with a jewel of guardian on level 380 items." };
-
-    /// <summary>
-    /// Gets the socket option type.
-    /// </summary>
-    public static ItemOptionType SocketOption { get; } = new() { Name = "Socket Option", Id = new Guid("{AAB309D3-CD97-4F77-AE1B-E9F904102502}") };
-
-    /// <summary>
-    /// Gets the socket bonus option type.
-    /// </summary>
-    public static ItemOptionType SocketBonusOption { get; } = new() { Name = "Socket Bonus Option", Id = new Guid("{43DA2C68-D6E1-4B94-ADB1-8864D92F8FB9}") };
 
     /// <summary>
     /// Gets the blue fenrir option type.

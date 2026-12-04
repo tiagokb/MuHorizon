@@ -82,17 +82,6 @@ public class SimpleItemCraftingHandler : BaseItemCraftingHandler
                     {
                         rate = (byte)(rate + this._settings.SuccessPercentageAdditionForAncientItem);
                     }
-
-                    if (this._settings.SuccessPercentageAdditionForGuardianItem != default
-                        && item.IsGuardian())
-                    {
-                        rate = (byte)(rate + this._settings.SuccessPercentageAdditionForGuardianItem);
-                    }
-
-                    if (this._settings.SuccessPercentageAdditionForSocketItem != default && item.SocketCount > 0)
-                    {
-                        rate = (byte)(rate + this._settings.SuccessPercentageAdditionForSocketItem);
-                    }
                 }
             }
 
@@ -144,7 +133,7 @@ public class SimpleItemCraftingHandler : BaseItemCraftingHandler
     }
 
     /// <inheritdoc />
-    protected override async ValueTask<List<Item>> CreateOrModifyResultItemsAsync(IList<CraftingRequiredItemLink> requiredItems, Player player, byte socketSlot, byte successRate)
+    protected override async ValueTask<List<Item>> CreateOrModifyResultItemsAsync(IList<CraftingRequiredItemLink> requiredItems, Player player, byte successRate)
     {
         var resultItems = this._settings.ResultItemSelect == ResultItemSelection.All
             ? this._settings.ResultItems

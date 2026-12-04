@@ -98,21 +98,11 @@ public class ItemPriceCalculator
         { (int)SpecialItems.Chaos, _ => 810000 },
         { (int)SpecialItems.Life, _ => 45000000 },
         { (int)SpecialItems.Creation, _ => 36000000 },
-        { (int)SpecialItems.Guardian, _ => 60000000 },
-        { (int)SpecialItems.Gemstone, _ => 18600 },
-        { (int)SpecialItems.Harmony, _ => 18600 },
-        { (int)SpecialItems.LowerRefineStone, _ => 18600 },
-        { (int)SpecialItems.HigherRefineStone, _ => 18600 },
         { (int)SpecialItems.PackedBless, item => (item.Level + 1) * 9000000 * 10 },
         { (int)SpecialItems.PackedSoul, item => (item.Level + 1) * 6000000 * 10 },
         { (int)SpecialItems.PackedChaos, item => (item.Level + 1) * 810000 * 10 },
         { (int)SpecialItems.PackedLife, item => (item.Level + 1) * 45000000 * 10 },
         { (int)SpecialItems.PackedCreation, item => (item.Level + 1) * 36000000 * 10 },
-        { (int)SpecialItems.PackedGuardian, item => (item.Level + 1) * 60000000 * 10 },
-        { (int)SpecialItems.PackedGemstone, item => (item.Level + 1) * 18600 * 10 },
-        { (int)SpecialItems.PackedHarmony, item => (item.Level + 1) * 18600 * 10 },
-        { (int)SpecialItems.PackedLowerRefineStone, item => (item.Level + 1) * 18600 * 10 },
-        { (int)SpecialItems.PackedHigherRefineStone, item => (item.Level + 1) * 18600 * 10 },
         { (int)SpecialItems.Fruits, _ => 33000000 },
         { (int)SpecialItems.LochFeather, item => item.Level == 1 ? 7500000 : 180000 },
         { (int)SpecialItems.SiegePotion, item => item.Durability() * (item.Level == 0 ? 900000 : 450000) },
@@ -225,21 +215,11 @@ public class ItemPriceCalculator
         Chaos = 0xF0C, // getId(12,15),
         Life = 0x100E, // getId(14,16),
         Creation = 0x160E, // getId(14,22),
-        Guardian = 0x1F0E, // getId(14,31),
-        Gemstone = 0x290E,
-        Harmony = 0x2A0E,
-        LowerRefineStone = 0x2B0E,
-        HigherRefineStone = 0x2C0E,
         PackedBless = 0x1E0C, // getId(12,30),
         PackedSoul = 0x1F0C, // getId(12,31),
         PackedChaos = 0x8D0C,
         PackedLife = 0x880C,
         PackedCreation = 0x890C,
-        PackedGuardian = 0x8A0C,
-        PackedGemstone = 0x8B0C,
-        PackedHarmony = 0x8C0C,
-        PackedLowerRefineStone = 0x8E0C,
-        PackedHigherRefineStone = 0x8F0C,
         Fruits = 0xF0D, // getId(13,15),
         LochFeather = 0xE0D, // getId(13,14),
         LargeHealPotion = 0x030E,
@@ -564,11 +544,6 @@ public class ItemPriceCalculator
             {
                 price += price;
             }
-        }
-
-        if (item.ItemOptions.Any(o => o.ItemOption?.OptionType == ItemOptionTypes.GuardianOption))
-        {
-            price += price * 16 / 100;
         }
 
         if (price > MaximumPrice)

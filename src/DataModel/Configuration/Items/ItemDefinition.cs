@@ -116,11 +116,6 @@ public partial class ItemDefinition
     public virtual MagicEffectDefinition? ConsumeEffect { get; set; }
 
     /// <summary>
-    /// Gets or sets the maximum number of sockets an instance of this item can have.
-    /// </summary>
-    public int MaximumSockets { get; set; }
-
-    /// <summary>
     /// Gets or sets the skill which this items adds to the skill list while wearing or which can be learned by consuming this item.
     /// TODO: Split these two usages into different properties?.
     /// </summary>

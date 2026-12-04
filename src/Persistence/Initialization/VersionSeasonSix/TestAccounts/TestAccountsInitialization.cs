@@ -33,7 +33,6 @@ public class TestAccountsInitialization : InitializerBase
         new TestAccounts.Level300(this.Context, this.GameConfiguration).Initialize();
         new TestAccounts.Level400(this.Context, this.GameConfiguration).Initialize();
         new TestAccounts.Ancient(this.Context, this.GameConfiguration).Initialize();
-        new TestAccounts.Socket(this.Context, this.GameConfiguration).Initialize();
         new TestAccounts.Quest150(this.Context, this.GameConfiguration).Initialize();
         new TestAccounts.Quest220(this.Context, this.GameConfiguration).Initialize();
         new TestAccounts.Quest400(this.Context, this.GameConfiguration).Initialize();

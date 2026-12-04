@@ -100,16 +100,6 @@ public class ItemConstants
     public static ItemIdentifier JewelOfCreation => new(22, 14);
 
     /// <summary>
-    /// Gets the identifier for the jewel of guardian.
-    /// </summary>
-    public static ItemIdentifier JewelOfGuardian => new(31, 14);
-
-    /// <summary>
-    /// Gets the identifier for the gemstone.
-    /// </summary>
-    public static ItemIdentifier Gemstone => new(41, 14);
-
-    /// <summary>
     /// Gets the identifier for the small shield potion.
     /// </summary>
     public static ItemIdentifier SmallShieldPotion => new(35, 14);
@@ -138,21 +128,6 @@ public class ItemConstants
     /// Gets the identifier for the large complex potion.
     /// </summary>
     public static ItemIdentifier LargeComplexPotion => new(40, 14);
-
-    /// <summary>
-    /// Gets the identifier for the jewel of harmony.
-    /// </summary>
-    public static ItemIdentifier JewelOfHarmony => new(42, 14);
-
-    /// <summary>
-    /// Gets the identifier for the lower refine stone.
-    /// </summary>
-    public static ItemIdentifier LowerRefineStone => new(43, 14);
-
-    /// <summary>
-    /// Gets the identifier for the higher refine stone.
-    /// </summary>
-    public static ItemIdentifier HigherRefineStone => new(44, 14);
 
     /// <summary>
     /// Gets the identifier for the wizard's ring (group 13, number 20).

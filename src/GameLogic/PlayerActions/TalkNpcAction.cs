@@ -118,7 +118,6 @@ public class TalkNpcAction
                 await this.ShowLegacyQuestDialogAsync(player).ConfigureAwait(false);
                 break;
             case NpcWindow.ChaosMachine:
-            case NpcWindow.RemoveJohOption:
                 await player.InvokeViewPlugInAsync<IOpenNpcWindowPlugIn>(p => p.OpenNpcWindowAsync(npcStats.NpcWindow)).ConfigureAwait(false);
                 break;
             default:

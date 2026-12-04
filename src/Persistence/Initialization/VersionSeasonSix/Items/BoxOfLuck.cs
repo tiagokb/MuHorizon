@@ -953,7 +953,6 @@ internal class BoxOfLuck : InitializerBase
         this.AddDropItem(blueBox, 14, 14); // Jewel of Soul
         this.AddDropItem(blueBox, 14, 16); // Jewel of Life
         this.AddDropItem(blueBox, 14, 22); // Jewel of Creation
-        this.AddDropItem(blueBox, 14, 42); // Jewel of Harmony
 
         var blueBoxExc = this.Context.CreateNew<ItemDropItemGroup>();
         blueBoxExc.ItemType = SpecialItemType.Excellent;
@@ -1016,7 +1015,6 @@ internal class BoxOfLuck : InitializerBase
         this.AddDropItem(deepBlueBox, 14, 14); // Jewel of Soul
         this.AddDropItem(deepBlueBox, 14, 16); // Jewel of Life
         this.AddDropItem(deepBlueBox, 14, 22); // Jewel of Creation
-        this.AddDropItem(deepBlueBox, 14, 42); // Jewel of Harmony
 
         var deepBlueBoxExc = this.Context.CreateNew<ItemDropItemGroup>();
         deepBlueBoxExc.ItemType = SpecialItemType.Excellent;

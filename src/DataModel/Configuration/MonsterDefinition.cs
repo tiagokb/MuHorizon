@@ -72,21 +72,6 @@ public enum NpcWindow
     CastleSeniorNPC,
 
     /// <summary>
-    /// The elphis refinery window.
-    /// </summary>
-    ElphisRefinery,
-
-    /// <summary>
-    /// The refine stone making window.
-    /// </summary>
-    RefineStoneMaking,
-
-    /// <summary>
-    /// The jewel of harmony option removal window.
-    /// </summary>
-    RemoveJohOption,
-
-    /// <summary>
     /// The illusion temple window.
     /// </summary>
     IllusionTemple,
@@ -100,16 +85,6 @@ public enum NpcWindow
     /// The cherry blossom branches assembly window.
     /// </summary>
     CherryBlossomBranchesAssembly,
-
-    /// <summary>
-    /// The seed master window.
-    /// </summary>
-    SeedMaster,
-
-    /// <summary>
-    /// The seed researcher window.
-    /// </summary>
-    SeedResearcher,
 
     /// <summary>
     /// The stat reinitializer window.

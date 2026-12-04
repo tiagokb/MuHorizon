@@ -20,8 +20,7 @@ public class ItemCraftAction
     /// </summary>
     /// <param name="player">The player.</param>
     /// <param name="mixTypeId">The mix type identifier.</param>
-    /// <param name="socketSlot">The socket slot.</param>
-    public async ValueTask MixItemsAsync(Player player, byte mixTypeId, byte socketSlot)
+    public async ValueTask MixItemsAsync(Player player, byte mixTypeId)
     {
         var npcStats = player.OpenedNpc?.Definition;
 
@@ -36,7 +35,7 @@ public class ItemCraftAction
         (CraftingResult, Item?) result;
         try
         {
-            result = await craftingHandler.DoMixAsync(player, socketSlot).ConfigureAwait(false);
+            result = await craftingHandler.DoMixAsync(player).ConfigureAwait(false);
         }
         catch
         {

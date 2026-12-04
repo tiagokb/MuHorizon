@@ -19,7 +19,7 @@ using static ItemSerializerHelper;
 /// <summary>
 /// This item serializer is used to serialize the item data to the data packets.
 /// At the moment, each item is serialized into a 12-byte long part of an array:
-/// Byte Order: ItemCode Options Dura Exe Ancient Kind/380Opt HarmonyOpt Socket1 Socket2 Socket3 Socket4 Socket5.
+/// Byte Order: ItemCode Options Dura Exe Ancient Kind, then 6 unused bytes (formerly harmony and sockets).
 /// </summary>
 [Guid("3607902F-C7A8-40D0-823A-186F3BF630C7")]
 [PlugIn]
@@ -32,8 +32,6 @@ public class ItemSerializer : IItemSerializer
     private const byte SkillFlag = 128;
 
     private const byte LevelMask = 0x78;
-
-    private const byte GuardianOptionFlag = 0x08;
 
     private const byte AncientBonusLevelMask = 0b1100;
     private const byte AncientDiscriminatorMask = 0b0011;
@@ -112,13 +110,8 @@ public class ItemSerializer : IItemSerializer
         }
 
         target[5] = (byte)(item.Definition.Group << 4);
-        if (item.ItemOptions.Any(o => o.ItemOption?.OptionType == ItemOptionTypes.GuardianOption))
-        {
-            target[5] |= GuardianOptionFlag;
-        }
-
-        target[6] = (byte)(GetHarmonyByte(item) | GetSocketBonusByte(item));
-        SetSocketBytes(target.Slice(7, MaximumSockets), item);
+        target[6] = 0;
+        target.Slice(7, 5).Fill(NoSocket);
 
         return this.NeededSpace;
     }
@@ -155,22 +148,10 @@ public class ItemSerializer : IItemSerializer
         ReadLuckOption(array[1], persistenceContext, item);
         ReadNormalOption(array, persistenceContext, item);
         ReadAncientOption(array[4], persistenceContext, item);
-        ReadLevel380Option(array[5], persistenceContext, item);
         if (item.Definition.PossibleItemOptions.Any(o => o.PossibleOptions.Any(p => p.OptionType == ItemOptionTypes.BlackFenrir)))
         {
             ReadFenrirOptions(array[3], persistenceContext, item);
         }
-
-        if (item.Definition.MaximumSockets == 0)
-        {
-            AddHarmonyOption(array[6], persistenceContext, item);
-        }
-        else
-        {
-            ReadSocketBonus(array[6], persistenceContext, item);
-        }
-
-        ReadSockets(array.Slice(7), persistenceContext, item);
         return item;
     }
 
@@ -235,15 +216,5 @@ public class ItemSerializer : IItemSerializer
         var bonusLevel = (ancientByte & AncientBonusLevelMask) >> 2;
         var setDiscriminator = ancientByte & AncientDiscriminatorMask;
         AddAncientOption(setDiscriminator, bonusLevel, persistenceContext, item);
-    }
-
-    private static void ReadLevel380Option(byte option380Byte, IContext persistenceContext, Item item)
-    {
-        if ((option380Byte & GuardianOptionFlag) == 0)
-        {
-            return;
-        }
-
-        AddLevel380Option(persistenceContext, item);
     }
 }

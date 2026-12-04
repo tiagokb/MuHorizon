@@ -36,9 +36,6 @@ public class ItemSerializerExtended : IItemSerializer
         HasSkill = 0x04,
         HasExcellent = 0x08,
         HasAncient = 0x10,
-        HasHarmony = 0x20,
-        HasGuardian = 0x40,
-        HasSockets = 0x80,
     }
 
     /// <inheritdoc/>
@@ -79,18 +76,6 @@ public class ItemSerializerExtended : IItemSerializer
             {
                 targetStruct.AncientBonusLevel = (byte)ancientBonus.Level;
             }
-        }
-
-        if (targetStruct.Options.HasFlag(OptionFlags.HasHarmony))
-        {
-            targetStruct.Harmony = GetHarmonyByte(item);
-        }
-
-        if (targetStruct.Options.HasFlag(OptionFlags.HasSockets))
-        {
-            targetStruct.SocketCount = (byte)item.SocketCount;
-            targetStruct.SocketBonus = GetSocketBonusByte(item);
-            SetSocketBytes(targetStruct.Sockets, item);
         }
 
         return targetStruct.Length;
@@ -138,22 +123,6 @@ public class ItemSerializerExtended : IItemSerializer
             AddAncientOption(itemStruct.AncientDiscriminator, itemStruct.AncientBonusLevel, persistenceContext, item);
         }
 
-        if (itemStruct.Options.HasFlag(OptionFlags.HasHarmony))
-        {
-            AddHarmonyOption(itemStruct.Harmony, persistenceContext, item);
-        }
-
-        if (itemStruct.Options.HasFlag(OptionFlags.HasGuardian))
-        {
-            AddLevel380Option(persistenceContext, item);
-        }
-
-        if (itemStruct.Options.HasFlag(OptionFlags.HasSockets))
-        {
-            ReadSocketBonus(itemStruct.SocketBonus, persistenceContext, item);
-            ReadSockets(itemStruct.Sockets, persistenceContext, item);
-        }
-
         return item;
     }
 
@@ -184,24 +153,9 @@ public class ItemSerializerExtended : IItemSerializer
             result |= OptionFlags.HasExcellent;
         }
 
-        if (item.ItemOptions.Any(o => o.ItemOption?.OptionType == ItemOptionTypes.HarmonyOption))
-        {
-            result |= OptionFlags.HasHarmony;
-        }
-
         if (item.ItemSetGroups.Any(set => set.AncientSetDiscriminator != 0))
         {
             result |= OptionFlags.HasAncient;
-        }
-
-        if (item.ItemOptions.Any(o => o.ItemOption?.OptionType == ItemOptionTypes.GuardianOption))
-        {
-            result |= OptionFlags.HasGuardian;
-        }
-
-        if (item.SocketCount > 0)
-        {
-            result |= OptionFlags.HasSockets;
         }
 
         return result;
@@ -219,21 +173,14 @@ public class ItemSerializerExtended : IItemSerializer
     ///     HasSkill
     ///     HasExc
     ///     HasAnc
-    ///     HasGuardian
-    ///     HasHarmony
-    ///     HasSockets
     ///   Optional, depending on Flags:
     ///     Opt_Lvl 4 bit
     ///     Opt_Typ 4 bit
     ///     Exc:    8 bit
     ///     Anc_Dis 4 bit
     ///     Anc_Bon 4 bit
-    ///     Harmony 8 bit
-    ///     Soc_Bon 4 bit
-    ///     Soc_Cnt 4 bit
-    ///     Sockets n * 8 bit
     ///
-    ///  Total: 5 ~ 15 bytes.
+    ///  Total: 5 ~ 8 bytes.
     /// </summary>
     private readonly ref struct ItemStruct(Span<byte> data)
     {
@@ -333,33 +280,6 @@ public class ItemSerializerExtended : IItemSerializer
             }
         }
 
-        public byte Harmony
-        {
-            get => this.Options.HasFlag(OptionFlags.HasHarmony) ? this._data[this.HarmonyIndex] : default;
-            set => this._data[this.HarmonyIndex] = value;
-        }
-
-        public byte SocketBonus
-        {
-            get => this.Options.HasFlag(OptionFlags.HasSockets) ? (byte)((this._data[this.SocketStartIndex] & 0xF0) >> 4) : default;
-            set
-            {
-                value = (byte)((value & 0xF) << 4);
-                value |= (byte)(this._data[this.SocketStartIndex] & 0xF);
-                this._data[this.SocketStartIndex] = value;
-            }
-        }
-
-        public byte SocketCount
-        {
-            get => this.Options.HasFlag(OptionFlags.HasSockets) ? (byte)(this._data[this.SocketStartIndex] & 0xF) : default;
-            set => this._data[this.SocketStartIndex] = (byte)((this._data[this.SocketStartIndex] & 0xF0) | (value & 0xF));
-        }
-
-        public Span<byte> Sockets => this.Options.HasFlag(OptionFlags.HasSockets)
-            ? this._data.Slice(this.SocketStartIndex + 1, this.SocketCount)
-            : [];
-
         public int Length
         {
             get
@@ -380,17 +300,6 @@ public class ItemSerializerExtended : IItemSerializer
                     size++;
                 }
 
-                if (this.Options.HasFlag(OptionFlags.HasHarmony))
-                {
-                    size++;
-                }
-
-                if (this.Options.HasFlag(OptionFlags.HasSockets))
-                {
-                    size++;
-                    size += this.SocketCount;
-                }
-
                 return size;
             }
         }
@@ -400,9 +309,5 @@ public class ItemSerializerExtended : IItemSerializer
         private int ExcellentIndex => this.Options.HasFlag(OptionFlags.HasExcellent) ? this.AdditionalOptionIndex + 1 : this.AdditionalOptionIndex;
 
         private int AncientIndex => this.Options.HasFlag(OptionFlags.HasAncient) ? this.ExcellentIndex + 1 : this.ExcellentIndex;
-
-        private int HarmonyIndex => this.Options.HasFlag(OptionFlags.HasHarmony) ? this.AncientIndex + 1 : this.AncientIndex;
-
-        private int SocketStartIndex => this.Options.HasFlag(OptionFlags.HasSockets) ? this.HarmonyIndex + 1 : this.HarmonyIndex;
     }
 }

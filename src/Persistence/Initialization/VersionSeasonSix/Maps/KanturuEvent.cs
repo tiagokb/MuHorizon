@@ -46,12 +46,6 @@ internal class KanturuEvent : BaseMapInitializer
     }
 
     /// <inheritdoc/>
-    protected override IEnumerable<MonsterSpawnArea> CreateNpcSpawns()
-    {
-        yield return this.CreateMonsterSpawn(1, this.GameConfiguration.Monsters.First(m => m.Number == 368), 77, 177, Direction.SouthWest); // Elpis NPC
-    }
-
-    /// <inheritdoc/>
     protected override IEnumerable<MonsterSpawnArea> CreateMonsterSpawns()
     {
         var laserTrap = this.GameConfiguration.Monsters.First(m => m.Number == 106);

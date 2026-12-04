@@ -49,7 +49,6 @@ public class ChaosMixes : InitializerBase
         chaosGoblin.ItemCraftings.Add(this.BloodCastleTicketCrafting());
         chaosGoblin.ItemCraftings.Add(this.DevilSquareTicketCrafting());
         chaosGoblin.ItemCraftings.Add(this.IllusionTempleTicketCrafting());
-        chaosGoblin.ItemCraftings.Add(this.LifeStoneCrafting());
         chaosGoblin.ItemCraftings.Add(this.SmallShieldPotionCrafting());
         chaosGoblin.ItemCraftings.Add(this.MediumShieldPotionCrafting());
         chaosGoblin.ItemCraftings.Add(this.LargeShieldPotionCrafting());
@@ -62,21 +61,11 @@ public class ChaosMixes : InitializerBase
         chaosGoblin.ItemCraftings.Add(this.SecondWingsCrafting());
         chaosGoblin.ItemCraftings.Add(this.ThirdWingsStage1Crafting());
         chaosGoblin.ItemCraftings.Add(this.ThirdWingsStage2Crafting());
-        chaosGoblin.ItemCraftings.Add(this.Level380OptionCrafting());
         chaosGoblin.ItemCraftings.Add(this.SecromiconCrafting());
-
-        var elphis = this.GameConfiguration.Monsters.Single(m => m.NpcWindow == NpcWindow.ElphisRefinery);
-        elphis.ItemCraftings.Add(this.GemstoneRefinery());
 
         var petTrainer = this.GameConfiguration.Monsters.Single(m => m.NpcWindow == NpcWindow.PetTrainer);
         petTrainer.ItemCraftings.Add(this.DarkHorseCrafting());
         petTrainer.ItemCraftings.Add(this.DarkRavenCrafting());
-
-        var osbourne = this.GameConfiguration.Monsters.Single(m => m.NpcWindow == NpcWindow.RefineStoneMaking);
-        osbourne.ItemCraftings.Add(this.RefineStoneCrafting());
-
-        var jerridon = this.GameConfiguration.Monsters.Single(m => m.NpcWindow == NpcWindow.RemoveJohOption);
-        jerridon.ItemCraftings.Add(this.RestoreItemCrafting());
 
         var cherryBlossomSpirit = this.GameConfiguration.Monsters.Single(m => m.NpcWindow == NpcWindow.CherryBlossomBranchesAssembly);
         cherryBlossomSpirit.ItemCraftings.Add(this.CherryBlossomEventCrafting());
@@ -95,8 +84,6 @@ public class ChaosMixes : InitializerBase
         craftingSettings.SuccessPercentageAdditionForLuck = 25;
         craftingSettings.SuccessPercentageAdditionForExcellentItem = -10;
         craftingSettings.SuccessPercentageAdditionForAncientItem = -10;
-        craftingSettings.SuccessPercentageAdditionForGuardianItem = -10;
-        craftingSettings.SuccessPercentageAdditionForSocketItem = -20;
 
         // Requirements:
         var item = this.Context.CreateNew<ItemCraftingRequiredItem>();
@@ -712,31 +699,6 @@ public class ChaosMixes : InitializerBase
         return potionCrafting;
     }
 
-    private ItemCrafting GemstoneRefinery()
-    {
-        var crafting = this.Context.CreateNew<ItemCrafting>();
-        crafting.Name = "Gemstone Refinery";
-        crafting.Number = 33;
-        crafting.SimpleCraftingSettings = this.Context.CreateNew<SimpleCraftingSettings>();
-        crafting.SimpleCraftingSettings.SuccessPercent = 80;
-
-        // Requirements:
-        var gemstone = this.Context.CreateNew<ItemCraftingRequiredItem>();
-        gemstone.MinimumAmount = 1;
-        gemstone.MaximumAmount = 1;
-        gemstone.SuccessResult = MixResult.Disappear;
-        gemstone.FailResult = MixResult.Disappear;
-        gemstone.PossibleItems.Add(this.GameConfiguration.Items.First(i => i.Name == "Gemstone"));
-        crafting.SimpleCraftingSettings.RequiredItems.Add(gemstone);
-
-        // Result:
-        var harmony = this.Context.CreateNew<ItemCraftingResultItem>();
-        harmony.ItemDefinition = this.GameConfiguration.Items.First(i => i.Name == "Jewel of Harmony");
-        crafting.SimpleCraftingSettings.ResultItems.Add(harmony);
-
-        return crafting;
-    }
-
     private ItemCrafting DinorantCrafting()
     {
         var crafting = this.Context.CreateNew<ItemCrafting>();
@@ -987,49 +949,6 @@ public class ChaosMixes : InitializerBase
         return crafting;
     }
 
-    private ItemCrafting LifeStoneCrafting()
-    {
-        var crafting = this.Context.CreateNew<ItemCrafting>();
-        crafting.Name = "Life Stone";
-        crafting.Number = 17;
-        var craftingSettings = this.Context.CreateNew<SimpleCraftingSettings>();
-        craftingSettings.Money = 5_000_000;
-        craftingSettings.SuccessPercent = 100;
-        crafting.SimpleCraftingSettings = craftingSettings;
-
-        var guardian = this.Context.CreateNew<ItemCraftingRequiredItem>();
-        guardian.PossibleItems.Add(this.GameConfiguration.Items.First(i => i.Name == "Jewel of Guardian"));
-        guardian.MinimumAmount = 1;
-        guardian.MaximumAmount = 1;
-        craftingSettings.RequiredItems.Add(guardian);
-
-        var bless = this.Context.CreateNew<ItemCraftingRequiredItem>();
-        bless.PossibleItems.Add(this.GameConfiguration.Items.First(i => i.Name == "Jewel of Bless"));
-        bless.MinimumAmount = 5;
-        bless.MaximumAmount = 5;
-        craftingSettings.RequiredItems.Add(bless);
-
-        var soul = this.Context.CreateNew<ItemCraftingRequiredItem>();
-        soul.PossibleItems.Add(this.GameConfiguration.Items.First(i => i.Name == "Jewel of Soul"));
-        soul.MinimumAmount = 5;
-        soul.MaximumAmount = 5;
-        craftingSettings.RequiredItems.Add(soul);
-
-        var chaos = this.Context.CreateNew<ItemCraftingRequiredItem>();
-        chaos.PossibleItems.Add(this.GameConfiguration.Items.First(i => i.Name == "Jewel of Chaos"));
-        chaos.MinimumAmount = 1;
-        chaos.MaximumAmount = 1;
-        craftingSettings.RequiredItems.Add(chaos);
-
-        // Result:
-        var lifeStone = this.Context.CreateNew<ItemCraftingResultItem>();
-        lifeStone.ItemDefinition = this.GameConfiguration.Items.First(i => i.Name == "Life Stone");
-        lifeStone.Durability = 1;
-        craftingSettings.ResultItems.Add(lifeStone);
-
-        return crafting;
-    }
-
     private ItemCrafting FenrirStage1Crafting()
     {
         var crafting = this.Context.CreateNew<ItemCrafting>();
@@ -1149,114 +1068,6 @@ public class ChaosMixes : InitializerBase
         crafting.Name = "Fenrir Upgrade (Stage 4)";
         crafting.Number = 28;
         crafting.ItemCraftingHandlerClassName = typeof(FenrirUpgradeCrafting).FullName!;
-        return crafting;
-    }
-
-    private ItemCrafting RefineStoneCrafting()
-    {
-        var crafting = this.Context.CreateNew<ItemCrafting>();
-        crafting.Name = "Refine Stone";
-        crafting.Number = 34;
-        crafting.ItemCraftingHandlerClassName = typeof(RefineStoneCrafting).FullName!;
-        var craftingSettings = this.Context.CreateNew<SimpleCraftingSettings>();
-        crafting.SimpleCraftingSettings = craftingSettings;
-        craftingSettings.SuccessPercent = 100; // It will be handled when creating the stones.
-
-        var randomExcItem = this.Context.CreateNew<ItemCraftingRequiredItem>();
-        randomExcItem.MinimumAmount = 0;
-        randomExcItem.MaximumAmount = 32;
-        randomExcItem.MaximumItemLevel = 15;
-        randomExcItem.Reference = GameLogic.PlayerActions.Craftings.RefineStoneCrafting.HigherRefineStoneReference;
-        randomExcItem.RequiredItemOptions.Add(this.GameConfiguration.ItemOptionTypes.First(o => o == ItemOptionTypes.Excellent));
-        craftingSettings.RequiredItems.Add(randomExcItem);
-
-        var randomItem = this.Context.CreateNew<ItemCraftingRequiredItem>();
-        randomItem.MinimumAmount = 0;
-        randomItem.MaximumAmount = 32;
-        randomItem.MaximumItemLevel = 15;
-        randomItem.Reference = GameLogic.PlayerActions.Craftings.RefineStoneCrafting.LowerRefineStoneReference;
-        craftingSettings.RequiredItems.Add(randomItem);
-
-        return crafting;
-    }
-
-    private ItemCrafting RestoreItemCrafting()
-    {
-        var crafting = this.Context.CreateNew<ItemCrafting>();
-        crafting.Name = "Restore Item (Remove JOH Option)";
-        crafting.Number = 35;
-        crafting.ItemCraftingHandlerClassName = typeof(RestoreItemCrafting).FullName!;
-        var craftingSettings = this.Context.CreateNew<SimpleCraftingSettings>();
-        crafting.SimpleCraftingSettings = craftingSettings;
-        craftingSettings.SuccessPercent = 100;
-
-        var randomItem = this.Context.CreateNew<ItemCraftingRequiredItem>();
-        randomItem.MinimumAmount = 1;
-        randomItem.MaximumAmount = 1;
-        randomItem.MaximumItemLevel = 15;
-        randomItem.RequiredItemOptions.Add(this.GameConfiguration.ItemOptionTypes.First(o => o == ItemOptionTypes.HarmonyOption));
-        randomItem.FailResult = MixResult.StaysAsIs; // It's never failing, but we set it just in case.
-        randomItem.SuccessResult = MixResult.StaysAsIs;
-        craftingSettings.RequiredItems.Add(randomItem);
-
-        return crafting;
-    }
-
-    private ItemCrafting Level380OptionCrafting()
-    {
-        var crafting = this.Context.CreateNew<ItemCrafting>();
-        crafting.Name = "Guardian Option (Level 380)";
-        crafting.Number = 36;
-        crafting.ItemCraftingHandlerClassName = typeof(GuardianOptionCrafting).FullName!;
-        var craftingSettings = this.Context.CreateNew<SimpleCraftingSettings>();
-        crafting.SimpleCraftingSettings = craftingSettings;
-        craftingSettings.Money = 10_000_000;
-
-        var randomItem4To6 = this.Context.CreateNew<ItemCraftingRequiredItem>();
-        randomItem4To6.MaximumAmount = 1;
-        randomItem4To6.MinimumItemLevel = 4;
-        randomItem4To6.MaximumItemLevel = 6;
-        randomItem4To6.AddPercentage = 50;
-        randomItem4To6.FailResult = MixResult.StaysAsIs;
-        randomItem4To6.SuccessResult = MixResult.StaysAsIs;
-        randomItem4To6.Reference = GuardianOptionCrafting.ItemReference;
-        randomItem4To6.RequiredItemOptions.Add(this.GameConfiguration.ItemOptionTypes.First(o => o == ItemOptionTypes.Option));
-        craftingSettings.RequiredItems.Add(randomItem4To6);
-
-        var randomItem7To9 = this.Context.CreateNew<ItemCraftingRequiredItem>();
-        randomItem7To9.MaximumAmount = 1;
-        randomItem7To9.MinimumItemLevel = 7;
-        randomItem7To9.MaximumItemLevel = 9;
-        randomItem7To9.AddPercentage = 60;
-        randomItem7To9.FailResult = MixResult.StaysAsIs;
-        randomItem7To9.SuccessResult = MixResult.StaysAsIs;
-        randomItem7To9.Reference = GuardianOptionCrafting.ItemReference;
-        randomItem7To9.RequiredItemOptions.Add(this.GameConfiguration.ItemOptionTypes.First(o => o == ItemOptionTypes.Option));
-        craftingSettings.RequiredItems.Add(randomItem7To9);
-
-        var randomItem10To15 = this.Context.CreateNew<ItemCraftingRequiredItem>();
-        randomItem10To15.MaximumAmount = 1;
-        randomItem10To15.MinimumItemLevel = 10;
-        randomItem10To15.MaximumItemLevel = 15;
-        randomItem10To15.AddPercentage = 70;
-        randomItem10To15.FailResult = MixResult.StaysAsIs;
-        randomItem10To15.SuccessResult = MixResult.StaysAsIs;
-        randomItem10To15.Reference = GuardianOptionCrafting.ItemReference;
-        randomItem10To15.RequiredItemOptions.Add(this.GameConfiguration.ItemOptionTypes.First(o => o == ItemOptionTypes.Option));
-        craftingSettings.RequiredItems.Add(randomItem10To15);
-
-        var harmony = this.Context.CreateNew<ItemCraftingRequiredItem>();
-        harmony.PossibleItems.Add(this.GameConfiguration.Items.First(i => i.Name == "Jewel of Harmony"));
-        harmony.MinimumAmount = 1;
-        harmony.MaximumAmount = 1;
-        craftingSettings.RequiredItems.Add(harmony);
-
-        var guardian = this.Context.CreateNew<ItemCraftingRequiredItem>();
-        guardian.PossibleItems.Add(this.GameConfiguration.Items.First(i => i.Name == "Jewel of Guardian"));
-        guardian.MinimumAmount = 1;
-        guardian.MaximumAmount = 1;
-        craftingSettings.RequiredItems.Add(guardian);
-
         return crafting;
     }
 

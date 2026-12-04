@@ -182,23 +182,6 @@ public class ItemConsumptionTest
     }
 
     /// <summary>
-    /// Tests the jewel of harmony consume.
-    /// </summary>
-    public void JewelOfHarmony()
-    {
-        Assert.That(true, Is.False);
-    }
-
-    /// <summary>
-    /// Tests the refine stone consume.
-    /// </summary>
-    public void RefineStone()
-    {
-        // refine stone consume handler is not implemented yet
-        Assert.That(true, Is.False);
-    }
-
-    /// <summary>
     /// Tests the complex potion consume.
     /// </summary>
     public void ComplexPotion()

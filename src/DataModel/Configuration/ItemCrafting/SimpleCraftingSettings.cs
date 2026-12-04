@@ -76,16 +76,6 @@ public partial class SimpleCraftingSettings
     public int SuccessPercentageAdditionForAncientItem { get; set; }
 
     /// <summary>
-    /// Gets or sets the success percentage addition for a "380 item" which gets modified.
-    /// </summary>
-    public int SuccessPercentageAdditionForGuardianItem { get; set; }
-
-    /// <summary>
-    /// Gets or sets the success percentage addition for a socket item which gets modified.
-    /// </summary>
-    public int SuccessPercentageAdditionForSocketItem { get; set; }
-
-    /// <summary>
     /// Gets or sets the chance in percent of getting the luck option in the random result item.
     /// </summary>
     public byte ResultItemLuckOptionChance { get; set; }

@@ -143,33 +143,8 @@ public abstract class ItemUpgradeConsumeHandlerPlugIn : ItemModifyConsumeHandler
             }
 
             var optionLink = persistenceContext.CreateNew<ItemOptionLink>();
-            if (this.Configuration.OptionType == ItemOptionTypes.HarmonyOption)
-            {
-                // Str and agi reduction options are not always applicable, and so should be removed from the pool
-                if (!item.Definition.Requirements.Any(r => r.Attribute == Stats.TotalStrengthRequirementValue)
-                    && possibleOptions.FirstOrDefault(po => po.LevelDependentOptions
-                        .Any(ldo => ldo.PowerUpDefinition?.TargetAttribute == Stats.RequiredStrengthReduction)) is { } strReductOpt)
-                {
-                    possibleOptions.Remove(strReductOpt);
-                }
-
-                if (!item.Definition.Requirements.Any(r => r.Attribute == Stats.TotalAgilityRequirementValue)
-                    && possibleOptions.FirstOrDefault(po => po.LevelDependentOptions
-                        .Any(ldo => ldo.PowerUpDefinition?.TargetAttribute == Stats.RequiredAgilityReduction)) is { } agiReductOpt)
-                {
-                    possibleOptions.Remove(agiReductOpt);
-                }
-
-                optionLink.ItemOption = possibleOptions.SelectWeightedRandom(possibleOptions.Select(po => (int)po.Weight));
-                optionLink.Level = optionLink.ItemOption?.LevelDependentOptions.Select(ldo => ldo.Level).Min() ?? 0;
-            }
-            else
-            {
-                // ItemOptionTypes.Option
-                optionLink.ItemOption = possibleOptions.SelectRandom();
-                optionLink.Level = 1;
-            }
-
+            optionLink.ItemOption = possibleOptions.SelectRandom();
+            optionLink.Level = 1;
             item.ItemOptions.Add(optionLink);
         }
 

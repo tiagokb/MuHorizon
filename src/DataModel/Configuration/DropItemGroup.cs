@@ -33,11 +33,6 @@ public enum SpecialItemType
     RandomItem,
 
     /// <summary>
-    /// The socket item special item type.
-    /// </summary>
-    SocketItem,
-
-    /// <summary>
     /// The money special item type.
     /// </summary>
     Money,

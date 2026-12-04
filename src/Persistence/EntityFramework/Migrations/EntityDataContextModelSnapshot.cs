@@ -1295,9 +1295,6 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                     b.Property<int>("SubOptionType")
                         .HasColumnType("integer");
 
-                    b.Property<byte>("Weight")
-                        .HasColumnType("smallint");
-
                     b.HasKey("Id");
 
                     b.HasIndex("ItemOptionDefinitionId");
@@ -1335,9 +1332,6 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                         .HasColumnType("smallint");
 
                     b.Property<int>("PetExperience")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("SocketCount")
                         .HasColumnType("integer");
 
                     b.Property<int?>("StorePrice")
@@ -1612,9 +1606,6 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
 
                     b.Property<byte>("MaximumItemLevel")
                         .HasColumnType("smallint");
-
-                    b.Property<int>("MaximumSockets")
-                        .HasColumnType("integer");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -3079,13 +3070,7 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.Migrations
                     b.Property<int>("SuccessPercentageAdditionForExcellentItem")
                         .HasColumnType("integer");
 
-                    b.Property<int>("SuccessPercentageAdditionForGuardianItem")
-                        .HasColumnType("integer");
-
                     b.Property<int>("SuccessPercentageAdditionForLuck")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("SuccessPercentageAdditionForSocketItem")
                         .HasColumnType("integer");
 
                     b.HasKey("Id");

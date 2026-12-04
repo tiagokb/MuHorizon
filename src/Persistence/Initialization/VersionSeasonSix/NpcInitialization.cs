@@ -464,36 +464,6 @@ internal partial class NpcInitialization : Version095d.NpcInitialization
 
         {
             var def = this.Context.CreateNew<MonsterDefinition>();
-            def.Number = 368;
-            def.Designation = "Elphis";
-            def.NpcWindow = NpcWindow.ElphisRefinery;
-            def.ObjectKind = NpcObjectKind.PassiveNpc;
-            this.GameConfiguration.Monsters.Add(def);
-            def.SetGuid(def.Number);
-        }
-
-        {
-            var def = this.Context.CreateNew<MonsterDefinition>();
-            def.Number = 369;
-            def.Designation = "Osbourne";
-            def.NpcWindow = NpcWindow.RefineStoneMaking;
-            def.ObjectKind = NpcObjectKind.PassiveNpc;
-            this.GameConfiguration.Monsters.Add(def);
-            def.SetGuid(def.Number);
-        }
-
-        {
-            var def = this.Context.CreateNew<MonsterDefinition>();
-            def.Number = 370;
-            def.Designation = "Jerridon";
-            def.NpcWindow = NpcWindow.RemoveJohOption;
-            def.ObjectKind = NpcObjectKind.PassiveNpc;
-            this.GameConfiguration.Monsters.Add(def);
-            def.SetGuid(def.Number);
-        }
-
-        {
-            var def = this.Context.CreateNew<MonsterDefinition>();
             def.Number = 404;
             def.Designation = "MU Allies";
             def.ObjectKind = NpcObjectKind.PassiveNpc;
@@ -585,26 +555,6 @@ internal partial class NpcInitialization : Version095d.NpcInitialization
             var def = this.Context.CreateNew<MonsterDefinition>();
             def.Number = 451;
             def.Designation = "Cherry Blossom Tree";
-            def.ObjectKind = NpcObjectKind.PassiveNpc;
-            this.GameConfiguration.Monsters.Add(def);
-            def.SetGuid(def.Number);
-        }
-
-        {
-            var def = this.Context.CreateNew<MonsterDefinition>();
-            def.Number = 452;
-            def.Designation = "Seed Master";
-            def.NpcWindow = NpcWindow.SeedMaster;
-            def.ObjectKind = NpcObjectKind.PassiveNpc;
-            this.GameConfiguration.Monsters.Add(def);
-            def.SetGuid(def.Number);
-        }
-
-        {
-            var def = this.Context.CreateNew<MonsterDefinition>();
-            def.Number = 453;
-            def.Designation = "Seed Researcher";
-            def.NpcWindow = NpcWindow.SeedResearcher;
             def.ObjectKind = NpcObjectKind.PassiveNpc;
             this.GameConfiguration.Monsters.Add(def);
             def.SetGuid(def.Number);

@@ -32,14 +32,6 @@ public class ItemViewModel : INotifyPropertyChanged
         this.Item = item ?? throw new ArgumentNullException(nameof(item));
         var excellentOptions = new ItemOptionList(ItemOptionTypes.Excellent, item, persistenceContext);
         var wingOptions = new ItemOptionList(ItemOptionTypes.Wing, item, persistenceContext);
-        this.Sockets = new List<SocketViewModel>(
-            Enumerable.Range(0, this.Definition?.MaximumSockets ?? 0)
-                .Select(i =>
-                {
-                    var socket = new SocketViewModel(item, this._persistenceContext, i, this.PossibleSocketOptions);
-                    socket.OptionChanged += this.OnSocketOptionChanged;
-                    return socket;
-                }));
 
         excellentOptions.ListChanged += (_, _) => this.OnPropertyChanged(nameof(this.ExcellentOptions));
         wingOptions.ListChanged += (_, _) => this.OnPropertyChanged(nameof(this.WingOptions));
@@ -200,39 +192,6 @@ public class ItemViewModel : INotifyPropertyChanged
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether this item has guardian option.
-    /// </summary>
-    public bool HasGuardianOption
-    {
-        get => this.Item.ItemOptions.Any(io => io.ItemOption?.OptionType == ItemOptionTypes.GuardianOption);
-        set
-        {
-            if (this.HasGuardianOption == value)
-            {
-                return;
-            }
-
-            foreach (var optionLink in this.Item.ItemOptions.Where(io => io.ItemOption?.OptionType == ItemOptionTypes.GuardianOption))
-            {
-                this.Item.ItemOptions.Remove(optionLink);
-                this._persistenceContext.DeleteAsync(optionLink).AsTask().WaitAndUnwrapException();
-            }
-
-            if (value && this.PossibleGuardianOption is { } guardianOption)
-            {
-                foreach (var option in guardianOption.PossibleOptions)
-                {
-                    var optionLink = this._persistenceContext.CreateNew<ItemOptionLink>();
-                    optionLink.ItemOption = option;
-                    this.Item.ItemOptions.Add(optionLink);
-                }
-            }
-
-            this.OnPropertyChanged();
-        }
-    }
-
-    /// <summary>
     /// Gets the possible luck option.
     /// </summary>
     public IncreasableItemOption? PossibleLuckOption
@@ -274,82 +233,6 @@ public class ItemViewModel : INotifyPropertyChanged
             else
             {
                 var optionLink = this.NormalOptionLink;
-                if (optionLink is null)
-                {
-                    optionLink = this._persistenceContext.CreateNew<ItemOptionLink>();
-                    this.Item.ItemOptions.Add(optionLink);
-                }
-
-                optionLink.ItemOption = value;
-            }
-        }
-    }
-
-    /// <summary>
-    /// Gets the normal option link, if available.
-    /// </summary>
-    public ItemOptionLink? HarmonyOptionLink => this.Item.ItemOptions.FirstOrDefault(io => io.ItemOption?.OptionType == ItemOptionTypes.HarmonyOption);
-
-    /// <summary>
-    /// Gets or sets the normal option, if assigned.
-    /// </summary>
-    public IncreasableItemOption? HarmonyOption
-    {
-        get => this.HarmonyOptionLink?.ItemOption;
-        set
-        {
-            if (this.HarmonyOption == value)
-            {
-                return;
-            }
-
-            if (value is null)
-            {
-                if (this.HarmonyOptionLink is { } optionLink)
-                {
-                    this.Item.ItemOptions.Remove(optionLink);
-                    this._persistenceContext.DeleteAsync(optionLink).AsTask().WaitAndUnwrapException();
-                }
-            }
-            else
-            {
-                var optionLink = this.HarmonyOptionLink;
-                if (optionLink is null)
-                {
-                    optionLink = this._persistenceContext.CreateNew<ItemOptionLink>();
-                    this.Item.ItemOptions.Add(optionLink);
-                }
-
-                optionLink.ItemOption = value;
-                optionLink.Level = value.LevelDependentOptions.Min(ldo => ldo.Level);
-            }
-        }
-    }
-
-    /// <summary>
-    /// Gets or sets the socket bonus option.
-    /// </summary>
-    public IncreasableItemOption? SocketBonusOption
-    {
-        get => this.SocketBonusOptionLink?.ItemOption;
-        set
-        {
-            if (this.SocketBonusOption == value)
-            {
-                return;
-            }
-
-            if (value is null)
-            {
-                if (this.SocketBonusOptionLink is { } optionLink)
-                {
-                    this.Item.ItemOptions.Remove(optionLink);
-                    this._persistenceContext.DeleteAsync(optionLink).AsTask().WaitAndUnwrapException();
-                }
-            }
-            else
-            {
-                var optionLink = this.SocketBonusOptionLink;
                 if (optionLink is null)
                 {
                     optionLink = this._persistenceContext.CreateNew<ItemOptionLink>();
@@ -408,49 +291,6 @@ public class ItemViewModel : INotifyPropertyChanged
             this.OnPropertyChanged();
         }
     }
-
-    /// <summary>
-    /// Gets or sets the socket count.
-    /// </summary>
-    public int SocketCount
-    {
-        get => this.Item.SocketCount;
-        set
-        {
-            if (this.Item.SocketCount == value)
-            {
-                return;
-            }
-
-            var maximumSockets = this.Item.Definition?.MaximumSockets ?? 0;
-
-            this.Item.SocketCount = Math.Min(value, maximumSockets);
-
-            // Remove sockets above the max.
-            while (this.Sockets.Count > maximumSockets)
-            {
-                var i = this.Sockets.Count - 1;
-                this.Sockets[i].Option = null;
-                this.Sockets[i].OptionChanged -= this.OnSocketOptionChanged;
-                this.Sockets.RemoveAt(i);
-            }
-
-            // Add missing sockets.
-            for (int i = this.Sockets.Count; i < maximumSockets; i++)
-            {
-                var socketViewModel = new SocketViewModel(this.Item, this._persistenceContext, i, this.PossibleSocketOptions);
-                socketViewModel.OptionChanged += this.OnSocketOptionChanged;
-                this.Sockets.Add(socketViewModel);
-            }
-
-            this.OnPropertyChanged();
-        }
-    }
-
-    /// <summary>
-    /// Gets or sets the socket view items.
-    /// </summary>
-    public List<SocketViewModel> Sockets { get; set; }
 
     /// <summary>
     /// Gets or sets the pet experience.
@@ -586,34 +426,6 @@ public class ItemViewModel : INotifyPropertyChanged
     }
 
     /// <summary>
-    /// Gets the possible socket options.
-    /// </summary>
-    public IEnumerable<SocketOptionViewModel> PossibleSocketOptions
-    {
-        get
-        {
-            return this.Definition?.PossibleItemOptions
-                       .Where(iod => iod.PossibleOptions.Any(po => po.OptionType == ItemOptionTypes.SocketOption))
-                       .SelectMany(iod => iod.PossibleOptions.Select(o => new SocketOptionViewModel(iod, o)))
-                   ?? Enumerable.Empty<SocketOptionViewModel>();
-        }
-    }
-
-    /// <summary>
-    /// Gets the possible socket bonus options.
-    /// </summary>
-    public IEnumerable<IncreasableItemOption> PossibleSocketBonusOptions
-    {
-        get
-        {
-            return this.Definition?.PossibleItemOptions
-                       .Where(iod => iod.PossibleOptions.Any(po => po.OptionType == ItemOptionTypes.SocketBonusOption))
-                       .SelectMany(iod => iod.PossibleOptions)
-                   ?? Enumerable.Empty<IncreasableItemOption>();
-        }
-    }
-
-    /// <summary>
     /// Gets the possible fenrir options.
     /// </summary>
     public IEnumerable<IncreasableItemOption> PossibleFenrirOptions
@@ -624,32 +436,6 @@ public class ItemViewModel : INotifyPropertyChanged
                        .Where(iod => iod.PossibleOptions.Any(po => po.OptionType == ItemOptionTypes.BlackFenrir || po.OptionType == ItemOptionTypes.BlueFenrir || po.OptionType == ItemOptionTypes.GoldFenrir))
                        .SelectMany(iod => iod.PossibleOptions)
                    ?? Enumerable.Empty<IncreasableItemOption>();
-        }
-    }
-
-    /// <summary>
-    /// Gets the possible harmony bonus options.
-    /// </summary>
-    public IEnumerable<IncreasableItemOption> PossibleHarmonyOptions
-    {
-        get
-        {
-            return this.Definition?.PossibleItemOptions
-                       .Where(iod => iod.PossibleOptions.Any(po => po.OptionType == ItemOptionTypes.HarmonyOption))
-                       .SelectMany(iod => iod.PossibleOptions)
-                   ?? Enumerable.Empty<IncreasableItemOption>();
-        }
-    }
-
-    /// <summary>
-    /// Gets the possible guardian bonus options.
-    /// </summary>
-    public ItemOptionDefinition? PossibleGuardianOption
-    {
-        get
-        {
-            return this.Definition?.PossibleItemOptions
-                .FirstOrDefault(iod => iod.PossibleOptions.Any(po => po.OptionType == ItemOptionTypes.GuardianOption));
         }
     }
 
@@ -667,11 +453,6 @@ public class ItemViewModel : INotifyPropertyChanged
     /// Gets the fenrir option types.
     /// </summary>
     internal static ItemOptionType[] FenrirOptions { get; } = { ItemOptionTypes.BlackFenrir, ItemOptionTypes.BlueFenrir, ItemOptionTypes.GoldFenrir };
-
-    /// <summary>
-    /// Gets the socket bonus option link, if available.
-    /// </summary>
-    private ItemOptionLink? SocketBonusOptionLink => this.Item.ItemOptions.FirstOrDefault(io => io.ItemOption?.OptionType == ItemOptionTypes.SocketBonusOption);
 
     /// <summary>
     /// Gets the socket bonus option link, if available.
@@ -726,12 +507,6 @@ public class ItemViewModel : INotifyPropertyChanged
             this._persistenceContext.DeleteAsync(optionLink).AsTask().WaitAndUnwrapException();
         }
 
-        this.SocketCount = Math.Min(this.SocketCount, this.Definition.MaximumSockets);
         this.HasSkill &= this.Item.CanHaveSkill();
-    }
-
-    private void OnSocketOptionChanged(object? sender, EventArgs e)
-    {
-        this.OnPropertyChanged(nameof(this.Sockets));
     }
 }

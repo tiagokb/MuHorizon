@@ -64,8 +64,6 @@ public class GameConfigurationInitializer : GameConfigurationInitializerBase
         new Wings(this.Context, this.GameConfiguration).Initialize();
         new Pets(this.Context, this.GameConfiguration).Initialize();
         new ExcellentOptions(this.Context, this.GameConfiguration).Initialize();
-        new HarmonyOptions(this.Context, this.GameConfiguration).Initialize();
-        new GuardianOptions(this.Context, this.GameConfiguration).Initialize();
         new Armors(this.Context, this.GameConfiguration).Initialize();
         new Weapons(this.Context, this.GameConfiguration).Initialize();
         new Potions(this.Context, this.GameConfiguration).Initialize();
@@ -80,7 +78,6 @@ public class GameConfigurationInitializer : GameConfigurationInitializerBase
         new InvasionMobsInitialization(this.Context, this.GameConfiguration).Initialize();
         new GameMapsInitializer(this.Context, this.GameConfiguration).Initialize();
         this.AssignCharacterClassHomeMaps();
-        new SocketSystem(this.Context, this.GameConfiguration).Initialize();
         new ChaosMixes(this.Context, this.GameConfiguration).Initialize();
         new Gates(this.Context, this.GameConfiguration).Initialize();
         new Quest(this.Context, this.GameConfiguration).Initialize();
@@ -96,12 +93,7 @@ public class GameConfigurationInitializer : GameConfigurationInitializerBase
         this.CreateJewelMix(1, 14, 0xE, 31); // Soul
         this.CreateJewelMix(2, 16, 0xE, 136); // Jewel of Life
         this.CreateJewelMix(3, 22, 0xE, 137); // Jewel of Creation
-        this.CreateJewelMix(4, 31, 0xE, 138); // Jewel of Guardian
-        this.CreateJewelMix(5, 41, 0xE, 139); // Gemstone
-        this.CreateJewelMix(6, 42, 0xE, 140); // Jewel of Harmony
         this.CreateJewelMix(7, 15, 0xC, 141); // Chaos
-        this.CreateJewelMix(8, 43, 0xE, 142); // Lower Refine Stone
-        this.CreateJewelMix(9, 44, 0xE, 143); // Higher Refine Stone
     }
 
     private void CreateJewelMix(byte mixNumber, int itemNumber, int itemGroup, int packedJewelId)

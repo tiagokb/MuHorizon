@@ -51,11 +51,6 @@ internal static class BotShoppingHandler
         ItemConstants.JewelOfSoul,
         ItemConstants.JewelOfLife,
         ItemConstants.JewelOfCreation,
-        ItemConstants.JewelOfGuardian,
-        ItemConstants.Gemstone,
-        ItemConstants.JewelOfHarmony,
-        ItemConstants.LowerRefineStone,
-        ItemConstants.HigherRefineStone,
     ];
 
     /// <summary>

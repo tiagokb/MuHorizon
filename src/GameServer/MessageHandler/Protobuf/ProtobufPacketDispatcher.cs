@@ -627,7 +627,7 @@ internal sealed class ProtobufPacketDispatcher
                 // The recipe follows from the items in the machine (S2CChaosMachine shows it).
                 if (RemoteView.Protobuf.NPC.ProtobufChaosMachine.CraftAction.GetMixPreview(_player) is { } mix)
                 {
-                    await RemoteView.Protobuf.NPC.ProtobufChaosMachine.CraftAction.MixItemsAsync(_player, mix.Crafting.Number, 0).ConfigureAwait(false);
+                    await RemoteView.Protobuf.NPC.ProtobufChaosMachine.CraftAction.MixItemsAsync(_player, mix.Crafting.Number).ConfigureAwait(false);
                 }
                 else
                 {
